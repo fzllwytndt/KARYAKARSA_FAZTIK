@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Kartu "Lanjut Baca" — padanan ContinueReadingCard pada ui/components/WorkCards.kt.
+    Lebar 260dp, latar surfaceVariant, sudut 16dp, isi berjarak 10dp, cover 54x78dp.
+-->
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/kartu_lanjut_baca"
+    android:layout_width="260dp"
+    android:layout_height="wrap_content"
+    android:background="@drawable/bg_kartu_varian"
+    android:padding="10dp">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/cover_karya"
+        android:layout_width="54dp"
+        android:layout_height="78dp"
+        android:background="@drawable/bg_cover_romance"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <View
+            android:layout_width="0dp"
+            android:layout_height="40dp"
+            android:background="@drawable/bg_scrim_cover"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_margin="6dp"
+            android:background="@drawable/bg_plakat_cover"
+            android:fontFamily="sans-serif-medium"
+            android:includeFontPadding="false"
+            android:paddingStart="6dp"
+            android:paddingTop="2dp"
+            android:paddingEnd="6dp"
+            android:paddingBottom="2dp"
+            android:textColor="@color/label_di_atas_cover"
+            android:textSize="9sp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            tools:text="Novel" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <TextView
+        android:id="@+id/judul_karya"
+        style="@style/Teks.TitleSmall"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="10dp"
+        android:ellipsize="end"
+        android:maxLines="2"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toEndOf="@id/cover_karya"
+        app:layout_constraintTop_toTopOf="@id/cover_karya"
+        tools:text="Senja di Ujung Tangga" />
+
+    <TextView
+        android:id="@+id/nama_penulis"
+        style="@style/Teks.BodySmall"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:ellipsize="end"
+        android:maxLines="1"
+        android:textColor="@color/tinta_sedang"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="@id/judul_karya"
+        app:layout_constraintTop_toBottomOf="@id/judul_karya"
+        tools:text="Anindya Prameswari" />
+
+    <!-- LinearProgressIndicator setinggi 5dp dengan sudut 4dp -->
+    <ProgressBar
+        android:id="@+id/progres_bab"
+        style="?android:attr/progressBarStyleHorizontal"
+        android:layout_width="0dp"
+        android:layout_height="5dp"
+        android:layout_marginTop="6dp"
+        android:max="100"
+        android:progress="25"
+        android:progressTint="@color/kuning_karsa_tua"
+        android:progressBackgroundTint="@color/kuning_karsa_muda"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="@id/judul_karya"
+        app:layout_constraintTop_toBottomOf="@id/nama_penulis" />
+
+    <TextView
+        android:id="@+id/keterangan_progres"
+        style="@style/Teks.LabelSmall"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:textColor="@color/tinta_sedang"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="@id/judul_karya"
+        app:layout_constraintTop_toBottomOf="@id/progres_bab"
+        tools:text="Bab 1 dari 4" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

@@ -1,0 +1,4 @@
+<resources>
+    <!-- Nama aplikasi yang tampil pada peluncur dan daftar aplikasi. -->
+    <string name="app_name">KARYAKARSA FAZTIK</string>
+</resources>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Lambang KK pada splash: kotak 104dp, sudut 26dp, warna TintaGelap. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <solid android:color="@color/tinta_gelap" />
+    <corners android:radius="26dp" />
+</shape>

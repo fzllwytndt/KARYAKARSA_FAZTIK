@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Kartu genre pada halaman Kategori — padanan KartuGenre di CategoryScreen.kt.
+    Tinggi 96dp, sudut 16dp, gradasi memakai pasangan warna genre,
+    teks diletakkan di sudut kiri bawah dengan jarak 12dp.
+-->
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/kartu_genre"
+    android:layout_width="match_parent"
+    android:layout_height="96dp"
+    android:background="@drawable/bg_genre_romance">
+
+    <TextView
+        android:id="@+id/nama_genre"
+        style="@style/Teks.TitleMedium"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="12dp"
+        android:layout_marginEnd="12dp"
+        android:ellipsize="end"
+        android:maxLines="1"
+        android:textColor="@color/label_di_atas_cover"
+        android:textStyle="bold"
+        app:layout_constraintBottom_toTopOf="@id/jumlah_karya"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        tools:text="Romance" />
+
+    <TextView
+        android:id="@+id/jumlah_karya"
+        style="@style/Teks.LabelSmall"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="12dp"
+        android:layout_marginEnd="12dp"
+        android:layout_marginBottom="12dp"
+        android:textColor="@color/label_di_atas_cover"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        tools:text="2 karya" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

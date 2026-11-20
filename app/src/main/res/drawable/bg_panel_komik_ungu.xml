@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Area gambar panel komik bernuansa ungu.
+    Hanya sudut atas yang melengkung 12dp karena keterangan panel berada tepat di bawahnya,
+    dan bingkai panel memakai garis hitam 35% seperti pada ComicPanel.kt.
+-->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <gradient
+        android:angle="270"
+        android:startColor="@color/cover_drama_terang"
+        android:endColor="@color/cover_drama_gelap"
+        android:type="linear" />
+    <corners
+        android:topLeftRadius="@dimen/sudut_cover"
+        android:topRightRadius="@dimen/sudut_cover" />
+    <stroke android:width="2dp" android:color="#59000000" />
+</shape>

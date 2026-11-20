@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Ukuran baku tampilan. Nilainya menyalin object UkuranKaryaKarsa pada ui/theme/Theme.kt.
+-->
+<resources>
+
+    <dimen name="jarak_tepi">16dp</dimen>
+    <dimen name="jarak_antar_kartu">12dp</dimen>
+    <dimen name="jarak_kecil">8dp</dimen>
+    <dimen name="jarak_mini">4dp</dimen>
+
+    <dimen name="sudut_kartu">16dp</dimen>
+    <dimen name="sudut_cover">12dp</dimen>
+    <dimen name="sudut_kartu_genre">20dp</dimen>
+    <dimen name="sudut_lembar">28dp</dimen>
+
+    <dimen name="lebar_cover_besar">132dp</dimen>
+    <dimen name="tinggi_cover_besar">186dp</dimen>
+    <dimen name="lebar_cover_kecil">104dp</dimen>
+    <dimen name="tinggi_cover_kecil">148dp</dimen>
+    <dimen name="lebar_cover_daftar">90dp</dimen>
+    <dimen name="tinggi_cover_daftar">128dp</dimen>
+
+    <dimen name="tinggi_bilah_atas">64dp</dimen>
+    <dimen name="tinggi_navigasi_bawah">72dp</dimen>
+    <dimen name="tinggi_tombol_utama">52dp</dimen>
+    <dimen name="tinggi_kolom_cari">56dp</dimen>
+    <dimen name="ukuran_ikon_navigasi">26dp</dimen>
+    <dimen name="ukuran_ikon_kecil">18dp</dimen>
+    <dimen name="ukuran_ikon_bilah">24dp</dimen>
+
+    <dimen name="teks_judul_layar">20sp</dimen>
+    <dimen name="teks_judul_bagian">18sp</dimen>
+    <dimen name="teks_judul_karya">17sp</dimen>
+    <dimen name="teks_isi">16sp</dimen>
+    <dimen name="teks_keterangan">14sp</dimen>
+    <dimen name="teks_label">13sp</dimen>
+    <dimen name="teks_plakat">11sp</dimen>
+
+</resources>

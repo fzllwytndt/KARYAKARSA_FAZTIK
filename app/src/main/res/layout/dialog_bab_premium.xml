@@ -1,0 +1,185 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Dialog konfirmasi membuka bab premium — padanan KonfirmasiTransaksiDialog pada
+    ui/components/KakoinDialogs.kt (dipanggil dari DetailScreen.kt dan ReaderScreen.kt).
+    Tangkapan layar acuan: docs/screenshots/08_dialog_premium.png
+
+    Susunan mengikuti AlertDialog Material 3: sudut 28dp, latar surfaceContainerHigh,
+    isi berjarak 24dp, ikon 24dp di tengah, judul headlineSmall, pesan bodyMedium,
+    tiga baris rincian setinggi 24dp, catatan labelSmall, lalu tombol Batal dan
+    tombol isi di sudut kanan bawah.
+
+    Berkas ini juga menjadi acuan untuk dialog konfirmasi lain pada aplikasi
+    (pembelian paket Kakoin, hapus dari koleksi, dan reset data simulasi).
+-->
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/lapis_dialog"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/tirai_gelap">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/kotak_dialog"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="20dp"
+        android:layout_marginEnd="20dp"
+        android:background="@drawable/bg_dialog"
+        android:padding="24dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <ImageView
+            android:id="@+id/ikon_dialog"
+            android:layout_width="24dp"
+            android:layout_height="24dp"
+            android:contentDescription="@null"
+            android:src="@drawable/ic_gembok_terbuka"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <TextView
+            android:id="@+id/judul_dialog"
+            style="@style/Teks.HeadlineSmall"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:gravity="center"
+            android:text="@string/dialog_premium_judul"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/ikon_dialog" />
+
+        <TextView
+            android:id="@+id/pesan_dialog"
+            style="@style/Teks.BodyMedium"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/judul_dialog"
+            tools:text="Bab 4 — Kartu Akses adalah bab premium. Membuka bab ini memakai 15 Kakoin dan hanya dipungut sekali." />
+
+        <!-- ============ Rincian transaksi: tiap baris setinggi 24dp ============ -->
+        <TextView
+            android:id="@+id/label_saldo_sekarang"
+            style="@style/Teks.BodySmall"
+            android:layout_width="0dp"
+            android:layout_height="24dp"
+            android:layout_marginTop="12dp"
+            android:gravity="center_vertical"
+            android:text="@string/dialog_saldo_sekarang"
+            android:textColor="@color/tinta_sedang"
+            app:layout_constraintEnd_toStartOf="@id/nilai_saldo_sekarang"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/pesan_dialog" />
+
+        <TextView
+            android:id="@+id/nilai_saldo_sekarang"
+            style="@style/Teks.BodySmall"
+            android:layout_width="wrap_content"
+            android:layout_height="24dp"
+            android:layout_marginStart="8dp"
+            android:gravity="center_vertical"
+            app:layout_constraintBottom_toBottomOf="@id/label_saldo_sekarang"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="@id/label_saldo_sekarang"
+            tools:text="1.000.000 Kakoin" />
+
+        <TextView
+            android:id="@+id/label_pengurangan"
+            style="@style/Teks.BodySmall"
+            android:layout_width="0dp"
+            android:layout_height="24dp"
+            android:gravity="center_vertical"
+            android:text="@string/dialog_pengurangan"
+            android:textColor="@color/tinta_sedang"
+            app:layout_constraintEnd_toStartOf="@id/nilai_pengurangan"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/label_saldo_sekarang" />
+
+        <TextView
+            android:id="@+id/nilai_pengurangan"
+            style="@style/Teks.BodySmall"
+            android:layout_width="wrap_content"
+            android:layout_height="24dp"
+            android:layout_marginStart="8dp"
+            android:gravity="center_vertical"
+            app:layout_constraintBottom_toBottomOf="@id/label_pengurangan"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="@id/label_pengurangan"
+            tools:text="-15 Kakoin" />
+
+        <TextView
+            android:id="@+id/label_saldo_sesudah"
+            style="@style/Teks.BodySmall"
+            android:layout_width="0dp"
+            android:layout_height="24dp"
+            android:gravity="center_vertical"
+            android:text="@string/dialog_saldo_sesudah"
+            android:textColor="@color/tinta_sedang"
+            app:layout_constraintEnd_toStartOf="@id/nilai_saldo_sesudah"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/label_pengurangan" />
+
+        <!-- Baris terakhir memakai titleSmall supaya tampak tebal -->
+        <TextView
+            android:id="@+id/nilai_saldo_sesudah"
+            style="@style/Teks.TitleSmall"
+            android:layout_width="wrap_content"
+            android:layout_height="24dp"
+            android:layout_marginStart="8dp"
+            android:gravity="center_vertical"
+            app:layout_constraintBottom_toBottomOf="@id/label_saldo_sesudah"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="@id/label_saldo_sesudah"
+            tools:text="999.985 Kakoin" />
+
+        <TextView
+            android:id="@+id/catatan_simulasi"
+            style="@style/Teks.LabelSmall"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:text="@string/dialog_catatan"
+            android:textColor="@color/tinta_sedang"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/label_saldo_sesudah" />
+
+        <!-- ============ Tombol ============ -->
+        <TextView
+            android:id="@+id/tombol_batal"
+            style="@style/Teks.LabelLarge"
+            android:layout_width="wrap_content"
+            android:layout_height="40dp"
+            android:layout_marginEnd="8dp"
+            android:gravity="center"
+            android:paddingStart="12dp"
+            android:paddingEnd="12dp"
+            android:text="@string/dialog_batal"
+            android:textColor="@color/kuning_karsa_tua"
+            app:layout_constraintBottom_toBottomOf="@id/tombol_setuju"
+            app:layout_constraintEnd_toStartOf="@id/tombol_setuju"
+            app:layout_constraintTop_toTopOf="@id/tombol_setuju" />
+
+        <TextView
+            android:id="@+id/tombol_setuju"
+            style="@style/Tombol"
+            android:layout_height="40dp"
+            android:layout_width="wrap_content"
+            android:layout_marginTop="24dp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/catatan_simulasi"
+            tools:text="Buka dengan 15 Kakoin" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

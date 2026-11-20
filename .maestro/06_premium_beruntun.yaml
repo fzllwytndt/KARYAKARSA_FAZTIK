@@ -1,0 +1,98 @@
+# Flow 06 — Pengujian Bab Premium Beruntun
+# Membuka enam bab premium dari tiga novel berbeda, lalu memastikan:
+#   1. setiap pembukaan memotong saldo sebesar 20 Kakoin,
+#   2. saldo akhir sesuai hitungan (1.000.000 - 120 = 999.880),
+#   3. jumlah "Bab terbuka" bertambah menjadi 6,
+#   4. bab yang sudah dibuka tidak dipungut lagi.
+#
+# Catatan: dialog "Saldo Kakoin belum cukup" tidak dapat diuji lewat flow ini karena
+# saldo awal simulasi sangat besar (1.000.000 Kakoin). Cara mengujinya ada pada
+# docs/TESTING.md bagian TC-12.
+appId: com.scriptsmiths.karyakarsa
+name: 06 Bab Premium Beruntun
+---
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible: "Jelajahi Genre"
+    timeout: 10000
+- assertVisible: "1.000.000 Kakoin"
+
+# ---------- Novel 1: Senja di Ujung Tangga (bab 3 dan 4) ----------
+- tapOn: "Tab Jelajah"
+- tapOn: "Kolom pencarian karya"
+- inputText: "Senja di Ujung"
+- tapOn: "Karya Senja di Ujung Tangga"
+- scrollUntilVisible:
+    element: "Bab 3 Meja Pojok Perpustakaan"
+    direction: DOWN
+- tapOn: "Bab 3 Meja Pojok Perpustakaan"
+- assertVisible: "Buka bab premium?"
+- tapOn: "Buka dengan 20 Kakoin"
+- tapOn: "Kembali"
+- scrollUntilVisible:
+    element: "Bab 4 Pameran dan Pintu Besi Terakhir"
+    direction: DOWN
+- tapOn: "Bab 4 Pameran dan Pintu Besi Terakhir"
+- tapOn: "Buka dengan 20 Kakoin"
+- tapOn: "Kembali"
+- tapOn: "Kembali"
+# Sisa saldo: 1.000.000 - 40 = 999.960
+
+# ---------- Novel 2: Penjaga Gerbang Arunika (bab 3 dan 4) ----------
+- tapOn: "Hapus kata kunci"
+- tapOn: "Kolom pencarian karya"
+- inputText: "Penjaga Gerbang"
+- tapOn: "Karya Penjaga Gerbang Arunika"
+- scrollUntilVisible:
+    element: "Bab 3 Tujuh Benih Cahaya"
+    direction: DOWN
+- tapOn: "Bab 3 Tujuh Benih Cahaya"
+- tapOn: "Buka dengan 20 Kakoin"
+- tapOn: "Kembali"
+- scrollUntilVisible:
+    element: "Bab 4 Nama di Baris Keempat"
+    direction: DOWN
+- tapOn: "Bab 4 Nama di Baris Keempat"
+- tapOn: "Buka dengan 20 Kakoin"
+- tapOn: "Kembali"
+- tapOn: "Kembali"
+# Sisa saldo: 999.960 - 40 = 999.920
+
+# ---------- Novel 3: Kelas Terakhir Pak Wiryo (bab 3 dan 4) ----------
+- tapOn: "Hapus kata kunci"
+- tapOn: "Kolom pencarian karya"
+- inputText: "Kelas Terakhir"
+- tapOn: "Karya Kelas Terakhir Pak Wiryo"
+- scrollUntilVisible:
+    element: "Bab 3 Koridor yang Dingin"
+    direction: DOWN
+- tapOn: "Bab 3 Koridor yang Dingin"
+- tapOn: "Buka dengan 20 Kakoin"
+- tapOn: "Kembali"
+- scrollUntilVisible:
+    element: "Bab 4 Soal yang Tidak Ada Jawabannya"
+    direction: DOWN
+- tapOn: "Bab 4 Soal yang Tidak Ada Jawabannya"
+- tapOn: "Buka dengan 20 Kakoin"
+- tapOn: "Kembali"
+
+# Bab yang sudah dibuka tidak dipungut lagi: langsung masuk reader tanpa dialog
+- scrollUntilVisible:
+    element: "Bab 3 Koridor yang Dingin"
+    direction: DOWN
+- tapOn: "Bab 3 Koridor yang Dingin"
+- assertVisible: "Bab 3 dari 4 · Kelas Terakhir Pak Wiryo"
+- tapOn: "Kembali"
+- tapOn: "Kembali"
+
+# ---------- Hasil akhir ----------
+- tapOn: "Tab Kakoin"
+- assertVisible: "Saldo Kakoin kamu"
+- assertVisible: "999.880"
+- assertVisible: "Bab terbuka"
+- assertVisible: "-120"
+- scrollUntilVisible:
+    element: "Riwayat Transaksi"
+    direction: DOWN
+- assertVisible: "Buka bab premium: Kelas Terakhir Pak Wiryo — Bab 4"

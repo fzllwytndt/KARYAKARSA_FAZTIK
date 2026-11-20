@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Ikon untuk peluncur lama (di bawah Android 8.0): latar + lambang dalam satu vektor. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path android:pathData="M14,8h80a6,6 0,0 1,6 6v80a6,6 0,0 1,-6 6H14a6,6 0,0 1,-6 -6V14a6,6 0,0 1,6 -6z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:startX="8"
+                android:startY="8"
+                android:endX="100"
+                android:endY="100"
+                android:type="linear">
+                <item android:offset="0" android:color="#FFD233" />
+                <item android:offset="1" android:color="#F59E0B" />
+            </gradient>
+        </aapt:attr>
+    </path>
+    <path
+        android:fillColor="#17120B"
+        android:pathData="M30,40h20c3.3,0 6,1.6 7,4v28c-1.8,-2 -4.2,-3 -7,-3H30z" />
+    <path
+        android:fillColor="#17120B"
+        android:pathData="M78,40H58c-3.3,0 -6,1.6 -7,4v28c1.8,-2 4.2,-3 7,-3h20z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M35,47h12v3H35z M35,54h12v3H35z M61,47h12v3H61z M61,54h12v3H61z" />
+    <path
+        android:fillColor="#17120B"
+        android:pathData="M54,24l5,10l-5,4l-5,-4z" />
+</vector>

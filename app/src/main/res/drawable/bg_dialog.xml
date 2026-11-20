@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Kotak dialog konfirmasi Kakoin. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <solid android:color="@color/permukaan_wadah_tinggi" />
+    <corners android:radius="@dimen/sudut_lembar" />
+</shape>

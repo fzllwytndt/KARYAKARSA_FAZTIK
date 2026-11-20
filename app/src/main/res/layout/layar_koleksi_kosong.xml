@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Layar Koleksi ketika belum ada karya tersimpan — padanan EmptyState yang dipanggil
+    dari ui/screens/library/LibraryScreen.kt.
+
+    Ukuran mengikuti kode Compose: bingkai ikon 68dp berisi ikon 34dp, jarak 12dp ke
+    judul, 6dp ke pesan, 14dp ke tombol "Jelajahi karya", tepi kiri-kanan 32dp.
+-->
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/layar_koleksi_kosong"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/latar_terang">
+
+    <TextView
+        android:id="@+id/judul_koleksi"
+        style="@style/Teks.TitleLarge"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/jarak_tepi"
+        android:layout_marginTop="12dp"
+        android:layout_marginEnd="@dimen/jarak_tepi"
+        android:text="@string/koleksi_judul"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <TextView
+        android:id="@+id/jumlah_tersimpan"
+        style="@style/Teks.BodySmall"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/jarak_tepi"
+        android:layout_marginEnd="@dimen/jarak_tepi"
+        android:text="@string/koleksi_belum_ada"
+        android:textColor="@color/tinta_sedang"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/judul_koleksi" />
+
+    <ImageView
+        android:id="@+id/bingkai_ikon_kosong"
+        android:layout_width="68dp"
+        android:layout_height="68dp"
+        android:background="@drawable/bg_lingkaran_varian"
+        android:contentDescription="@null"
+        android:padding="17dp"
+        android:src="@drawable/ic_koleksi"
+        app:layout_constraintBottom_toTopOf="@id/judul_kosong"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/jumlah_tersimpan"
+        app:layout_constraintVertical_chainStyle="packed" />
+
+    <TextView
+        android:id="@+id/judul_kosong"
+        style="@style/Teks.TitleMedium"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="32dp"
+        android:layout_marginTop="12dp"
+        android:layout_marginEnd="32dp"
+        android:gravity="center"
+        android:text="@string/koleksi_kosong_judul"
+        app:layout_constraintBottom_toTopOf="@id/pesan_kosong"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/bingkai_ikon_kosong" />
+
+    <TextView
+        android:id="@+id/pesan_kosong"
+        style="@style/Teks.BodyMedium"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="32dp"
+        android:layout_marginTop="6dp"
+        android:layout_marginEnd="32dp"
+        android:gravity="center"
+        android:text="@string/koleksi_kosong_pesan"
+        android:textColor="@color/tinta_sedang"
+        app:layout_constraintBottom_toTopOf="@id/tombol_jelajahi"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/judul_kosong" />
+
+    <TextView
+        android:id="@+id/tombol_jelajahi"
+        style="@style/Tombol"
+        android:layout_height="40dp"
+        android:layout_width="wrap_content"
+        android:layout_marginTop="14dp"
+        android:text="@string/koleksi_kosong_tombol"
+        app:layout_constraintBottom_toTopOf="@id/navigasi_bawah"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/pesan_kosong" />
+
+    <!-- Bilah navigasi bawah dengan tab Koleksi sedang aktif -->
+    <include
+        android:id="@+id/navigasi_bawah"
+        layout="@layout/komponen_navigasi_koleksi"
+        android:layout_width="0dp"
+        android:layout_height="@dimen/tinggi_navigasi_bawah"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

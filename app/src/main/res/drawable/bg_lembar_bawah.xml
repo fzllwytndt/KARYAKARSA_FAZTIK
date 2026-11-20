@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Lembar bawah pengaturan baca, hanya sudut atas yang melengkung. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <solid android:color="@color/latar_terang" />
+    <corners
+        android:topLeftRadius="@dimen/sudut_lembar"
+        android:topRightRadius="@dimen/sudut_lembar" />
+</shape>

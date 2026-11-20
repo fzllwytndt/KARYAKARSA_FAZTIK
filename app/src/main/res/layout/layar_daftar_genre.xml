@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Layar daftar karya per genre — padanan GenreScreen pada ui/screens/category/CategoryScreen.kt.
+    Layar ini terbuka setelah menekan salah satu kartu pada layar_kategori.xml
+    atau pintasan genre pada beranda.
+
+    Susunan mengikuti kode Compose: bilah atas 56dp berisi judul "Genre <nama>" (titleLarge)
+    dan jumlah karya (labelSmall), lalu daftar karya dengan tepi 16dp dan jarak 10dp.
+    Warna cover tiap baris ditentukan saat data dipasang (@drawable/bg_cover_<genre>).
+-->
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/layar_daftar_genre"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/latar_terang">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/bilah_atas"
+        android:layout_width="0dp"
+        android:layout_height="@dimen/tinggi_bilah_atas"
+        android:background="@color/permukaan_terang"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <ImageView
+            android:id="@+id/tombol_kembali"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:layout_marginStart="4dp"
+            android:contentDescription="@string/desk_kembali"
+            android:padding="12dp"
+            android:src="@drawable/ic_panah_kembali"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <TextView
+            android:id="@+id/judul_genre"
+            style="@style/Teks.TitleLarge"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="4dp"
+            android:layout_marginEnd="16dp"
+            android:ellipsize="end"
+            android:maxLines="1"
+            app:layout_constraintBottom_toTopOf="@id/jumlah_karya"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toEndOf="@id/tombol_kembali"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintVertical_chainStyle="packed"
+            tools:text="Genre Romance" />
+
+        <TextView
+            android:id="@+id/jumlah_karya"
+            style="@style/Teks.LabelSmall"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:textColor="@color/tinta_sedang"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="@id/judul_genre"
+            app:layout_constraintStart_toStartOf="@id/judul_genre"
+            app:layout_constraintTop_toBottomOf="@id/judul_genre"
+            tools:text="2 karya" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <ScrollView
+        android:id="@+id/gulir_karya"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:clipToPadding="false"
+        android:padding="@dimen/jarak_tepi"
+        android:scrollbars="none"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/bilah_atas">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <include
+                android:id="@+id/karya_1"
+                layout="@layout/item_karya_baris"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <include
+                android:id="@+id/karya_2"
+                layout="@layout/item_karya_baris"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/karya_1" />
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </ScrollView>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Kartu karya tegak (poster) — padanan WorkPosterCard pada ui/components/WorkCards.kt.
+    Dipakai pada baris mendatar beranda: Sedang Populer, Novel Terbaru, Komik Pilihan.
+    Lebar 132dp, cover 132x186dp dengan judul tercetak di atas cover.
+-->
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/kartu_poster"
+    android:layout_width="@dimen/lebar_cover_besar"
+    android:layout_height="wrap_content">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/cover_karya"
+        android:layout_width="@dimen/lebar_cover_besar"
+        android:layout_height="@dimen/tinggi_cover_besar"
+        android:background="@drawable/bg_cover_action"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <View
+            android:layout_width="0dp"
+            android:layout_height="102dp"
+            android:background="@drawable/bg_scrim_cover"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent" />
+
+        <!-- Judul tercetak pada cover: 13sp bold, maksimal 3 baris -->
+        <TextView
+            android:id="@+id/judul_pada_cover"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_margin="8dp"
+            android:ellipsize="end"
+            android:lineSpacingExtra="4sp"
+            android:maxLines="3"
+            android:textColor="@color/label_di_atas_cover"
+            android:textSize="13sp"
+            android:textStyle="bold"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            tools:text="Garuda Senja" />
+
+        <TextView
+            android:id="@+id/plakat_jenis"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_margin="6dp"
+            android:background="@drawable/bg_plakat_cover"
+            android:fontFamily="sans-serif-medium"
+            android:includeFontPadding="false"
+            android:paddingStart="6dp"
+            android:paddingTop="2dp"
+            android:paddingEnd="6dp"
+            android:paddingBottom="2dp"
+            android:textColor="@color/label_di_atas_cover"
+            android:textSize="9sp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            tools:text="Komik" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <!-- titleSmall 14sp -->
+    <TextView
+        android:id="@+id/judul_karya"
+        style="@style/Teks.TitleSmall"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="6dp"
+        android:ellipsize="end"
+        android:maxLines="2"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/cover_karya"
+        tools:text="Garuda Senja" />
+
+    <TextView
+        android:id="@+id/nama_penulis"
+        style="@style/Teks.BodySmall"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:ellipsize="end"
+        android:maxLines="1"
+        android:textColor="@color/tinta_sedang"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/judul_karya"
+        tools:text="Studio Lintang" />
+
+    <ImageView
+        android:id="@+id/ikon_bintang"
+        android:layout_width="13dp"
+        android:layout_height="13dp"
+        android:contentDescription="@null"
+        android:src="@drawable/ic_bintang"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/nama_penulis" />
+
+    <TextView
+        android:id="@+id/nilai_rating"
+        style="@style/Teks.LabelSmall"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="3dp"
+        android:textColor="@color/tinta_sedang"
+        app:layout_constraintBottom_toBottomOf="@id/ikon_bintang"
+        app:layout_constraintStart_toEndOf="@id/ikon_bintang"
+        app:layout_constraintTop_toTopOf="@id/ikon_bintang"
+        tools:text="4.8" />
+
+    <TextView
+        android:id="@+id/label_genre"
+        style="@style/LabelGenre"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="8dp"
+        app:layout_constraintBottom_toBottomOf="@id/ikon_bintang"
+        app:layout_constraintStart_toEndOf="@id/nilai_rating"
+        app:layout_constraintTop_toTopOf="@id/ikon_bintang"
+        tools:text="Action" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

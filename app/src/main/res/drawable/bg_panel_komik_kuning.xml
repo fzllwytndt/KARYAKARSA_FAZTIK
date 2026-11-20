@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Area gambar panel komik bernuansa kuning.
+    Hanya sudut atas yang melengkung 12dp, dengan bingkai panel hitam 35%.
+-->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <gradient
+        android:angle="270"
+        android:startColor="@color/cover_slice_terang"
+        android:endColor="@color/cover_slice_gelap"
+        android:type="linear" />
+    <corners
+        android:topLeftRadius="@dimen/sudut_cover"
+        android:topRightRadius="@dimen/sudut_cover" />
+    <stroke android:width="2dp" android:color="#59000000" />
+</shape>

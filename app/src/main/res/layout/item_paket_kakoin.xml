@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Kartu paket pembelian Kakoin — padanan KartuPaket di KakoinScreen.kt.
+    Sudut 12dp, isi berjarak 14dp, lencana bulat 44dp berwarna primaryContainer.
+    Keterangan paket "Paling hemat" memakai warna primer.
+-->
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/kartu_paket"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@drawable/bg_kartu_12"
+    android:padding="14dp">
+
+    <TextView
+        android:id="@+id/jumlah_kakoin"
+        style="@style/Teks.LabelLarge"
+        android:layout_width="44dp"
+        android:layout_height="44dp"
+        android:background="@drawable/bg_lingkaran_kuning"
+        android:gravity="center"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        tools:text="20" />
+
+    <TextView
+        android:id="@+id/nama_paket"
+        style="@style/Teks.TitleSmall"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="14dp"
+        app:layout_constraintBottom_toTopOf="@id/keterangan_paket"
+        app:layout_constraintEnd_toStartOf="@id/harga_paket"
+        app:layout_constraintStart_toEndOf="@id/jumlah_kakoin"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintVertical_chainStyle="packed"
+        tools:text="Coba Dulu" />
+
+    <TextView
+        android:id="@+id/keterangan_paket"
+        style="@style/Teks.BodySmall"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="2dp"
+        android:ellipsize="end"
+        android:maxLines="2"
+        android:textColor="@color/tinta_sedang"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="@id/nama_paket"
+        app:layout_constraintStart_toStartOf="@id/nama_paket"
+        app:layout_constraintTop_toBottomOf="@id/nama_paket"
+        tools:text="20 Kakoin" />
+
+    <TextView
+        android:id="@+id/harga_paket"
+        style="@style/Teks.TitleSmall"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        tools:text="Rp 5.000" />
+
+    <ImageView
+        android:id="@+id/ikon_beli"
+        android:layout_width="14dp"
+        android:layout_height="14dp"
+        android:contentDescription="@null"
+        android:src="@drawable/ic_tambah_lingkaran"
+        app:layout_constraintBottom_toBottomOf="@id/label_beli"
+        app:layout_constraintEnd_toStartOf="@id/label_beli"
+        app:layout_constraintTop_toTopOf="@id/label_beli" />
+
+    <TextView
+        android:id="@+id/label_beli"
+        style="@style/Teks.LabelMedium"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="3dp"
+        android:text="@string/kakoin_beli"
+        android:textColor="@color/kuning_karsa_tua"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/harga_paket" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

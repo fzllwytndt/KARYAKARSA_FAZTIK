@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Baris bab yang terakhir dibaca: latar secondaryContainer, sudut 12dp. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <solid android:color="@color/kuning_karsa_muda" />
+    <corners android:radius="12dp" />
+</shape>

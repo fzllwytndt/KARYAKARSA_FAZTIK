@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Panel komik — padanan ComicPanel pada ui/components/ComicPanel.kt.
+    Kartu sudut 12dp, area gambar setinggi 230dp dengan gradasi pasangan warna,
+    nomor panel berjarak 10dp, dan keterangan panel berjarak 12dp.
+-->
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/kartu_panel"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@drawable/bg_kartu_12">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/area_panel"
+        android:layout_width="0dp"
+        android:layout_height="230dp"
+        android:background="@drawable/bg_panel_komik_kuning"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <!-- Siluet tokoh pertama -->
+        <View
+            android:id="@+id/kepala_tokoh_1"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:background="@drawable/bg_kepala_komik"
+            app:layout_constraintBottom_toTopOf="@id/badan_tokoh_1"
+            app:layout_constraintEnd_toEndOf="@id/badan_tokoh_1"
+            app:layout_constraintStart_toStartOf="@id/badan_tokoh_1" />
+
+        <View
+            android:id="@+id/badan_tokoh_1"
+            android:layout_width="56dp"
+            android:layout_height="80dp"
+            android:layout_marginStart="56dp"
+            android:background="@drawable/bg_sosok_komik"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toStartOf="parent" />
+
+        <!-- Siluet tokoh kedua -->
+        <View
+            android:id="@+id/kepala_tokoh_2"
+            android:layout_width="34dp"
+            android:layout_height="34dp"
+            android:background="@drawable/bg_kepala_komik"
+            app:layout_constraintBottom_toTopOf="@id/badan_tokoh_2"
+            app:layout_constraintEnd_toEndOf="@id/badan_tokoh_2"
+            app:layout_constraintStart_toStartOf="@id/badan_tokoh_2" />
+
+        <View
+            android:id="@+id/badan_tokoh_2"
+            android:layout_width="50dp"
+            android:layout_height="70dp"
+            android:layout_marginEnd="58dp"
+            android:background="@drawable/bg_sosok_komik"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent" />
+
+        <!-- labelSmall tebal berwarna putih -->
+        <TextView
+            android:id="@+id/nomor_panel"
+            style="@style/Teks.LabelSmall"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_margin="10dp"
+            android:textColor="@color/label_di_atas_cover"
+            android:textStyle="bold"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            tools:text="PANEL 2" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <TextView
+        android:id="@+id/keterangan_panel"
+        style="@style/Teks.BodyMedium"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_margin="12dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/area_panel"
+        tools:text="Papan pengumuman kampus: lomba karya ilmiah, hadiah besar, satu nama pemenang dicoret." />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

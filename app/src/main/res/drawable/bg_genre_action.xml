@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Kartu genre action pada halaman Kategori: tinggi 96dp, sudut 16dp. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <gradient
+        android:angle="315"
+        android:startColor="@color/cover_action_terang"
+        android:endColor="@color/cover_action_gelap"
+        android:type="linear" />
+    <corners android:radius="@dimen/sudut_kartu" />
+</shape>

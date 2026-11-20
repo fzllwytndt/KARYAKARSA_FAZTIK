@@ -1,0 +1,56 @@
+# Flow 03 — Pengujian Koleksi (Bookmark)
+# Menguji menyimpan karya, melihatnya di halaman Koleksi, memastikan data bertahan
+# setelah aplikasi ditutup, membuka kembali karya, lalu menghapusnya dari koleksi.
+appId: com.scriptsmiths.karyakarsa
+name: 03 Koleksi Karya Tersimpan
+---
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible: "Jelajahi Genre"
+    timeout: 10000
+
+# Koleksi awal harus kosong
+- tapOn: "Tab Koleksi"
+- assertVisible: "Koleksi masih kosong"
+
+# Cari satu karya lalu simpan ke koleksi
+- tapOn: "Tab Jelajah"
+- tapOn: "Kolom pencarian karya"
+- inputText: "Naga"
+- tapOn: "Karya Naga Kecil di Atap"
+- assertVisible: "Studio Rimba"
+- tapOn: "Tombol simpan koleksi"
+- assertVisible: "Disimpan ke koleksi"
+
+# Karya muncul di halaman Koleksi
+- tapOn: "Kembali"
+- tapOn: "Tab Koleksi"
+- assertVisible: "Naga Kecil di Atap"
+- assertVisible: "1 karya tersimpan"
+
+# PERSISTENSI: tutup aplikasi lalu buka kembali tanpa menghapus data
+- stopApp
+- launchApp:
+    clearState: false
+- extendedWaitUntil:
+    visible: "Jelajahi Genre"
+    timeout: 10000
+- tapOn: "Tab Koleksi"
+- assertVisible: "Naga Kecil di Atap"
+- assertVisible: "1 karya tersimpan"
+
+# Membuka kembali karya dari koleksi
+- tapOn: "Karya Naga Kecil di Atap"
+- assertVisible: "Daftar Bab (4)"
+- tapOn: "Kembali"
+
+# Menghapus dari koleksi melalui dialog konfirmasi
+- tapOn: "Hapus Naga Kecil di Atap dari koleksi"
+- assertVisible: "Hapus dari koleksi?"
+- tapOn: "Batal"
+- assertVisible: "Naga Kecil di Atap"
+
+- tapOn: "Hapus Naga Kecil di Atap dari koleksi"
+- tapOn: "Hapus"
+- assertVisible: "Koleksi masih kosong"

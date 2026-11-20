@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Jalur penggeser ukuran teks, bagian yang sudah terisi. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <solid android:color="@color/kuning_karsa_tua" />
+    <corners android:radius="8dp" />
+</shape>

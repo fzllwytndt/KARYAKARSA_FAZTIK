@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Pintasan genre pada beranda — padanan PintasanGenre di HomeScreen.kt.
+    Sudut 20dp, latar surfaceVariant, isi berjarak 14dp mendatar dan 9dp tegak,
+    titik warna 9dp mengikuti pasangan warna genre.
+-->
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/keripik_genre"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:background="@drawable/bg_keripik_genre"
+    android:paddingStart="14dp"
+    android:paddingTop="9dp"
+    android:paddingEnd="14dp"
+    android:paddingBottom="9dp">
+
+    <View
+        android:id="@+id/titik_genre"
+        android:layout_width="9dp"
+        android:layout_height="9dp"
+        android:background="@drawable/bg_titik_genre_romance"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <TextView
+        android:id="@+id/nama_genre"
+        style="@style/Teks.LabelLarge"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="7dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toEndOf="@id/titik_genre"
+        app:layout_constraintTop_toTopOf="parent"
+        tools:text="Romance" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

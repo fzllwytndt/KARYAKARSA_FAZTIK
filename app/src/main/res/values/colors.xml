@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Palet warna KARYAKARSA FAZTIK.
+    Nilainya disalin dari ui/theme/Color.kt agar tampilan XML sama persis
+    dengan tampilan Compose yang berjalan di aplikasi.
+-->
+<resources>
+
+    <!-- Warna merek utama -->
+    <color name="kuning_karsa">#FFFFC928</color>
+    <color name="kuning_karsa_tua">#FFF2A60C</color>
+    <color name="kuning_karsa_muda">#FFFFE9A8</color>
+    <color name="tinta_gelap">#FF17120B</color>
+    <color name="tinta_sedang">#FF3A3328</color>
+
+    <!-- Warna pendukung -->
+    <color name="jingga_senja">#FFFF7A3D</color>
+    <color name="biru_arunika">#FF2E6FB7</color>
+    <color name="hijau_lulus">#FF2E9E6B</color>
+    <color name="merah_peringatan">#FFD64545</color>
+
+    <!-- Permukaan terang -->
+    <color name="latar_terang">#FFFFFBF2</color>
+    <color name="permukaan_terang">#FFFFFFFF</color>
+    <color name="permukaan_varian_terang">#FFF4EEE2</color>
+    <color name="garis_terang">#FFE4DCCB</color>
+    <color name="permukaan_wadah">#FFFDF6E8</color>
+    <color name="permukaan_wadah_tinggi">#FFF8EFDD</color>
+
+    <!-- Latar area baca -->
+    <color name="baca_terang_latar">#FFFFFFFF</color>
+    <color name="baca_terang_teks">#FF1B1B1B</color>
+    <color name="baca_sepia_latar">#FFF6ECD9</color>
+    <color name="baca_sepia_teks">#FF473A26</color>
+    <color name="baca_gelap_latar">#FF121212</color>
+    <color name="baca_gelap_teks">#FFDCD6CC</color>
+
+    <!-- Lapis gelap untuk dialog dan lembar bawah -->
+    <color name="tirai_gelap">#99000000</color>
+    <color name="label_di_atas_cover">#FFFFFFFF</color>
+    <color name="plakat_cover">#CC3A2A1C</color>
+
+    <!-- Delapan pasang warna cover prosedural (lihat PasanganCover di Color.kt) -->
+    <color name="cover_romance_terang">#FFFF8A65</color>
+    <color name="cover_romance_gelap">#FFB8365A</color>
+    <color name="cover_fantasy_terang">#FF7E6BF2</color>
+    <color name="cover_fantasy_gelap">#FF2B2A6B</color>
+    <color name="cover_action_terang">#FFFFB03A</color>
+    <color name="cover_action_gelap">#FFB3300F</color>
+    <color name="cover_comedy_terang">#FF72D572</color>
+    <color name="cover_comedy_gelap">#FF1B7A4B</color>
+    <color name="cover_horror_terang">#FF5A6675</color>
+    <color name="cover_horror_gelap">#FF14171C</color>
+    <color name="cover_mystery_terang">#FF4FB9D6</color>
+    <color name="cover_mystery_gelap">#FF1C4C73</color>
+    <color name="cover_drama_terang">#FFC79BE0</color>
+    <color name="cover_drama_gelap">#FF59306E</color>
+    <color name="cover_slice_terang">#FFFFD773</color>
+    <color name="cover_slice_gelap">#FFBE7B12</color>
+
+</resources>

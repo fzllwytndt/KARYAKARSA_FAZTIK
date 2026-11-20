@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Pil saldo Kakoin pada beranda dan profil. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <solid android:color="@color/kuning_karsa" />
+    <corners android:radius="24dp" />
+</shape>

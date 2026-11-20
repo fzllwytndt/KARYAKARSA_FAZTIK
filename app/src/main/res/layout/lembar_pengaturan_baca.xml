@@ -1,0 +1,238 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Lembar Pengaturan Baca (ModalBottomSheet) - padanan PengaturanBaca pada
+    ui/screens/reader/ReaderScreen.kt.
+    Tangkapan layar acuan: docs/screenshots/06_pengaturan_baca.png
+
+    Susunan mengikuti kode Compose: sudut atas lembar 28dp, pegangan 32x4dp,
+    judul titleLarge, jarak 18dp, baris "Ukuran teks" + nilai sp berwarna primer,
+    penggeser 13 posisi (steps = 11) untuk rentang 14sp-26sp, contoh teks,
+    jarak 20dp, "Tema baca", tiga keripik pilihan tema, lalu catatan DataStore.
+    Latar gelap di belakang lembar adalah tirai (scrim) milik ModalBottomSheet.
+-->
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/lembar_pengaturan_baca"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/tirai_gelap">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/lembar"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:background="@drawable/bg_lembar_bawah"
+        android:paddingBottom="28dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent">
+
+        <!-- Pegangan lembar -->
+        <View
+            android:id="@+id/pegangan"
+            android:layout_width="32dp"
+            android:layout_height="4dp"
+            android:layout_marginTop="16dp"
+            android:background="@drawable/bg_pegangan_lembar"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <TextView
+            android:id="@+id/judul_pengaturan"
+            style="@style/Teks.TitleLarge"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/jarak_tepi"
+            android:layout_marginTop="22dp"
+            android:layout_marginEnd="@dimen/jarak_tepi"
+            android:text="@string/reader_pengaturan_judul"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/pegangan" />
+
+        <TextView
+            android:id="@+id/label_ukuran_teks"
+            style="@style/Teks.TitleSmall"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/jarak_tepi"
+            android:layout_marginTop="18dp"
+            android:text="@string/reader_ukuran_teks"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/judul_pengaturan" />
+
+        <TextView
+            android:id="@+id/nilai_ukuran_teks"
+            style="@style/Teks.LabelLarge"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="8dp"
+            android:textColor="@color/kuning_karsa_tua"
+            app:layout_constraintBottom_toBottomOf="@id/label_ukuran_teks"
+            app:layout_constraintStart_toEndOf="@id/label_ukuran_teks"
+            app:layout_constraintTop_toTopOf="@id/label_ukuran_teks"
+            tools:text="17 sp" />
+
+        <!-- Penggeser ukuran teks: lihat komponen_penggeser_ukuran.xml -->
+        <include
+            android:id="@+id/penggeser_ukuran"
+            layout="@layout/komponen_penggeser_ukuran"
+            android:layout_width="0dp"
+            android:layout_height="44dp"
+            android:layout_marginStart="@dimen/jarak_tepi"
+            android:layout_marginTop="10dp"
+            android:layout_marginEnd="@dimen/jarak_tepi"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/label_ukuran_teks" />
+
+        <!-- Contoh teks memakai ukuran yang sedang dipilih -->
+        <TextView
+            android:id="@+id/contoh_teks"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/jarak_tepi"
+            android:layout_marginTop="8dp"
+            android:layout_marginEnd="@dimen/jarak_tepi"
+            android:lineSpacingMultiplier="1.33"
+            android:text="@string/reader_contoh_teks"
+            android:textColor="@color/tinta_gelap"
+            android:textSize="17sp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/penggeser_ukuran" />
+
+        <TextView
+            android:id="@+id/label_tema_baca"
+            style="@style/Teks.TitleSmall"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/jarak_tepi"
+            android:layout_marginTop="20dp"
+            android:text="@string/reader_tema_baca"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/contoh_teks" />
+
+        <!-- ==================== Pilihan tema baca ==================== -->
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/keripik_tema_terang"
+            android:layout_width="wrap_content"
+            android:layout_height="32dp"
+            android:layout_marginStart="@dimen/jarak_tepi"
+            android:layout_marginTop="8dp"
+            android:background="@drawable/bg_keripik_terpilih"
+            android:paddingStart="8dp"
+            android:paddingEnd="16dp"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/label_tema_baca">
+
+            <View
+                android:id="@+id/warna_tema_terang"
+                android:layout_width="14dp"
+                android:layout_height="14dp"
+                android:background="@drawable/bg_kotak_tema_terang"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <TextView
+                android:id="@+id/label_tema_terang"
+                style="@style/Teks.LabelLarge"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:text="@string/reader_tema_terang"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toEndOf="@id/warna_tema_terang"
+                app:layout_constraintTop_toTopOf="parent" />
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/keripik_tema_sepia"
+            android:layout_width="wrap_content"
+            android:layout_height="32dp"
+            android:layout_marginStart="8dp"
+            android:background="@drawable/bg_keripik_garis"
+            android:paddingStart="8dp"
+            android:paddingEnd="16dp"
+            app:layout_constraintBottom_toBottomOf="@id/keripik_tema_terang"
+            app:layout_constraintStart_toEndOf="@id/keripik_tema_terang"
+            app:layout_constraintTop_toTopOf="@id/keripik_tema_terang">
+
+            <View
+                android:id="@+id/warna_tema_sepia"
+                android:layout_width="14dp"
+                android:layout_height="14dp"
+                android:background="@drawable/bg_kotak_tema_sepia"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <TextView
+                android:id="@+id/label_tema_sepia"
+                style="@style/Teks.LabelLarge"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:text="@string/reader_tema_sepia"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toEndOf="@id/warna_tema_sepia"
+                app:layout_constraintTop_toTopOf="parent" />
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/keripik_tema_gelap"
+            android:layout_width="wrap_content"
+            android:layout_height="32dp"
+            android:layout_marginStart="8dp"
+            android:background="@drawable/bg_keripik_garis"
+            android:paddingStart="8dp"
+            android:paddingEnd="16dp"
+            app:layout_constraintBottom_toBottomOf="@id/keripik_tema_terang"
+            app:layout_constraintStart_toEndOf="@id/keripik_tema_sepia"
+            app:layout_constraintTop_toTopOf="@id/keripik_tema_terang">
+
+            <View
+                android:id="@+id/warna_tema_gelap"
+                android:layout_width="14dp"
+                android:layout_height="14dp"
+                android:background="@drawable/bg_kotak_tema_gelap"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <TextView
+                android:id="@+id/label_tema_gelap"
+                style="@style/Teks.LabelLarge"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:text="@string/reader_tema_gelap"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toEndOf="@id/warna_tema_gelap"
+                app:layout_constraintTop_toTopOf="parent" />
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <TextView
+            android:id="@+id/catatan_datastore"
+            style="@style/Teks.LabelSmall"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/jarak_tepi"
+            android:layout_marginTop="16dp"
+            android:layout_marginEnd="@dimen/jarak_tepi"
+            android:text="@string/reader_catatan_datastore"
+            android:textColor="@color/tinta_sedang"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/keripik_tema_terang" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

@@ -1,0 +1,438 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Layar Kategori & Genre - padanan CategoryScreen pada ui/screens/category/CategoryScreen.kt.
+    Tangkapan layar acuan: docs/screenshots/15_kategori.png
+
+    Susunan mengikuti kode Compose: bilah atas 56dp berwarna surface, lalu kisi dua kolom
+    dengan tepi 16dp dan jarak antarkartu 12dp. Setiap kartu setinggi 96dp, sudut 16dp,
+    memakai gradasi pasangan warna genre (PasanganCover pada ui/theme/Color.kt).
+-->
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/layar_kategori"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/latar_terang">
+
+    <!-- ==================== Bilah atas ==================== -->
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/bilah_atas"
+        android:layout_width="0dp"
+        android:layout_height="@dimen/tinggi_bilah_atas"
+        android:background="@color/permukaan_terang"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <ImageView
+            android:id="@+id/tombol_kembali"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:layout_marginStart="4dp"
+            android:contentDescription="@string/desk_kembali"
+            android:padding="12dp"
+            android:src="@drawable/ic_panah_kembali"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <TextView
+            android:id="@+id/judul_bilah"
+            style="@style/Teks.TitleLarge"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="4dp"
+            android:layout_marginEnd="16dp"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:text="@string/kategori_judul"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toEndOf="@id/tombol_kembali"
+            app:layout_constraintTop_toTopOf="parent" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <!-- ==================== Kisi genre dua kolom ==================== -->
+    <ScrollView
+        android:id="@+id/gulir_kategori"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:clipToPadding="false"
+        android:padding="@dimen/jarak_tepi"
+        android:scrollbars="none"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/bilah_atas">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <!-- Garis bantu tengah: jarak antarkolom 12dp (6dp + 6dp) -->
+            <androidx.constraintlayout.widget.Guideline
+                android:id="@+id/garis_tengah"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                app:layout_constraintGuide_percent="0.5" />
+
+            <!-- Kartu genre Romance -->
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/kartu_romance"
+                android:layout_width="0dp"
+                android:layout_height="96dp"
+                android:layout_marginStart="0dp"
+                android:layout_marginTop="0dp"
+                android:layout_marginEnd="6dp"
+                android:background="@drawable/bg_genre_romance"
+                app:layout_constraintEnd_toEndOf="@id/garis_tengah"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent">
+
+                <TextView
+                    android:id="@+id/nama_romance"
+                    style="@style/Teks.TitleMedium"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="12dp"
+                    android:layout_marginEnd="12dp"
+                    android:ellipsize="end"
+                    android:maxLines="1"
+                    android:text="@string/genre_romance"
+                    android:textColor="@color/label_di_atas_cover"
+                    android:textStyle="bold"
+                    app:layout_constraintBottom_toTopOf="@id/jumlah_romance"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent" />
+
+                <TextView
+                    android:id="@+id/jumlah_romance"
+                    style="@style/Teks.LabelSmall"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="12dp"
+                    android:layout_marginEnd="12dp"
+                    android:layout_marginBottom="12dp"
+                    android:textColor="@color/label_di_atas_cover"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    tools:text="2 karya" />
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+            <!-- Kartu genre Fantasy -->
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/kartu_fantasy"
+                android:layout_width="0dp"
+                android:layout_height="96dp"
+                android:layout_marginStart="6dp"
+                android:layout_marginTop="0dp"
+                android:layout_marginEnd="0dp"
+                android:background="@drawable/bg_genre_fantasy"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="@id/garis_tengah"
+                app:layout_constraintTop_toTopOf="parent">
+
+                <TextView
+                    android:id="@+id/nama_fantasy"
+                    style="@style/Teks.TitleMedium"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="12dp"
+                    android:layout_marginEnd="12dp"
+                    android:ellipsize="end"
+                    android:maxLines="1"
+                    android:text="@string/genre_fantasy"
+                    android:textColor="@color/label_di_atas_cover"
+                    android:textStyle="bold"
+                    app:layout_constraintBottom_toTopOf="@id/jumlah_fantasy"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent" />
+
+                <TextView
+                    android:id="@+id/jumlah_fantasy"
+                    style="@style/Teks.LabelSmall"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="12dp"
+                    android:layout_marginEnd="12dp"
+                    android:layout_marginBottom="12dp"
+                    android:textColor="@color/label_di_atas_cover"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    tools:text="2 karya" />
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+            <!-- Kartu genre Action -->
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/kartu_action"
+                android:layout_width="0dp"
+                android:layout_height="96dp"
+                android:layout_marginStart="0dp"
+                android:layout_marginTop="12dp"
+                android:layout_marginEnd="6dp"
+                android:background="@drawable/bg_genre_action"
+                app:layout_constraintEnd_toEndOf="@id/garis_tengah"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/kartu_romance">
+
+                <TextView
+                    android:id="@+id/nama_action"
+                    style="@style/Teks.TitleMedium"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="12dp"
+                    android:layout_marginEnd="12dp"
+                    android:ellipsize="end"
+                    android:maxLines="1"
+                    android:text="@string/genre_action"
+                    android:textColor="@color/label_di_atas_cover"
+                    android:textStyle="bold"
+                    app:layout_constraintBottom_toTopOf="@id/jumlah_action"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent" />
+
+                <TextView
+                    android:id="@+id/jumlah_action"
+                    style="@style/Teks.LabelSmall"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="12dp"
+                    android:layout_marginEnd="12dp"
+                    android:layout_marginBottom="12dp"
+                    android:textColor="@color/label_di_atas_cover"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    tools:text="1 karya" />
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+            <!-- Kartu genre Comedy -->
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/kartu_comedy"
+                android:layout_width="0dp"
+                android:layout_height="96dp"
+                android:layout_marginStart="6dp"
+                android:layout_marginTop="12dp"
+                android:layout_marginEnd="0dp"
+                android:background="@drawable/bg_genre_comedy"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="@id/garis_tengah"
+                app:layout_constraintTop_toBottomOf="@id/kartu_fantasy">
+
+                <TextView
+                    android:id="@+id/nama_comedy"
+                    style="@style/Teks.TitleMedium"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="12dp"
+                    android:layout_marginEnd="12dp"
+                    android:ellipsize="end"
+                    android:maxLines="1"
+                    android:text="@string/genre_comedy"
+                    android:textColor="@color/label_di_atas_cover"
+                    android:textStyle="bold"
+                    app:layout_constraintBottom_toTopOf="@id/jumlah_comedy"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent" />
+
+                <TextView
+                    android:id="@+id/jumlah_comedy"
+                    style="@style/Teks.LabelSmall"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="12dp"
+                    android:layout_marginEnd="12dp"
+                    android:layout_marginBottom="12dp"
+                    android:textColor="@color/label_di_atas_cover"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    tools:text="2 karya" />
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+            <!-- Kartu genre Horror -->
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/kartu_horror"
+                android:layout_width="0dp"
+                android:layout_height="96dp"
+                android:layout_marginStart="0dp"
+                android:layout_marginTop="12dp"
+                android:layout_marginEnd="6dp"
+                android:background="@drawable/bg_genre_horror"
+                app:layout_constraintEnd_toEndOf="@id/garis_tengah"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/kartu_action">
+
+                <TextView
+                    android:id="@+id/nama_horror"
+                    style="@style/Teks.TitleMedium"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="12dp"
+                    android:layout_marginEnd="12dp"
+                    android:ellipsize="end"
+                    android:maxLines="1"
+                    android:text="@string/genre_horror"
+                    android:textColor="@color/label_di_atas_cover"
+                    android:textStyle="bold"
+                    app:layout_constraintBottom_toTopOf="@id/jumlah_horror"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent" />
+
+                <TextView
+                    android:id="@+id/jumlah_horror"
+                    style="@style/Teks.LabelSmall"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="12dp"
+                    android:layout_marginEnd="12dp"
+                    android:layout_marginBottom="12dp"
+                    android:textColor="@color/label_di_atas_cover"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    tools:text="2 karya" />
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+            <!-- Kartu genre Mystery -->
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/kartu_mystery"
+                android:layout_width="0dp"
+                android:layout_height="96dp"
+                android:layout_marginStart="6dp"
+                android:layout_marginTop="12dp"
+                android:layout_marginEnd="0dp"
+                android:background="@drawable/bg_genre_mystery"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="@id/garis_tengah"
+                app:layout_constraintTop_toBottomOf="@id/kartu_comedy">
+
+                <TextView
+                    android:id="@+id/nama_mystery"
+                    style="@style/Teks.TitleMedium"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="12dp"
+                    android:layout_marginEnd="12dp"
+                    android:ellipsize="end"
+                    android:maxLines="1"
+                    android:text="@string/genre_mystery"
+                    android:textColor="@color/label_di_atas_cover"
+                    android:textStyle="bold"
+                    app:layout_constraintBottom_toTopOf="@id/jumlah_mystery"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent" />
+
+                <TextView
+                    android:id="@+id/jumlah_mystery"
+                    style="@style/Teks.LabelSmall"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="12dp"
+                    android:layout_marginEnd="12dp"
+                    android:layout_marginBottom="12dp"
+                    android:textColor="@color/label_di_atas_cover"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    tools:text="2 karya" />
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+            <!-- Kartu genre Drama -->
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/kartu_drama"
+                android:layout_width="0dp"
+                android:layout_height="96dp"
+                android:layout_marginStart="0dp"
+                android:layout_marginTop="12dp"
+                android:layout_marginEnd="6dp"
+                android:background="@drawable/bg_genre_drama"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="@id/garis_tengah"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/kartu_horror">
+
+                <TextView
+                    android:id="@+id/nama_drama"
+                    style="@style/Teks.TitleMedium"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="12dp"
+                    android:layout_marginEnd="12dp"
+                    android:ellipsize="end"
+                    android:maxLines="1"
+                    android:text="@string/genre_drama"
+                    android:textColor="@color/label_di_atas_cover"
+                    android:textStyle="bold"
+                    app:layout_constraintBottom_toTopOf="@id/jumlah_drama"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent" />
+
+                <TextView
+                    android:id="@+id/jumlah_drama"
+                    style="@style/Teks.LabelSmall"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="12dp"
+                    android:layout_marginEnd="12dp"
+                    android:layout_marginBottom="12dp"
+                    android:textColor="@color/label_di_atas_cover"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    tools:text="1 karya" />
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+            <!-- Kartu genre Slice of Life -->
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/kartu_slice"
+                android:layout_width="0dp"
+                android:layout_height="96dp"
+                android:layout_marginStart="6dp"
+                android:layout_marginTop="12dp"
+                android:layout_marginEnd="0dp"
+                android:background="@drawable/bg_genre_slice"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="@id/garis_tengah"
+                app:layout_constraintTop_toBottomOf="@id/kartu_mystery">
+
+                <TextView
+                    android:id="@+id/nama_slice"
+                    style="@style/Teks.TitleMedium"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="12dp"
+                    android:layout_marginEnd="12dp"
+                    android:ellipsize="end"
+                    android:maxLines="1"
+                    android:text="@string/genre_slice_of_life"
+                    android:textColor="@color/label_di_atas_cover"
+                    android:textStyle="bold"
+                    app:layout_constraintBottom_toTopOf="@id/jumlah_slice"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent" />
+
+                <TextView
+                    android:id="@+id/jumlah_slice"
+                    style="@style/Teks.LabelSmall"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="12dp"
+                    android:layout_marginEnd="12dp"
+                    android:layout_marginBottom="12dp"
+                    android:textColor="@color/label_di_atas_cover"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    tools:text="2 karya" />
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </ScrollView>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

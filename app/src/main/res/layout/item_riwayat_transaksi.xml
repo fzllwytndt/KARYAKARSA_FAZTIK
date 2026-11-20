@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Baris riwayat transaksi Kakoin — padanan BarisTransaksi di KakoinScreen.kt.
+    Sudut 12dp, isi berjarak 12dp, lingkaran ikon 36dp dengan warna 12% dari warna nilai.
+    Nilai positif memakai warna primer, nilai negatif memakai warna error.
+-->
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/baris_transaksi"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@drawable/bg_kartu_12"
+    android:padding="12dp">
+
+    <ImageView
+        android:id="@+id/ikon_transaksi"
+        android:layout_width="36dp"
+        android:layout_height="36dp"
+        android:background="@drawable/bg_lingkaran_transaksi_masuk"
+        android:contentDescription="@null"
+        android:padding="9dp"
+        android:src="@drawable/ic_tren_naik"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <TextView
+        android:id="@+id/keterangan_transaksi"
+        style="@style/Teks.BodyMedium"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="12dp"
+        android:maxLines="2"
+        app:layout_constraintBottom_toTopOf="@id/jenis_transaksi"
+        app:layout_constraintEnd_toStartOf="@id/nilai_transaksi"
+        app:layout_constraintStart_toEndOf="@id/ikon_transaksi"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintVertical_chainStyle="packed"
+        tools:text="Saldo awal pengguna baru" />
+
+    <TextView
+        android:id="@+id/jenis_transaksi"
+        style="@style/Teks.LabelSmall"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:textColor="@color/tinta_sedang"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="@id/keterangan_transaksi"
+        app:layout_constraintStart_toStartOf="@id/keterangan_transaksi"
+        app:layout_constraintTop_toBottomOf="@id/keterangan_transaksi"
+        tools:text="Bonus · 19 Nov 2026, 10.55" />
+
+    <TextView
+        android:id="@+id/nilai_transaksi"
+        style="@style/Teks.TitleSmall"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="8dp"
+        android:textColor="@color/kuning_karsa_tua"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        tools:text="+1.000.000" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

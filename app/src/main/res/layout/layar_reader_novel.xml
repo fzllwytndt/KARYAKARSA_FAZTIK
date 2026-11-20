@@ -1,0 +1,196 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Layar Reader Novel — padanan ui/screens/reader/ReaderScreen.kt bagian isNovel.
+    Tangkapan layar acuan: docs/screenshots/05_reader_novel.png
+
+    Susunan mengikuti kode Compose: bilah atas 64dp (judul bab titleMedium + keterangan
+    labelSmall), isi dengan tepi 16dp, jarak atas 10dp dan bawah 28dp, judul bab titleLarge,
+    jarak 14dp, lalu paragraf berukuran sesuai pengaturan (baku 17sp, tinggi baris 1,72x)
+    dengan jarak bawah 16dp, dan tombol navigasi bab berjarak 10dp.
+
+    Warna latar dan warna teks mengikuti tema baca:
+    Terang  -> @color/baca_terang_latar + @color/baca_terang_teks
+    Sepia   -> @color/baca_sepia_latar  + @color/baca_sepia_teks
+    Gelap   -> @color/baca_gelap_latar  + @color/baca_gelap_teks
+-->
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/layar_reader_novel"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/baca_terang_latar">
+
+    <!-- ==================== Bilah atas ==================== -->
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/bilah_atas"
+        android:layout_width="0dp"
+        android:layout_height="@dimen/tinggi_bilah_atas"
+        android:background="@color/baca_terang_latar"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <ImageView
+            android:id="@+id/tombol_kembali"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:layout_marginStart="4dp"
+            android:contentDescription="@string/desk_kembali"
+            android:padding="12dp"
+            android:src="@drawable/ic_panah_kembali"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <TextView
+            android:id="@+id/judul_bab"
+            style="@style/Teks.TitleMedium"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="4dp"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:textColor="@color/baca_terang_teks"
+            app:layout_constraintBottom_toTopOf="@id/keterangan_bab"
+            app:layout_constraintEnd_toStartOf="@id/tombol_pengaturan_baca"
+            app:layout_constraintStart_toEndOf="@id/tombol_kembali"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintVertical_chainStyle="packed"
+            tools:text="Undakan Ketiga dari Atas" />
+
+        <TextView
+            android:id="@+id/keterangan_bab"
+            style="@style/Teks.LabelSmall"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:textColor="@color/baca_terang_teks"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="@id/judul_bab"
+            app:layout_constraintStart_toStartOf="@id/judul_bab"
+            app:layout_constraintTop_toBottomOf="@id/judul_bab"
+            tools:text="Bab 1 dari 4 · Senja di Ujung Tangga" />
+
+        <ImageView
+            android:id="@+id/tombol_pengaturan_baca"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:layout_marginEnd="4dp"
+            android:contentDescription="@string/desk_pengaturan_baca"
+            android:padding="12dp"
+            android:src="@drawable/ic_ukuran_teks"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <!-- ==================== Isi bab ==================== -->
+    <ScrollView
+        android:id="@+id/gulir_bab"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:clipToPadding="false"
+        android:paddingStart="@dimen/jarak_tepi"
+        android:paddingTop="10dp"
+        android:paddingEnd="@dimen/jarak_tepi"
+        android:paddingBottom="28dp"
+        android:scrollbars="none"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/bilah_atas">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <TextView
+                android:id="@+id/judul_isi_bab"
+                style="@style/Teks.TitleLarge"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:textColor="@color/baca_terang_teks"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                tools:text="Bab 1 — Undakan Ketiga dari Atas" />
+
+            <TextView
+                android:id="@+id/paragraf_1"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:lineSpacingMultiplier="1.43"
+                android:paddingBottom="16dp"
+                android:textColor="@color/baca_terang_teks"
+                android:textSize="17sp"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/judul_isi_bab"
+                tools:text="Tangga darurat di sisi barat gedung Fakultas Teknik selalu sepi pada pukul lima sore. Itulah alasan Lira memilihnya. Di sana ia bisa duduk di undakan ketiga dari atas, menyandarkan punggung ke dinding yang masih hangat, dan membiarkan matahari memerah pelan-pelan di balik menara air kampus tanpa seseorang bertanya kenapa matanya sembap." />
+
+            <TextView
+                android:id="@+id/paragraf_2"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:lineSpacingMultiplier="1.43"
+                android:paddingBottom="16dp"
+                android:textColor="@color/baca_terang_teks"
+                android:textSize="17sp"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/paragraf_1"
+                tools:text="Hari itu undakan ketiga sudah terisi. Seorang lelaki berkemeja kotak-kotak duduk di sana, memangku papan gambar, dan menatap kertasnya dengan dahi yang bergaris-garis seperti orang sedang bertengkar dengan dirinya sendiri." />
+
+            <!-- ============ Navigasi bab ============ -->
+            <TextView
+                android:id="@+id/tombol_bab_sebelumnya"
+                style="@style/Teks.LabelLarge"
+                android:layout_width="0dp"
+                android:layout_height="40dp"
+                android:layout_marginTop="10dp"
+                android:background="@drawable/bg_tombol_garis"
+                android:gravity="center"
+                android:text="@string/reader_sebelumnya"
+                app:layout_constraintEnd_toStartOf="@id/tombol_bab_berikutnya"
+                app:layout_constraintHorizontal_weight="1"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/paragraf_2" />
+
+            <TextView
+                android:id="@+id/tombol_bab_berikutnya"
+                style="@style/Teks.LabelLarge"
+                android:layout_width="0dp"
+                android:layout_height="40dp"
+                android:layout_marginStart="10dp"
+                android:background="@drawable/bg_tombol_kecil"
+                android:gravity="center"
+                app:layout_constraintBottom_toBottomOf="@id/tombol_bab_sebelumnya"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintHorizontal_weight="1"
+                app:layout_constraintStart_toEndOf="@id/tombol_bab_sebelumnya"
+                app:layout_constraintTop_toTopOf="@id/tombol_bab_sebelumnya"
+                tools:text="Bab 2" />
+
+            <!-- Keterangan ini muncul bila bab berikutnya berstatus premium -->
+            <TextView
+                android:id="@+id/catatan_bab_premium"
+                style="@style/Teks.LabelSmall"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:text="@string/reader_catatan_premium"
+                android:textColor="@color/tinta_sedang"
+                android:visibility="gone"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/tombol_bab_sebelumnya"
+                tools:visibility="visible" />
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </ScrollView>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

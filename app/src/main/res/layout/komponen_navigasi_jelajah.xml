@@ -1,0 +1,147 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Bilah navigasi bawah (NavigationBar Material 3) - padanan KaryaKarsaNavHost.kt.
+    Tinggi 80dp, latar surfaceContainer, penanda item aktif 64x32dp berwarna
+    secondaryContainer, ikon 24dp, label labelMedium 12sp.
+    Berkas ini memperlihatkan keadaan ketika tab "Jelajah" sedang dipilih.
+-->
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/navigasi_bawah"
+    android:layout_width="match_parent"
+    android:layout_height="@dimen/tinggi_navigasi_bawah"
+    android:background="@color/permukaan_wadah">
+
+    <!-- Penanda item yang sedang dipilih -->
+    <View
+        android:id="@+id/penanda_aktif"
+        android:layout_width="64dp"
+        android:layout_height="32dp"
+        android:layout_marginTop="12dp"
+        android:background="@drawable/bg_navigasi_terpilih"
+        app:layout_constraintEnd_toEndOf="@id/label_nav_jelajah"
+        app:layout_constraintStart_toStartOf="@id/label_nav_jelajah"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <ImageView
+        android:id="@+id/ikon_nav_beranda"
+        android:layout_width="24dp"
+        android:layout_height="24dp"
+        android:contentDescription="@string/nav_beranda"
+        android:src="@drawable/ic_beranda"
+        app:layout_constraintBottom_toBottomOf="@id/penanda_aktif"
+        app:layout_constraintEnd_toEndOf="@id/label_nav_beranda"
+        app:layout_constraintStart_toStartOf="@id/label_nav_beranda"
+        app:layout_constraintTop_toTopOf="@id/penanda_aktif" />
+
+    <TextView
+        android:id="@+id/label_nav_beranda"
+        style="@style/Teks.LabelMedium"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:gravity="center"
+        android:text="@string/nav_beranda"
+        android:textColor="@color/tinta_sedang"
+        app:layout_constraintEnd_toStartOf="@id/label_nav_jelajah"
+        app:layout_constraintHorizontal_chainStyle="spread"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/penanda_aktif" />
+
+    <ImageView
+        android:id="@+id/ikon_nav_jelajah"
+        android:layout_width="24dp"
+        android:layout_height="24dp"
+        android:contentDescription="@string/nav_jelajah"
+        android:src="@drawable/ic_jelajah"
+        app:layout_constraintBottom_toBottomOf="@id/penanda_aktif"
+        app:layout_constraintEnd_toEndOf="@id/label_nav_jelajah"
+        app:layout_constraintStart_toStartOf="@id/label_nav_jelajah"
+        app:layout_constraintTop_toTopOf="@id/penanda_aktif" />
+
+    <TextView
+        android:id="@+id/label_nav_jelajah"
+        style="@style/Teks.LabelMedium"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:text="@string/nav_jelajah"
+        android:textColor="@color/jingga_senja"
+        app:layout_constraintBottom_toBottomOf="@id/label_nav_beranda"
+        app:layout_constraintEnd_toStartOf="@id/label_nav_koleksi"
+        app:layout_constraintStart_toEndOf="@id/label_nav_beranda"
+        app:layout_constraintTop_toTopOf="@id/label_nav_beranda" />
+
+    <ImageView
+        android:id="@+id/ikon_nav_koleksi"
+        android:layout_width="24dp"
+        android:layout_height="24dp"
+        android:contentDescription="@string/nav_koleksi"
+        android:src="@drawable/ic_koleksi"
+        app:layout_constraintBottom_toBottomOf="@id/penanda_aktif"
+        app:layout_constraintEnd_toEndOf="@id/label_nav_koleksi"
+        app:layout_constraintStart_toStartOf="@id/label_nav_koleksi"
+        app:layout_constraintTop_toTopOf="@id/penanda_aktif" />
+
+    <TextView
+        android:id="@+id/label_nav_koleksi"
+        style="@style/Teks.LabelMedium"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:text="@string/nav_koleksi"
+        android:textColor="@color/tinta_sedang"
+        app:layout_constraintBottom_toBottomOf="@id/label_nav_beranda"
+        app:layout_constraintEnd_toStartOf="@id/label_nav_kakoin"
+        app:layout_constraintStart_toEndOf="@id/label_nav_jelajah"
+        app:layout_constraintTop_toTopOf="@id/label_nav_beranda" />
+
+    <ImageView
+        android:id="@+id/ikon_nav_kakoin"
+        android:layout_width="24dp"
+        android:layout_height="24dp"
+        android:contentDescription="@string/nav_kakoin"
+        android:src="@drawable/ic_kakoin"
+        app:layout_constraintBottom_toBottomOf="@id/penanda_aktif"
+        app:layout_constraintEnd_toEndOf="@id/label_nav_kakoin"
+        app:layout_constraintStart_toStartOf="@id/label_nav_kakoin"
+        app:layout_constraintTop_toTopOf="@id/penanda_aktif" />
+
+    <TextView
+        android:id="@+id/label_nav_kakoin"
+        style="@style/Teks.LabelMedium"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:text="@string/nav_kakoin"
+        android:textColor="@color/tinta_sedang"
+        app:layout_constraintBottom_toBottomOf="@id/label_nav_beranda"
+        app:layout_constraintEnd_toStartOf="@id/label_nav_profil"
+        app:layout_constraintStart_toEndOf="@id/label_nav_koleksi"
+        app:layout_constraintTop_toTopOf="@id/label_nav_beranda" />
+
+    <ImageView
+        android:id="@+id/ikon_nav_profil"
+        android:layout_width="24dp"
+        android:layout_height="24dp"
+        android:contentDescription="@string/nav_profil"
+        android:src="@drawable/ic_profil"
+        app:layout_constraintBottom_toBottomOf="@id/penanda_aktif"
+        app:layout_constraintEnd_toEndOf="@id/label_nav_profil"
+        app:layout_constraintStart_toStartOf="@id/label_nav_profil"
+        app:layout_constraintTop_toTopOf="@id/penanda_aktif" />
+
+    <TextView
+        android:id="@+id/label_nav_profil"
+        style="@style/Teks.LabelMedium"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:text="@string/nav_profil"
+        android:textColor="@color/tinta_sedang"
+        app:layout_constraintBottom_toBottomOf="@id/label_nav_beranda"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toEndOf="@id/label_nav_kakoin"
+        app:layout_constraintTop_toTopOf="@id/label_nav_beranda" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

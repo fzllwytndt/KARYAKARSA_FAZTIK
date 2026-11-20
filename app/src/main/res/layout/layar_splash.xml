@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Layar pembuka (Splash) — padanan ui/screens/splash/SplashScreen.kt.
+    Tangkapan layar acuan: docs/screenshots/00_splash.png
+
+    Ukuran mengikuti kode Compose:
+    lambang 104dp sudut 26dp, teks "KK" 40sp Black, judul headlineSmall 24sp,
+    slogan bodyMedium 14sp, dan identitas kelompok berjarak 36dp dari tepi bawah.
+-->
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/layar_splash"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/bg_splash">
+
+    <TextView
+        android:id="@+id/lambang_aplikasi"
+        android:layout_width="104dp"
+        android:layout_height="104dp"
+        android:background="@drawable/bg_logo_splash"
+        android:gravity="center"
+        android:includeFontPadding="false"
+        android:text="@string/splash_inisial"
+        android:textColor="@color/kuning_karsa"
+        android:textSize="40sp"
+        android:textStyle="bold"
+        app:layout_constraintBottom_toTopOf="@id/judul_aplikasi"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintVertical_chainStyle="packed" />
+
+    <TextView
+        android:id="@+id/judul_aplikasi"
+        style="@style/Teks.HeadlineSmall"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="24dp"
+        android:layout_marginTop="20dp"
+        android:layout_marginEnd="24dp"
+        android:gravity="center"
+        android:text="@string/splash_judul"
+        app:layout_constraintBottom_toTopOf="@id/slogan_aplikasi"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/lambang_aplikasi" />
+
+    <TextView
+        android:id="@+id/slogan_aplikasi"
+        style="@style/Teks.BodyMedium"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="24dp"
+        android:layout_marginTop="6dp"
+        android:layout_marginEnd="24dp"
+        android:gravity="center"
+        android:text="@string/splash_slogan"
+        android:textColor="#BF17120B"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/judul_aplikasi" />
+
+    <TextView
+        android:id="@+id/identitas_kelompok"
+        style="@style/Teks.LabelMedium"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="36dp"
+        android:text="@string/splash_kelompok"
+        android:textColor="#B317120B"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

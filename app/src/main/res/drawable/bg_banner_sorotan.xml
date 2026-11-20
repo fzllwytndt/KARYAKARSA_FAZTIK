@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Banner sorotan beranda: gradasi mendatar pasangan warna cover, sudut 16dp. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <gradient
+        android:angle="0"
+        android:startColor="@color/cover_romance_gelap"
+        android:endColor="@color/cover_romance_terang"
+        android:type="linear" />
+    <corners android:radius="@dimen/sudut_kartu" />
+</shape>

@@ -1,0 +1,20 @@
+# Berkas hasil build
+*.iml
+.gradle/
+build/
+app/build/
+captures/
+.externalNativeBuild/
+.cxx/
+
+# Konfigurasi lokal (berisi lokasi SDK komputer masing-masing)
+local.properties
+
+# Android Studio / IntelliJ
+.idea/
+*.hprof
+
+# Sistem operasi
+.DS_Store
+Thumbs.db
+.kotlin/

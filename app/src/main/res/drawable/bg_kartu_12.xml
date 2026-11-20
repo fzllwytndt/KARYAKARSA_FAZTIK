@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Latar kartu Surface berwarna putih dengan sudut 12dp (baris bab, paket, transaksi). -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <solid android:color="@color/permukaan_terang" />
+    <corners android:radius="12dp" />
+</shape>

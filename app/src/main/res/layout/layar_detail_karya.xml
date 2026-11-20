@@ -1,0 +1,390 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Layar Detail Karya — padanan ui/screens/detail/DetailScreen.kt.
+    Tangkapan layar acuan: docs/screenshots/03_detail_karya.png dan 04_daftar_bab.png
+
+    Susunan mengikuti kode Compose (jarak antarbagian 14dp):
+    bilah atas 64dp (tombol kembali + judul + tombol koleksi) ·
+    kepala detail (cover 118x168dp + keterangan) · tombol "Mulai Baca" setinggi 48dp ·
+    sinopsis maksimal 4 baris + tautan "Baca selengkapnya" · "Daftar Bab (n)" ·
+    baris bab berjarak 14dp.
+-->
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/layar_detail_karya"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/latar_terang">
+
+    <!-- ==================== Bilah atas ==================== -->
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/bilah_atas"
+        android:layout_width="0dp"
+        android:layout_height="@dimen/tinggi_bilah_atas"
+        android:background="@color/permukaan_terang"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <ImageView
+            android:id="@+id/tombol_kembali"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:layout_marginStart="4dp"
+            android:contentDescription="@string/desk_kembali"
+            android:padding="12dp"
+            android:src="@drawable/ic_panah_kembali"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <TextView
+            android:id="@+id/judul_bilah"
+            style="@style/Teks.TitleLarge"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="4dp"
+            android:ellipsize="end"
+            android:maxLines="1"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toStartOf="@id/tombol_koleksi_bilah"
+            app:layout_constraintStart_toEndOf="@id/tombol_kembali"
+            app:layout_constraintTop_toTopOf="parent"
+            tools:text="Senja di Ujung Tangga" />
+
+        <ImageView
+            android:id="@+id/tombol_koleksi_bilah"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:layout_marginEnd="4dp"
+            android:contentDescription="@string/desk_simpan_koleksi"
+            android:padding="12dp"
+            android:src="@drawable/ic_koleksi_terisi"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <ScrollView
+        android:id="@+id/gulir_detail"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:clipToPadding="false"
+        android:paddingBottom="28dp"
+        android:scrollbars="none"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/bilah_atas">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <!-- ============ Kepala detail: cover 118x168dp ============ -->
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/cover_karya"
+                android:layout_width="118dp"
+                android:layout_height="168dp"
+                android:layout_marginStart="@dimen/jarak_tepi"
+                android:layout_marginTop="8dp"
+                android:background="@drawable/bg_cover_romance"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent">
+
+                <View
+                    android:layout_width="0dp"
+                    android:layout_height="92dp"
+                    android:background="@drawable/bg_scrim_cover"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent" />
+
+                <TextView
+                    android:id="@+id/plakat_jenis"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_margin="6dp"
+                    android:background="@drawable/bg_plakat_cover"
+                    android:fontFamily="sans-serif-medium"
+                    android:includeFontPadding="false"
+                    android:paddingStart="6dp"
+                    android:paddingTop="2dp"
+                    android:paddingEnd="6dp"
+                    android:paddingBottom="2dp"
+                    android:textColor="@color/label_di_atas_cover"
+                    android:textSize="9sp"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintTop_toTopOf="parent"
+                    tools:text="Novel" />
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+            <TextView
+                android:id="@+id/judul_karya"
+                style="@style/Teks.TitleLarge"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="14dp"
+                android:layout_marginEnd="@dimen/jarak_tepi"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toEndOf="@id/cover_karya"
+                app:layout_constraintTop_toTopOf="@id/cover_karya"
+                tools:text="Senja di Ujung Tangga" />
+
+            <TextView
+                android:id="@+id/nama_penulis"
+                style="@style/Teks.BodyMedium"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:textColor="@color/tinta_sedang"
+                app:layout_constraintEnd_toEndOf="@id/judul_karya"
+                app:layout_constraintStart_toStartOf="@id/judul_karya"
+                app:layout_constraintTop_toBottomOf="@id/judul_karya"
+                tools:text="Anindya Prameswari" />
+
+            <TextView
+                android:id="@+id/label_jenis"
+                style="@style/LabelGenre.Sorot"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                app:layout_constraintStart_toStartOf="@id/judul_karya"
+                app:layout_constraintTop_toBottomOf="@id/nama_penulis"
+                tools:text="Novel" />
+
+            <TextView
+                android:id="@+id/label_genre"
+                style="@style/LabelGenre"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="6dp"
+                app:layout_constraintBottom_toBottomOf="@id/label_jenis"
+                app:layout_constraintStart_toEndOf="@id/label_jenis"
+                app:layout_constraintTop_toTopOf="@id/label_jenis"
+                tools:text="Romance" />
+
+            <ImageView
+                android:id="@+id/ikon_bintang"
+                android:layout_width="15dp"
+                android:layout_height="15dp"
+                android:layout_marginTop="10dp"
+                android:contentDescription="@null"
+                android:src="@drawable/ic_bintang"
+                app:layout_constraintStart_toStartOf="@id/judul_karya"
+                app:layout_constraintTop_toBottomOf="@id/label_jenis" />
+
+            <TextView
+                android:id="@+id/nilai_rating"
+                style="@style/Teks.LabelLarge"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="4dp"
+                app:layout_constraintBottom_toBottomOf="@id/ikon_bintang"
+                app:layout_constraintStart_toEndOf="@id/ikon_bintang"
+                app:layout_constraintTop_toTopOf="@id/ikon_bintang"
+                tools:text="4.8" />
+
+            <ImageView
+                android:id="@+id/ikon_pembaca"
+                android:layout_width="15dp"
+                android:layout_height="15dp"
+                android:layout_marginStart="12dp"
+                android:contentDescription="@null"
+                android:src="@drawable/ic_mata"
+                app:layout_constraintBottom_toBottomOf="@id/ikon_bintang"
+                app:layout_constraintStart_toEndOf="@id/nilai_rating"
+                app:layout_constraintTop_toTopOf="@id/ikon_bintang" />
+
+            <TextView
+                android:id="@+id/jumlah_pembaca"
+                style="@style/Teks.LabelLarge"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="4dp"
+                android:textColor="@color/tinta_sedang"
+                app:layout_constraintBottom_toBottomOf="@id/ikon_pembaca"
+                app:layout_constraintStart_toEndOf="@id/ikon_pembaca"
+                app:layout_constraintTop_toTopOf="@id/ikon_pembaca"
+                tools:text="182,4 rb" />
+
+            <TextView
+                android:id="@+id/tagline_karya"
+                style="@style/Teks.BodySmall"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:textColor="@color/tinta_sedang"
+                app:layout_constraintEnd_toEndOf="@id/judul_karya"
+                app:layout_constraintStart_toStartOf="@id/judul_karya"
+                app:layout_constraintTop_toBottomOf="@id/ikon_bintang"
+                tools:text="Dua orang, satu undakan tangga, dan senja yang jujur." />
+
+            <!-- ============ Tombol aksi ============ -->
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/tombol_mulai_baca"
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:layout_marginStart="@dimen/jarak_tepi"
+                android:layout_marginTop="14dp"
+                android:background="@drawable/bg_tombol_utama"
+                app:layout_constraintEnd_toStartOf="@id/tombol_koleksi"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/cover_karya">
+
+                <ImageView
+                    android:id="@+id/ikon_mulai_baca"
+                    android:layout_width="18dp"
+                    android:layout_height="18dp"
+                    android:contentDescription="@null"
+                    android:src="@drawable/ic_buku"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toStartOf="@id/label_mulai_baca"
+                    app:layout_constraintHorizontal_chainStyle="packed"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent" />
+
+                <TextView
+                    android:id="@+id/label_mulai_baca"
+                    style="@style/Teks.LabelLarge"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp"
+                    android:text="@string/detail_mulai_baca"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toEndOf="@id/ikon_mulai_baca"
+                    app:layout_constraintTop_toTopOf="parent" />
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+            <ImageView
+                android:id="@+id/tombol_koleksi"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:layout_marginStart="10dp"
+                android:layout_marginEnd="@dimen/jarak_tepi"
+                android:background="@drawable/bg_tombol_sekunder"
+                android:contentDescription="@string/desk_simpan_koleksi"
+                android:padding="12dp"
+                android:src="@drawable/ic_koleksi"
+                app:layout_constraintBottom_toBottomOf="@id/tombol_mulai_baca"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toTopOf="@id/tombol_mulai_baca" />
+
+            <!-- ============ Sinopsis ============ -->
+            <TextView
+                android:id="@+id/judul_sinopsis"
+                style="@style/Teks.TitleMedium"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/jarak_tepi"
+                android:layout_marginTop="14dp"
+                android:text="@string/detail_sinopsis"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/tombol_mulai_baca" />
+
+            <TextView
+                android:id="@+id/isi_sinopsis"
+                style="@style/Teks.BodyMedium"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/jarak_tepi"
+                android:layout_marginTop="6dp"
+                android:layout_marginEnd="@dimen/jarak_tepi"
+                android:ellipsize="end"
+                android:maxLines="4"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/judul_sinopsis"
+                tools:text="Lira selalu duduk di tangga darurat gedung Fakultas Teknik setiap pukul lima sore — satu-satunya tempat ia bisa menangis tanpa ditanya. Sampai suatu hari undakan favoritnya sudah terisi." />
+
+            <TextView
+                android:id="@+id/tautan_selengkapnya"
+                style="@style/Teks.LabelLarge"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/jarak_tepi"
+                android:paddingTop="6dp"
+                android:paddingBottom="6dp"
+                android:text="@string/detail_baca_selengkapnya"
+                android:textColor="@color/kuning_karsa_tua"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/isi_sinopsis" />
+
+            <ImageView
+                android:id="@+id/ikon_selengkapnya"
+                android:layout_width="18dp"
+                android:layout_height="18dp"
+                android:contentDescription="@null"
+                android:src="@drawable/ic_panah_bawah"
+                app:layout_constraintBottom_toBottomOf="@id/tautan_selengkapnya"
+                app:layout_constraintStart_toEndOf="@id/tautan_selengkapnya"
+                app:layout_constraintTop_toTopOf="@id/tautan_selengkapnya" />
+
+            <!-- ============ Daftar bab ============ -->
+            <TextView
+                android:id="@+id/judul_daftar_bab"
+                style="@style/Teks.TitleMedium"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/jarak_tepi"
+                android:layout_marginTop="14dp"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/tautan_selengkapnya"
+                tools:text="Daftar Bab (4)" />
+
+            <include
+                android:id="@+id/bab_1"
+                layout="@layout/item_bab"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/jarak_tepi"
+                android:layout_marginTop="14dp"
+                android:layout_marginEnd="@dimen/jarak_tepi"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/judul_daftar_bab" />
+
+            <include
+                android:id="@+id/bab_2"
+                layout="@layout/item_bab"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/jarak_tepi"
+                android:layout_marginTop="14dp"
+                android:layout_marginEnd="@dimen/jarak_tepi"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/bab_1" />
+
+            <include
+                android:id="@+id/bab_3"
+                layout="@layout/item_bab"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/jarak_tepi"
+                android:layout_marginTop="14dp"
+                android:layout_marginEnd="@dimen/jarak_tepi"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/bab_2" />
+
+            <!-- Bab premium: keterangan "Premium · 15 Kakoin" dan ikon gembok merah -->
+            <include
+                android:id="@+id/bab_4"
+                layout="@layout/item_bab"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/jarak_tepi"
+                android:layout_marginTop="14dp"
+                android:layout_marginEnd="@dimen/jarak_tepi"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/bab_3" />
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </ScrollView>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

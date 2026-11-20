@@ -1,0 +1,74 @@
+# Flow 04 — Pengujian Reader Mode
+# Menguji reader novel (teks, pengaturan ukuran teks, tema baca, perpindahan bab),
+# reader komik (panel vertikal), serta penyimpanan progres baca ("Lanjut Baca").
+appId: com.scriptsmiths.karyakarsa
+name: 04 Reader Novel dan Komik
+---
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible: "Jelajahi Genre"
+    timeout: 10000
+
+# ---------- READER NOVEL ----------
+- tapOn: "Tab Jelajah"
+- tapOn: "Kolom pencarian karya"
+- inputText: "Senja di Ujung"
+- tapOn: "Karya Senja di Ujung Tangga"
+- assertVisible: "Mulai Baca"
+- tapOn: "Mulai Baca"
+
+# Teks bab tampil
+- assertVisible: "Bab 1 — Undakan Ketiga dari Atas"
+- assertVisible: "Bab 1 dari 4 · Senja di Ujung Tangga"
+
+# Pengaturan kenyamanan baca
+- tapOn: "Pengaturan baca"
+- assertVisible: "Pengaturan Baca"
+- assertVisible: "Ukuran teks"
+- swipe:
+    from: "Penggeser ukuran teks"
+    direction: RIGHT
+- tapOn: "Sepia"
+- swipe:
+    direction: DOWN
+- assertVisible: "Bab 1 dari 4 · Senja di Ujung Tangga"
+
+# Pindah ke bab berikutnya (bab 2 masih gratis)
+- scrollUntilVisible:
+    element: "Bab berikutnya"
+    direction: DOWN
+- tapOn: "Bab berikutnya"
+- assertVisible: "Bab 2 dari 4 · Senja di Ujung Tangga"
+
+# Bab 3 adalah bab premium: harus muncul dialog Kakoin
+- scrollUntilVisible:
+    element: "Bab berikutnya"
+    direction: DOWN
+- tapOn: "Bab berikutnya"
+- assertVisible: "Bab premium"
+- tapOn: "Batal"
+- assertVisible: "Bab 2 dari 4 · Senja di Ujung Tangga"
+
+# Kembali ke detail
+- tapOn: "Kembali"
+- assertVisible: "Daftar Bab (4)"
+
+# Progres baca tersimpan: tombol aksi berubah dan "Lanjut Baca" muncul di beranda
+- assertVisible: "Lanjut Bab 2"
+- tapOn: "Kembali"
+- tapOn: "Tab Beranda"
+- assertVisible: "Lanjut Baca"
+
+# ---------- READER KOMIK ----------
+- tapOn: "Tab Jelajah"
+- tapOn: "Kolom pencarian karya"
+- inputText: "Garuda"
+- tapOn: "Karya Garuda Senja"
+- tapOn: "Mulai Baca"
+- assertVisible: "PANEL 1"
+- scrollUntilVisible:
+    element: "PANEL 3"
+    direction: DOWN
+- tapOn: "Kembali"
+- assertVisible: "Daftar Bab (4)"

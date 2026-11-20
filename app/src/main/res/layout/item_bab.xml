@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Baris daftar bab pada halaman Detail Karya — padanan BarisBab di DetailScreen.kt.
+    Sudut 12dp, isi berjarak 12dp, lingkaran nomor bab 34dp, ikon status 18dp.
+    Ikon status: buku (bab gratis), centang (premium sudah dibuka), gembok (premium terkunci).
+-->
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/baris_bab"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@drawable/bg_kartu_12"
+    android:padding="12dp">
+
+    <TextView
+        android:id="@+id/nomor_bab"
+        style="@style/Teks.LabelLarge"
+        android:layout_width="34dp"
+        android:layout_height="34dp"
+        android:background="@drawable/bg_lingkaran_varian"
+        android:gravity="center"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        tools:text="1" />
+
+    <TextView
+        android:id="@+id/judul_bab"
+        style="@style/Teks.TitleSmall"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="12dp"
+        android:ellipsize="end"
+        android:maxLines="1"
+        app:layout_constraintBottom_toTopOf="@id/status_bab"
+        app:layout_constraintEnd_toStartOf="@id/ikon_status_bab"
+        app:layout_constraintStart_toEndOf="@id/nomor_bab"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintVertical_chainStyle="packed"
+        tools:text="Peti di Gang Sempit" />
+
+    <TextView
+        android:id="@+id/status_bab"
+        style="@style/Teks.LabelSmall"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="2dp"
+        android:textColor="@color/tinta_sedang"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="@id/judul_bab"
+        app:layout_constraintStart_toStartOf="@id/judul_bab"
+        app:layout_constraintTop_toBottomOf="@id/judul_bab"
+        tools:text="Gratis" />
+
+    <ImageView
+        android:id="@+id/ikon_status_bab"
+        android:layout_width="18dp"
+        android:layout_height="18dp"
+        android:layout_marginStart="12dp"
+        android:contentDescription="@string/desk_bab_dapat_dibaca"
+        android:src="@drawable/ic_buku"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

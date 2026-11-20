@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Layar Koleksi — padanan ui/screens/library/LibraryScreen.kt.
+    Tangkapan layar acuan: docs/screenshots/14_koleksi.png
+
+    Susunan mengikuti kode Compose: judul dan jumlah karya dengan jarak tepi 16dp
+    dan jarak tegak 12dp, lalu daftar karya tersimpan berjarak 10dp.
+    Setiap baris memakai item_karya_baris dengan tombol hapus koleksi di ujung kanan.
+-->
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/layar_koleksi"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/latar_terang">
+
+    <TextView
+        android:id="@+id/judul_koleksi"
+        style="@style/Teks.TitleLarge"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/jarak_tepi"
+        android:layout_marginTop="12dp"
+        android:layout_marginEnd="@dimen/jarak_tepi"
+        android:text="@string/koleksi_judul"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <TextView
+        android:id="@+id/jumlah_tersimpan"
+        style="@style/Teks.BodySmall"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/jarak_tepi"
+        android:layout_marginEnd="@dimen/jarak_tepi"
+        android:layout_marginBottom="12dp"
+        android:textColor="@color/tinta_sedang"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/judul_koleksi"
+        tools:text="1 karya tersimpan" />
+
+    <ScrollView
+        android:id="@+id/gulir_koleksi"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_marginTop="12dp"
+        android:clipToPadding="false"
+        android:paddingStart="@dimen/jarak_tepi"
+        android:paddingEnd="@dimen/jarak_tepi"
+        android:paddingBottom="24dp"
+        android:scrollbars="none"
+        app:layout_constraintBottom_toTopOf="@id/navigasi_bawah"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/jumlah_tersimpan">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <include
+                android:id="@+id/koleksi_1"
+                layout="@layout/item_karya_baris"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <include
+                android:id="@+id/koleksi_2"
+                layout="@layout/item_karya_baris"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/koleksi_1" />
+
+            <include
+                android:id="@+id/koleksi_3"
+                layout="@layout/item_karya_baris"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/koleksi_2" />
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </ScrollView>
+
+    <!-- Bilah navigasi bawah dengan tab Koleksi sedang aktif -->
+    <include
+        android:id="@+id/navigasi_bawah"
+        layout="@layout/komponen_navigasi_koleksi"
+        android:layout_width="0dp"
+        android:layout_height="@dimen/tinggi_navigasi_bawah"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

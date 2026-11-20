@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Banner sorotan pada beranda — padanan BannerSorotan di HomeScreen.kt.
+    Tinggi 168dp, sudut 16dp, gradasi mendatar pasangan warna cover,
+    isi berjarak 14dp, cover 92x132dp di sisi kanan.
+-->
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/banner_sorotan"
+    android:layout_width="match_parent"
+    android:layout_height="168dp"
+    android:background="@drawable/bg_banner_sorotan"
+    android:padding="14dp">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/cover_sorotan"
+        android:layout_width="92dp"
+        android:layout_height="132dp"
+        android:background="@drawable/bg_cover_romance"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <View
+            android:layout_width="0dp"
+            android:layout_height="66dp"
+            android:background="@drawable/bg_scrim_cover"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_margin="6dp"
+            android:background="@drawable/bg_plakat_cover"
+            android:fontFamily="sans-serif-medium"
+            android:includeFontPadding="false"
+            android:paddingStart="6dp"
+            android:paddingTop="2dp"
+            android:paddingEnd="6dp"
+            android:paddingBottom="2dp"
+            android:textColor="@color/label_di_atas_cover"
+            android:textSize="9sp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            tools:text="Novel" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <!-- labelSmall tebal, putih 85% -->
+    <TextView
+        android:id="@+id/label_sorotan"
+        style="@style/Teks.LabelSmall"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginEnd="12dp"
+        android:text="@string/beranda_sorotan"
+        android:textColor="#D9FFFFFF"
+        android:textStyle="bold"
+        app:layout_constraintBottom_toTopOf="@id/judul_sorotan"
+        app:layout_constraintEnd_toStartOf="@id/cover_sorotan"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintVertical_chainStyle="packed" />
+
+    <!-- titleLarge 20sp tebal, putih -->
+    <TextView
+        android:id="@+id/judul_sorotan"
+        style="@style/Teks.TitleLarge"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="6dp"
+        android:ellipsize="end"
+        android:maxLines="2"
+        android:textColor="@color/label_di_atas_cover"
+        app:layout_constraintBottom_toTopOf="@id/tagline_sorotan"
+        app:layout_constraintEnd_toEndOf="@id/label_sorotan"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/label_sorotan"
+        tools:text="Senja di Ujung Tangga" />
+
+    <TextView
+        android:id="@+id/tagline_sorotan"
+        style="@style/Teks.BodySmall"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:ellipsize="end"
+        android:maxLines="2"
+        android:textColor="#E6FFFFFF"
+        app:layout_constraintBottom_toTopOf="@id/keterangan_sorotan"
+        app:layout_constraintEnd_toEndOf="@id/label_sorotan"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/judul_sorotan"
+        tools:text="Dua orang, satu undakan tangga, dan senja yang jujur." />
+
+    <TextView
+        android:id="@+id/keterangan_sorotan"
+        style="@style/Teks.LabelSmall"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:ellipsize="end"
+        android:maxLines="1"
+        android:textColor="#D9FFFFFF"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="@id/label_sorotan"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/tagline_sorotan"
+        tools:text="Novel · Romance · Anindya Prameswari" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

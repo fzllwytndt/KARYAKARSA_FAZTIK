@@ -1,0 +1,516 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Layar Profil — padanan ui/screens/profile/ProfileScreen.kt.
+    Tangkapan layar acuan: docs/screenshots/09_profil.png
+
+    Susunan mengikuti kode Compose: identitas pengguna (avatar 66dp + nama + pil saldo)
+    dengan tepi 16dp · tiga kotak statistik berjarak 10dp · jarak 20dp ·
+    Pengaturan Baca (ukuran teks + tema baca) · jarak 22dp · kartu identitas kelompok ·
+    jarak 20dp · bagian Data Simulasi · navigasi bawah 80dp.
+-->
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/layar_profil"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/latar_terang">
+
+    <ScrollView
+        android:id="@+id/gulir_profil"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:clipToPadding="false"
+        android:paddingBottom="28dp"
+        android:scrollbars="none"
+        app:layout_constraintBottom_toTopOf="@id/navigasi_bawah"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <!-- ==================== Identitas pengguna ==================== -->
+            <TextView
+                android:id="@+id/avatar_pengguna"
+                android:layout_width="66dp"
+                android:layout_height="66dp"
+                android:layout_marginStart="@dimen/jarak_tepi"
+                android:layout_marginTop="@dimen/jarak_tepi"
+                android:background="@drawable/bg_lingkaran_kuning"
+                android:gravity="center"
+                android:includeFontPadding="false"
+                android:textColor="@color/tinta_gelap"
+                android:textSize="24sp"
+                android:textStyle="bold"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                tools:text="FW" />
+
+            <TextView
+                android:id="@+id/nama_pengguna"
+                style="@style/Teks.TitleLarge"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="14dp"
+                android:ellipsize="end"
+                android:maxLines="1"
+                app:layout_constraintEnd_toStartOf="@id/tombol_ubah_nama"
+                app:layout_constraintStart_toEndOf="@id/avatar_pengguna"
+                app:layout_constraintTop_toTopOf="@id/avatar_pengguna"
+                tools:text="Faizal Wiyatnodito" />
+
+            <TextView
+                android:id="@+id/peran_pengguna"
+                style="@style/Teks.BodySmall"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:text="@string/profil_peran"
+                android:textColor="@color/tinta_sedang"
+                app:layout_constraintEnd_toEndOf="@id/nama_pengguna"
+                app:layout_constraintStart_toStartOf="@id/nama_pengguna"
+                app:layout_constraintTop_toBottomOf="@id/nama_pengguna" />
+
+            <!-- Pil saldo Kakoin -->
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/pil_saldo"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:background="@drawable/bg_pil_saldo"
+                android:paddingStart="12dp"
+                android:paddingTop="7dp"
+                android:paddingEnd="12dp"
+                android:paddingBottom="7dp"
+                app:layout_constraintStart_toStartOf="@id/nama_pengguna"
+                app:layout_constraintTop_toBottomOf="@id/peran_pengguna">
+
+                <TextView
+                    android:id="@+id/lencana_koin"
+                    style="@style/Teks.LabelSmall"
+                    android:layout_width="16dp"
+                    android:layout_height="16dp"
+                    android:background="@drawable/bg_lingkaran_koin"
+                    android:gravity="center"
+                    android:text="K"
+                    android:textColor="@color/tinta_gelap"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent" />
+
+                <TextView
+                    android:id="@+id/nilai_saldo"
+                    style="@style/Teks.LabelLarge"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="6dp"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toEndOf="@id/lencana_koin"
+                    app:layout_constraintTop_toTopOf="parent"
+                    tools:text="1.000.000 Kakoin" />
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+            <ImageView
+                android:id="@+id/tombol_ubah_nama"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:layout_marginEnd="@dimen/jarak_tepi"
+                android:contentDescription="@string/desk_ubah_nama"
+                android:padding="12dp"
+                android:src="@drawable/ic_pensil"
+                app:layout_constraintBottom_toBottomOf="@id/pil_saldo"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toTopOf="@id/avatar_pengguna" />
+
+            <!-- ==================== Statistik ==================== -->
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/kotak_tersimpan"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/jarak_tepi"
+                android:layout_marginTop="@dimen/jarak_tepi"
+                android:background="@drawable/bg_kartu_varian_12"
+                android:padding="12dp"
+                app:layout_constraintEnd_toStartOf="@id/kotak_dibaca"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/pil_saldo">
+
+                <ImageView
+                    android:id="@+id/ikon_tersimpan"
+                    android:layout_width="16dp"
+                    android:layout_height="16dp"
+                    android:contentDescription="@null"
+                    android:src="@drawable/ic_koleksi_terisi"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent" />
+
+                <TextView
+                    android:id="@+id/nilai_tersimpan"
+                    style="@style/Teks.TitleMedium"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/ikon_tersimpan"
+                    tools:text="1" />
+
+                <TextView
+                    android:id="@+id/label_tersimpan"
+                    style="@style/Teks.LabelSmall"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:text="@string/profil_tersimpan"
+                    android:textColor="@color/tinta_sedang"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/nilai_tersimpan" />
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/kotak_dibaca"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="10dp"
+                android:background="@drawable/bg_kartu_varian_12"
+                android:padding="12dp"
+                app:layout_constraintBottom_toBottomOf="@id/kotak_tersimpan"
+                app:layout_constraintEnd_toStartOf="@id/kotak_bab_terbuka"
+                app:layout_constraintStart_toEndOf="@id/kotak_tersimpan"
+                app:layout_constraintTop_toTopOf="@id/kotak_tersimpan">
+
+                <ImageView
+                    android:id="@+id/ikon_dibaca"
+                    android:layout_width="16dp"
+                    android:layout_height="16dp"
+                    android:contentDescription="@null"
+                    android:src="@drawable/ic_buku"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent" />
+
+                <TextView
+                    android:id="@+id/nilai_dibaca"
+                    style="@style/Teks.TitleMedium"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/ikon_dibaca"
+                    tools:text="0" />
+
+                <TextView
+                    android:id="@+id/label_dibaca"
+                    style="@style/Teks.LabelSmall"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:text="@string/profil_dibaca"
+                    android:textColor="@color/tinta_sedang"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/nilai_dibaca" />
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/kotak_bab_terbuka"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="10dp"
+                android:layout_marginEnd="@dimen/jarak_tepi"
+                android:background="@drawable/bg_kartu_varian_12"
+                android:padding="12dp"
+                app:layout_constraintBottom_toBottomOf="@id/kotak_tersimpan"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toEndOf="@id/kotak_dibaca"
+                app:layout_constraintTop_toTopOf="@id/kotak_tersimpan">
+
+                <ImageView
+                    android:id="@+id/ikon_bab_terbuka"
+                    android:layout_width="16dp"
+                    android:layout_height="16dp"
+                    android:contentDescription="@null"
+                    android:src="@drawable/ic_gembok_terbuka"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent" />
+
+                <TextView
+                    android:id="@+id/nilai_bab_terbuka"
+                    style="@style/Teks.TitleMedium"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/ikon_bab_terbuka"
+                    tools:text="0" />
+
+                <TextView
+                    android:id="@+id/label_bab_terbuka"
+                    style="@style/Teks.LabelSmall"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:text="@string/profil_bab_terbuka"
+                    android:textColor="@color/tinta_sedang"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/nilai_bab_terbuka" />
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+            <!-- ==================== Pengaturan baca ==================== -->
+            <TextView
+                android:id="@+id/judul_pengaturan_baca"
+                style="@style/Teks.TitleMedium"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/jarak_tepi"
+                android:layout_marginTop="20dp"
+                android:text="@string/reader_pengaturan_judul"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/kotak_tersimpan" />
+
+            <TextView
+                android:id="@+id/label_ukuran_teks"
+                style="@style/Teks.BodyMedium"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/jarak_tepi"
+                android:layout_marginTop="8dp"
+                android:text="@string/reader_ukuran_teks"
+                app:layout_constraintEnd_toStartOf="@id/nilai_ukuran_teks"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/judul_pengaturan_baca" />
+
+            <TextView
+                android:id="@+id/nilai_ukuran_teks"
+                style="@style/Teks.LabelLarge"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="@dimen/jarak_tepi"
+                android:textColor="@color/kuning_karsa_tua"
+                app:layout_constraintBottom_toBottomOf="@id/label_ukuran_teks"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toTopOf="@id/label_ukuran_teks"
+                tools:text="17 sp" />
+
+            <include
+                android:id="@+id/penggeser_ukuran"
+                layout="@layout/komponen_penggeser_ukuran"
+                android:layout_width="0dp"
+                android:layout_height="44dp"
+                android:layout_marginStart="@dimen/jarak_tepi"
+                android:layout_marginTop="10dp"
+                android:layout_marginEnd="@dimen/jarak_tepi"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/label_ukuran_teks" />
+
+            <TextView
+                android:id="@+id/label_tema_baca"
+                style="@style/Teks.BodyMedium"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/jarak_tepi"
+                android:layout_marginTop="6dp"
+                android:text="@string/reader_tema_baca"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/penggeser_ukuran" />
+
+            <!-- Keripik tema pada halaman profil tidak memakai contoh warna -->
+            <TextView
+                android:id="@+id/keripik_terang"
+                style="@style/Keripik.Terpilih"
+                android:layout_width="wrap_content"
+                android:layout_height="32dp"
+                android:layout_marginStart="@dimen/jarak_tepi"
+                android:layout_marginTop="8dp"
+                android:text="@string/reader_tema_terang"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/label_tema_baca" />
+
+            <TextView
+                android:id="@+id/keripik_sepia"
+                style="@style/Keripik"
+                android:layout_width="wrap_content"
+                android:layout_height="32dp"
+                android:layout_marginStart="8dp"
+                android:text="@string/reader_tema_sepia"
+                app:layout_constraintBottom_toBottomOf="@id/keripik_terang"
+                app:layout_constraintStart_toEndOf="@id/keripik_terang"
+                app:layout_constraintTop_toTopOf="@id/keripik_terang" />
+
+            <TextView
+                android:id="@+id/keripik_gelap"
+                style="@style/Keripik"
+                android:layout_width="wrap_content"
+                android:layout_height="32dp"
+                android:layout_marginStart="8dp"
+                android:text="@string/reader_tema_gelap"
+                app:layout_constraintBottom_toBottomOf="@id/keripik_terang"
+                app:layout_constraintStart_toEndOf="@id/keripik_sepia"
+                app:layout_constraintTop_toTopOf="@id/keripik_terang" />
+
+            <!-- ==================== Identitas kelompok ==================== -->
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/kartu_kelompok"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/jarak_tepi"
+                android:layout_marginTop="22dp"
+                android:layout_marginEnd="@dimen/jarak_tepi"
+                android:background="@drawable/bg_kartu_varian"
+                android:padding="16dp"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/keripik_terang">
+
+                <ImageView
+                    android:id="@+id/ikon_kelompok"
+                    android:layout_width="18dp"
+                    android:layout_height="18dp"
+                    android:contentDescription="@null"
+                    android:src="@drawable/ic_kelompok"
+                    app:layout_constraintBottom_toBottomOf="@id/nama_kelompok"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="@id/nama_kelompok" />
+
+                <TextView
+                    android:id="@+id/nama_kelompok"
+                    style="@style/Teks.TitleSmall"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp"
+                    android:text="@string/profil_kelompok"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toEndOf="@id/ikon_kelompok"
+                    app:layout_constraintTop_toTopOf="parent" />
+
+                <TextView
+                    android:id="@+id/anggota_1"
+                    style="@style/Teks.BodySmall"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:text="@string/profil_anggota_1"
+                    android:textColor="@color/tinta_sedang"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/nama_kelompok" />
+
+                <TextView
+                    android:id="@+id/anggota_2"
+                    style="@style/Teks.BodySmall"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:text="@string/profil_anggota_2"
+                    android:textColor="@color/tinta_sedang"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/anggota_1" />
+
+                <TextView
+                    android:id="@+id/anggota_3"
+                    style="@style/Teks.BodySmall"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:text="@string/profil_anggota_3"
+                    android:textColor="@color/tinta_sedang"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/anggota_2" />
+
+                <TextView
+                    android:id="@+id/keterangan_versi"
+                    style="@style/Teks.LabelSmall"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:text="@string/profil_versi"
+                    android:textColor="@color/tinta_sedang"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/anggota_3" />
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+            <!-- ==================== Data simulasi ==================== -->
+            <TextView
+                android:id="@+id/judul_data_simulasi"
+                style="@style/Teks.TitleMedium"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/jarak_tepi"
+                android:layout_marginTop="20dp"
+                android:text="@string/profil_data_simulasi"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/kartu_kelompok" />
+
+            <TextView
+                android:id="@+id/pesan_data_simulasi"
+                style="@style/Teks.BodySmall"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/jarak_tepi"
+                android:layout_marginTop="6dp"
+                android:layout_marginEnd="@dimen/jarak_tepi"
+                android:text="@string/profil_data_simulasi_pesan"
+                android:textColor="@color/tinta_sedang"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/judul_data_simulasi" />
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/tombol_reset"
+                android:layout_width="wrap_content"
+                android:layout_height="40dp"
+                android:layout_marginStart="@dimen/jarak_tepi"
+                android:layout_marginTop="10dp"
+                android:background="@drawable/bg_tombol_kecil"
+                android:paddingStart="24dp"
+                android:paddingEnd="24dp"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/pesan_data_simulasi">
+
+                <ImageView
+                    android:id="@+id/ikon_reset"
+                    android:layout_width="18dp"
+                    android:layout_height="18dp"
+                    android:contentDescription="@null"
+                    android:src="@drawable/ic_segarkan"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent" />
+
+                <TextView
+                    android:id="@+id/label_reset"
+                    style="@style/Teks.LabelLarge"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp"
+                    android:text="@string/profil_reset"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toEndOf="@id/ikon_reset"
+                    app:layout_constraintTop_toTopOf="parent" />
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </ScrollView>
+
+    <!-- Bilah navigasi bawah dengan tab Profil sedang aktif -->
+    <include
+        android:id="@+id/navigasi_bawah"
+        layout="@layout/komponen_navigasi_profil"
+        android:layout_width="0dp"
+        android:layout_height="@dimen/tinggi_navigasi_bawah"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

@@ -1,0 +1,172 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Kartu karya mendatar — padanan WorkRowCard pada ui/components/WorkCards.kt.
+    Dipakai di halaman Jelajah (layar_pencarian), Koleksi, dan daftar karya per genre.
+    Ukuran mengikuti kode Compose: sudut kartu 16dp, isi berjarak 10dp, cover 64x92dp.
+-->
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/kartu_karya"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@drawable/bg_kartu"
+    android:padding="10dp">
+
+    <!-- Cover prosedural 64x92dp, tanpa judul (showTitle = false) -->
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/cover_karya"
+        android:layout_width="64dp"
+        android:layout_height="92dp"
+        android:background="@drawable/bg_cover_romance"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <View
+            android:id="@+id/scrim_cover"
+            android:layout_width="0dp"
+            android:layout_height="46dp"
+            android:background="@drawable/bg_scrim_cover"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent" />
+
+        <TextView
+            android:id="@+id/plakat_jenis"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_margin="6dp"
+            android:background="@drawable/bg_plakat_cover"
+            android:fontFamily="sans-serif-medium"
+            android:includeFontPadding="false"
+            android:paddingStart="6dp"
+            android:paddingTop="2dp"
+            android:paddingEnd="6dp"
+            android:paddingBottom="2dp"
+            android:textColor="@color/label_di_atas_cover"
+            android:textSize="9sp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            tools:text="Novel" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <!-- Kolom keterangan karya, ditempatkan di tengah secara tegak -->
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/kolom_keterangan"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="12dp"
+        app:layout_constraintBottom_toBottomOf="@id/cover_karya"
+        app:layout_constraintEnd_toStartOf="@id/tombol_hapus_koleksi"
+        app:layout_constraintStart_toEndOf="@id/cover_karya"
+        app:layout_constraintTop_toTopOf="@id/cover_karya">
+
+        <!-- titleMedium 16sp -->
+        <TextView
+            android:id="@+id/judul_karya"
+            style="@style/Teks.TitleMedium"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:ellipsize="end"
+            android:maxLines="2"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            tools:text="Senja di Ujung Tangga" />
+
+        <!-- bodySmall 12sp, warna onSurfaceVariant -->
+        <TextView
+            android:id="@+id/nama_penulis"
+            style="@style/Teks.BodySmall"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:textColor="@color/tinta_sedang"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/judul_karya"
+            tools:text="Anindya Prameswari" />
+
+        <TextView
+            android:id="@+id/label_genre"
+            style="@style/LabelGenre"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/nama_penulis"
+            tools:text="Romance" />
+
+        <TextView
+            android:id="@+id/label_jenis"
+            style="@style/LabelGenre.Sorot"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="6dp"
+            app:layout_constraintBottom_toBottomOf="@id/label_genre"
+            app:layout_constraintStart_toEndOf="@id/label_genre"
+            app:layout_constraintTop_toTopOf="@id/label_genre"
+            tools:text="Novel" />
+
+        <ImageView
+            android:id="@+id/ikon_bintang"
+            android:layout_width="13dp"
+            android:layout_height="13dp"
+            android:layout_marginTop="6dp"
+            android:contentDescription="@null"
+            android:src="@drawable/ic_bintang"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/label_genre" />
+
+        <TextView
+            android:id="@+id/nilai_rating"
+            style="@style/Teks.LabelSmall"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="3dp"
+            app:layout_constraintBottom_toBottomOf="@id/ikon_bintang"
+            app:layout_constraintStart_toEndOf="@id/ikon_bintang"
+            app:layout_constraintTop_toTopOf="@id/ikon_bintang"
+            tools:text="4.8" />
+
+        <ImageView
+            android:id="@+id/ikon_pembaca"
+            android:layout_width="13dp"
+            android:layout_height="13dp"
+            android:layout_marginStart="10dp"
+            android:contentDescription="@null"
+            android:src="@drawable/ic_mata"
+            app:layout_constraintBottom_toBottomOf="@id/ikon_bintang"
+            app:layout_constraintStart_toEndOf="@id/nilai_rating"
+            app:layout_constraintTop_toTopOf="@id/ikon_bintang" />
+
+        <TextView
+            android:id="@+id/jumlah_pembaca"
+            style="@style/Teks.LabelSmall"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="3dp"
+            android:textColor="@color/tinta_sedang"
+            app:layout_constraintBottom_toBottomOf="@id/ikon_pembaca"
+            app:layout_constraintStart_toEndOf="@id/ikon_pembaca"
+            app:layout_constraintTop_toTopOf="@id/ikon_pembaca"
+            tools:text="182,4 rb" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <!-- Tombol ujung kanan; hanya tampil pada halaman Koleksi -->
+    <ImageView
+        android:id="@+id/tombol_hapus_koleksi"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:contentDescription="@string/desk_hapus_koleksi"
+        android:padding="12dp"
+        android:src="@drawable/ic_hapus_koleksi"
+        android:visibility="gone"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        tools:visibility="visible" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

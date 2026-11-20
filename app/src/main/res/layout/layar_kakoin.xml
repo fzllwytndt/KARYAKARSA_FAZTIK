@@ -1,0 +1,397 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Layar Kakoin — padanan ui/screens/kakoin/KakoinScreen.kt.
+    Tangkapan layar acuan: docs/screenshots/10_kakoin.png dan 11_paket_riwayat.png
+
+    Susunan mengikuti kode Compose (jarak antarbagian 14dp):
+    kartu saldo bergradasi (tepi 16dp, jarak tegak 12dp, isi 18dp) ·
+    tiga kotak ringkasan berjarak 10dp · kotak informasi simulasi ·
+    judul "Beli Kakoin (Simulasi)" · empat kartu paket ·
+    judul "Riwayat Transaksi" · daftar transaksi · navigasi bawah 80dp.
+-->
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/layar_kakoin"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/latar_terang">
+
+    <ScrollView
+        android:id="@+id/gulir_kakoin"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:clipToPadding="false"
+        android:paddingBottom="28dp"
+        android:scrollbars="none"
+        app:layout_constraintBottom_toTopOf="@id/navigasi_bawah"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <!-- ==================== Kartu saldo ==================== -->
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/kartu_saldo"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/jarak_tepi"
+                android:layout_marginTop="12dp"
+                android:layout_marginEnd="@dimen/jarak_tepi"
+                android:background="@drawable/bg_kartu_saldo"
+                android:padding="18dp"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent">
+
+                <TextView
+                    android:id="@+id/label_saldo"
+                    style="@style/Teks.LabelLarge"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:text="@string/kakoin_saldo_judul"
+                    android:textColor="#CC17120B"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent" />
+
+                <!-- 32sp bila saldo mencapai 100.000, selain itu 40sp -->
+                <TextView
+                    android:id="@+id/nilai_saldo"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:includeFontPadding="false"
+                    android:textColor="@color/tinta_gelap"
+                    android:textSize="32sp"
+                    android:textStyle="bold"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/label_saldo"
+                    tools:text="1.000.000" />
+
+                <TextView
+                    android:id="@+id/satuan_saldo"
+                    style="@style/Teks.TitleMedium"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp"
+                    android:layout_marginBottom="6dp"
+                    android:text="@string/kakoin_satuan"
+                    android:textColor="#D917120B"
+                    app:layout_constraintBottom_toBottomOf="@id/nilai_saldo"
+                    app:layout_constraintStart_toEndOf="@id/nilai_saldo" />
+
+                <TextView
+                    android:id="@+id/keterangan_saldo"
+                    style="@style/Teks.BodySmall"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:text="@string/kakoin_saldo_keterangan"
+                    android:textColor="#BF17120B"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/nilai_saldo" />
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+            <!-- ==================== Ringkasan pemakaian ==================== -->
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/kotak_total_masuk"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/jarak_tepi"
+                android:layout_marginTop="14dp"
+                android:background="@drawable/bg_kartu_varian_12"
+                android:padding="12dp"
+                app:layout_constraintEnd_toStartOf="@id/kotak_total_keluar"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/kartu_saldo">
+
+                <ImageView
+                    android:id="@+id/ikon_total_masuk"
+                    android:layout_width="16dp"
+                    android:layout_height="16dp"
+                    android:contentDescription="@null"
+                    android:src="@drawable/ic_tren_naik"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent" />
+
+                <TextView
+                    android:id="@+id/nilai_total_masuk"
+                    style="@style/Teks.TitleSmall"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:ellipsize="end"
+                    android:maxLines="1"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/ikon_total_masuk"
+                    tools:text="+1.000.050" />
+
+                <TextView
+                    android:id="@+id/label_total_masuk"
+                    style="@style/Teks.LabelSmall"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:ellipsize="end"
+                    android:maxLines="1"
+                    android:text="@string/kakoin_total_masuk"
+                    android:textColor="@color/tinta_sedang"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/nilai_total_masuk" />
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/kotak_total_keluar"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="10dp"
+                android:background="@drawable/bg_kartu_varian_12"
+                android:padding="12dp"
+                app:layout_constraintBottom_toBottomOf="@id/kotak_total_masuk"
+                app:layout_constraintEnd_toStartOf="@id/kotak_bab_terbuka"
+                app:layout_constraintStart_toEndOf="@id/kotak_total_masuk"
+                app:layout_constraintTop_toTopOf="@id/kotak_total_masuk">
+
+                <ImageView
+                    android:id="@+id/ikon_total_keluar"
+                    android:layout_width="16dp"
+                    android:layout_height="16dp"
+                    android:contentDescription="@null"
+                    android:src="@drawable/ic_tren_turun"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent" />
+
+                <TextView
+                    android:id="@+id/nilai_total_keluar"
+                    style="@style/Teks.TitleSmall"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:ellipsize="end"
+                    android:maxLines="1"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/ikon_total_keluar"
+                    tools:text="-30" />
+
+                <TextView
+                    android:id="@+id/label_total_keluar"
+                    style="@style/Teks.LabelSmall"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:ellipsize="end"
+                    android:maxLines="1"
+                    android:text="@string/kakoin_total_keluar"
+                    android:textColor="@color/tinta_sedang"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/nilai_total_keluar" />
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/kotak_bab_terbuka"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="10dp"
+                android:layout_marginEnd="@dimen/jarak_tepi"
+                android:background="@drawable/bg_kartu_varian_12"
+                android:padding="12dp"
+                app:layout_constraintBottom_toBottomOf="@id/kotak_total_masuk"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toEndOf="@id/kotak_total_keluar"
+                app:layout_constraintTop_toTopOf="@id/kotak_total_masuk">
+
+                <ImageView
+                    android:id="@+id/ikon_bab_terbuka"
+                    android:layout_width="16dp"
+                    android:layout_height="16dp"
+                    android:contentDescription="@null"
+                    android:src="@drawable/ic_struk"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent" />
+
+                <TextView
+                    android:id="@+id/nilai_bab_terbuka"
+                    style="@style/Teks.TitleSmall"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:ellipsize="end"
+                    android:maxLines="1"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/ikon_bab_terbuka"
+                    tools:text="0" />
+
+                <TextView
+                    android:id="@+id/label_bab_terbuka"
+                    style="@style/Teks.LabelSmall"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:ellipsize="end"
+                    android:maxLines="1"
+                    android:text="@string/kakoin_bab_terbuka"
+                    android:textColor="@color/tinta_sedang"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/nilai_bab_terbuka" />
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+            <!-- ==================== Kotak informasi ==================== -->
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/kotak_informasi"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/jarak_tepi"
+                android:layout_marginTop="14dp"
+                android:layout_marginEnd="@dimen/jarak_tepi"
+                android:background="@drawable/bg_info_kuning"
+                android:padding="12dp"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/kotak_total_masuk">
+
+                <ImageView
+                    android:id="@+id/ikon_informasi"
+                    android:layout_width="18dp"
+                    android:layout_height="18dp"
+                    android:contentDescription="@null"
+                    android:src="@drawable/ic_info"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent" />
+
+                <TextView
+                    android:id="@+id/teks_informasi"
+                    style="@style/Teks.BodySmall"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="10dp"
+                    android:text="@string/kakoin_info"
+                    android:textColor="@color/tinta_sedang"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toEndOf="@id/ikon_informasi"
+                    app:layout_constraintTop_toTopOf="parent" />
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+            <!-- ==================== Daftar paket ==================== -->
+            <TextView
+                android:id="@+id/judul_beli"
+                style="@style/Teks.TitleMedium"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/jarak_tepi"
+                android:layout_marginTop="14dp"
+                android:text="@string/kakoin_beli_judul"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/kotak_informasi" />
+
+            <include
+                android:id="@+id/paket_1"
+                layout="@layout/item_paket_kakoin"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/jarak_tepi"
+                android:layout_marginTop="14dp"
+                android:layout_marginEnd="@dimen/jarak_tepi"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/judul_beli" />
+
+            <include
+                android:id="@+id/paket_2"
+                layout="@layout/item_paket_kakoin"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/jarak_tepi"
+                android:layout_marginTop="14dp"
+                android:layout_marginEnd="@dimen/jarak_tepi"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/paket_1" />
+
+            <include
+                android:id="@+id/paket_3"
+                layout="@layout/item_paket_kakoin"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/jarak_tepi"
+                android:layout_marginTop="14dp"
+                android:layout_marginEnd="@dimen/jarak_tepi"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/paket_2" />
+
+            <include
+                android:id="@+id/paket_4"
+                layout="@layout/item_paket_kakoin"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/jarak_tepi"
+                android:layout_marginTop="14dp"
+                android:layout_marginEnd="@dimen/jarak_tepi"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/paket_3" />
+
+            <!-- ==================== Riwayat transaksi ==================== -->
+            <TextView
+                android:id="@+id/judul_riwayat"
+                style="@style/Teks.TitleMedium"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/jarak_tepi"
+                android:layout_marginTop="20dp"
+                android:text="@string/kakoin_riwayat_judul"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/paket_4" />
+
+            <include
+                android:id="@+id/transaksi_1"
+                layout="@layout/item_riwayat_transaksi"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/jarak_tepi"
+                android:layout_marginTop="14dp"
+                android:layout_marginEnd="@dimen/jarak_tepi"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/judul_riwayat" />
+
+            <include
+                android:id="@+id/transaksi_2"
+                layout="@layout/item_riwayat_transaksi"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/jarak_tepi"
+                android:layout_marginTop="14dp"
+                android:layout_marginEnd="@dimen/jarak_tepi"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/transaksi_1" />
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </ScrollView>
+
+    <!-- Bilah navigasi bawah dengan tab Kakoin sedang aktif -->
+    <include
+        android:id="@+id/navigasi_bawah"
+        layout="@layout/komponen_navigasi_kakoin"
+        android:layout_width="0dp"
+        android:layout_height="@dimen/tinggi_navigasi_bawah"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

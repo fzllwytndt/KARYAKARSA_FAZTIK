@@ -1,0 +1,269 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Layar Jelajah ketika karya tidak ditemukan — padanan EmptyState pada
+    ui/components/CommonUi.kt yang dipanggil dari SearchScreen.kt.
+    Tangkapan layar acuan: docs/screenshots/12_hasil_kosong.png
+
+    Ukuran mengikuti kode Compose: bingkai ikon 68dp (sudut 34dp) berisi ikon 34dp,
+    jarak 12dp ke judul, 6dp ke pesan, 14dp ke tombol, dan tepi kiri-kanan 32dp.
+-->
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/layar_pencarian_kosong"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/latar_terang">
+
+    <!-- Kolom pencarian dalam keadaan terisi: garis tepi 2dp berwarna primer -->
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/kolom_pencarian"
+        android:layout_width="0dp"
+        android:layout_height="@dimen/tinggi_kolom_cari"
+        android:layout_marginStart="@dimen/jarak_tepi"
+        android:layout_marginTop="12dp"
+        android:layout_marginEnd="@dimen/jarak_tepi"
+        android:background="@drawable/bg_kolom_cari_aktif"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <ImageView
+            android:id="@+id/ikon_cari"
+            android:layout_width="24dp"
+            android:layout_height="24dp"
+            android:layout_marginStart="12dp"
+            android:contentDescription="@string/desk_cari"
+            android:src="@drawable/ic_jelajah"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <TextView
+            android:id="@+id/kata_kunci"
+            style="@style/Teks.BodyLarge"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="16dp"
+            android:ellipsize="end"
+            android:maxLines="1"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toStartOf="@id/tombol_hapus_kata_kunci"
+            app:layout_constraintStart_toEndOf="@id/ikon_cari"
+            app:layout_constraintTop_toTopOf="parent"
+            tools:text="qwerty" />
+
+        <ImageView
+            android:id="@+id/tombol_hapus_kata_kunci"
+            android:layout_width="24dp"
+            android:layout_height="24dp"
+            android:layout_marginEnd="12dp"
+            android:contentDescription="@string/desk_hapus_kata_kunci"
+            android:src="@drawable/ic_silang"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <!-- Keripik kategori -->
+    <HorizontalScrollView
+        android:id="@+id/gulir_filter_kategori"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:clipToPadding="false"
+        android:paddingStart="@dimen/jarak_tepi"
+        android:paddingEnd="@dimen/jarak_tepi"
+        android:scrollbars="none"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/kolom_pencarian">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content">
+
+            <TextView
+                android:id="@+id/filter_semua"
+                style="@style/Keripik.Terpilih"
+                android:layout_width="wrap_content"
+                android:layout_height="32dp"
+                android:text="@string/filter_semua"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <TextView
+                android:id="@+id/filter_novel"
+                style="@style/Keripik"
+                android:layout_width="wrap_content"
+                android:layout_height="32dp"
+                android:layout_marginStart="8dp"
+                android:text="@string/filter_novel"
+                app:layout_constraintStart_toEndOf="@id/filter_semua"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <TextView
+                android:id="@+id/filter_komik"
+                style="@style/Keripik"
+                android:layout_width="wrap_content"
+                android:layout_height="32dp"
+                android:layout_marginStart="8dp"
+                android:text="@string/filter_komik"
+                app:layout_constraintStart_toEndOf="@id/filter_novel"
+                app:layout_constraintTop_toTopOf="parent" />
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </HorizontalScrollView>
+
+    <!-- Keripik genre -->
+    <HorizontalScrollView
+        android:id="@+id/gulir_filter_genre"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:clipToPadding="false"
+        android:paddingStart="@dimen/jarak_tepi"
+        android:paddingEnd="@dimen/jarak_tepi"
+        android:scrollbars="none"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/gulir_filter_kategori">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content">
+
+            <TextView
+                android:id="@+id/genre_romance"
+                style="@style/Keripik"
+                android:layout_width="wrap_content"
+                android:layout_height="32dp"
+                android:text="@string/genre_romance"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <TextView
+                android:id="@+id/genre_fantasy"
+                style="@style/Keripik"
+                android:layout_width="wrap_content"
+                android:layout_height="32dp"
+                android:layout_marginStart="8dp"
+                android:text="@string/genre_fantasy"
+                app:layout_constraintStart_toEndOf="@id/genre_romance"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <TextView
+                android:id="@+id/genre_action"
+                style="@style/Keripik"
+                android:layout_width="wrap_content"
+                android:layout_height="32dp"
+                android:layout_marginStart="8dp"
+                android:text="@string/genre_action"
+                app:layout_constraintStart_toEndOf="@id/genre_fantasy"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <TextView
+                android:id="@+id/genre_comedy"
+                style="@style/Keripik"
+                android:layout_width="wrap_content"
+                android:layout_height="32dp"
+                android:layout_marginStart="8dp"
+                android:text="@string/genre_comedy"
+                app:layout_constraintStart_toEndOf="@id/genre_action"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <TextView
+                android:id="@+id/genre_horror"
+                style="@style/Keripik"
+                android:layout_width="wrap_content"
+                android:layout_height="32dp"
+                android:layout_marginStart="8dp"
+                android:text="@string/genre_horror"
+                app:layout_constraintStart_toEndOf="@id/genre_comedy"
+                app:layout_constraintTop_toTopOf="parent" />
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </HorizontalScrollView>
+
+    <!-- Jumlah hasil: 0 karya -->
+    <TextView
+        android:id="@+id/jumlah_hasil"
+        style="@style/Teks.LabelLarge"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/jarak_tepi"
+        android:layout_marginTop="10dp"
+        android:layout_marginEnd="@dimen/jarak_tepi"
+        android:textColor="@color/tinta_sedang"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/gulir_filter_genre"
+        tools:text="0 karya ditemukan" />
+
+    <!-- ==================== Keadaan kosong ==================== -->
+    <ImageView
+        android:id="@+id/bingkai_ikon_kosong"
+        android:layout_width="68dp"
+        android:layout_height="68dp"
+        android:background="@drawable/bg_lingkaran_varian"
+        android:contentDescription="@null"
+        android:padding="17dp"
+        android:src="@drawable/ic_cari_kosong"
+        app:layout_constraintBottom_toTopOf="@id/judul_kosong"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/jumlah_hasil"
+        app:layout_constraintVertical_chainStyle="packed" />
+
+    <TextView
+        android:id="@+id/judul_kosong"
+        style="@style/Teks.TitleMedium"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="32dp"
+        android:layout_marginTop="12dp"
+        android:layout_marginEnd="32dp"
+        android:gravity="center"
+        android:text="@string/kosong_judul"
+        app:layout_constraintBottom_toTopOf="@id/pesan_kosong"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/bingkai_ikon_kosong" />
+
+    <TextView
+        android:id="@+id/pesan_kosong"
+        style="@style/Teks.BodyMedium"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="32dp"
+        android:layout_marginTop="6dp"
+        android:layout_marginEnd="32dp"
+        android:gravity="center"
+        android:text="@string/kosong_pesan"
+        android:textColor="@color/tinta_sedang"
+        app:layout_constraintBottom_toTopOf="@id/tombol_hapus_filter"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/judul_kosong" />
+
+    <TextView
+        android:id="@+id/tombol_hapus_filter"
+        style="@style/Tombol"
+        android:layout_height="40dp"
+        android:layout_width="wrap_content"
+        android:layout_marginTop="14dp"
+        android:text="@string/kosong_tombol"
+        app:layout_constraintBottom_toTopOf="@id/navigasi_bawah"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/pesan_kosong" />
+
+    <!-- Bilah navigasi bawah dengan tab Jelajah sedang aktif -->
+    <include
+        android:id="@+id/navigasi_bawah"
+        layout="@layout/komponen_navigasi_jelajah"
+        android:layout_width="0dp"
+        android:layout_height="@dimen/tinggi_navigasi_bawah"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

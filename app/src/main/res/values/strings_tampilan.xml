@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Seluruh teks tetap yang muncul pada berkas layout.
+    Teks yang berasal dari data (judul karya, nama penulis, isi bab) tidak ditaruh di sini —
+    pada berkas layout teks tersebut memakai atribut tools:text sebagai contoh pratinjau.
+-->
+<resources>
+
+    <!-- Splash -->
+    <string name="splash_inisial">KK</string>
+    <string name="splash_judul">KARYAKARSA FAZTIK</string>
+    <string name="splash_slogan">Baca novel dan komik karya kreator</string>
+    <string name="splash_kelompok">Kelompok 10 — ScriptSmiths</string>
+
+    <!-- Navigasi bawah -->
+    <string name="nav_beranda">Beranda</string>
+    <string name="nav_jelajah">Jelajah</string>
+    <string name="nav_koleksi">Koleksi</string>
+    <string name="nav_kakoin">Kakoin</string>
+    <string name="nav_profil">Profil</string>
+
+    <!-- Beranda -->
+    <string name="beranda_sapaan">Selamat membaca,</string>
+    <string name="beranda_sorotan">SOROTAN</string>
+    <string name="beranda_jelajahi_genre">Jelajahi Genre</string>
+    <string name="beranda_semua_kategori">Semua kategori →</string>
+    <string name="beranda_lanjut_baca">Lanjut Baca</string>
+    <string name="beranda_lanjut_baca_sub">Teruskan dari bab terakhir</string>
+    <string name="beranda_populer">Sedang Populer</string>
+    <string name="beranda_populer_sub">Paling banyak dibaca minggu ini</string>
+    <string name="beranda_novel_terbaru">Novel Terbaru</string>
+    <string name="beranda_novel_terbaru_sub">Rilis terbaru dari para penulis</string>
+    <string name="beranda_komik_pilihan">Komik Pilihan</string>
+    <string name="beranda_komik_pilihan_sub">Karya visual pilihan editor</string>
+    <string name="beranda_tentang_judul">Tentang aplikasi ini</string>
+    <string name="beranda_tentang_isi">KARYAKARSA FAZTIK adalah replika pembelajaran untuk tugas mata kuliah pengujian aplikasi mobile. Seluruh karya, cover, dan transaksi di dalamnya adalah data contoh buatan Kelompok 10 — ScriptSmiths.</string>
+
+    <!-- Pencarian / Jelajah -->
+    <string name="cari_petunjuk">Cari judul atau nama penulis</string>
+    <string name="filter_semua">Semua</string>
+    <string name="filter_novel">Novel</string>
+    <string name="filter_komik">Komik</string>
+    <string name="genre_romance">Romance</string>
+    <string name="genre_fantasy">Fantasy</string>
+    <string name="genre_action">Action</string>
+    <string name="genre_comedy">Comedy</string>
+    <string name="genre_horror">Horror</string>
+    <string name="genre_mystery">Mystery</string>
+    <string name="genre_drama">Drama</string>
+    <string name="genre_slice_of_life">Slice of Life</string>
+    <string name="kosong_judul">Karya tidak ditemukan</string>
+    <string name="kosong_pesan">Tidak ada karya yang cocok dengan kata kunci atau filter yang dipilih. Coba kata kunci lain atau hapus filternya.</string>
+    <string name="kosong_tombol">Hapus semua filter</string>
+
+    <!-- Kategori -->
+    <string name="kategori_judul">Kategori &amp; Genre</string>
+
+    <!-- Detail karya -->
+    <string name="detail_mulai_baca">Mulai Baca</string>
+    <string name="detail_sinopsis">Sinopsis</string>
+    <string name="detail_baca_selengkapnya">Baca selengkapnya</string>
+    <string name="detail_gratis">Gratis</string>
+
+    <!-- Reader -->
+    <string name="reader_pengaturan_judul">Pengaturan Baca</string>
+    <string name="reader_ukuran_teks">Ukuran teks</string>
+    <string name="reader_contoh_teks">Contoh teks dengan ukuran saat ini.</string>
+    <string name="reader_tema_baca">Tema baca</string>
+    <string name="reader_tema_terang">Terang</string>
+    <string name="reader_tema_sepia">Sepia</string>
+    <string name="reader_tema_gelap">Gelap</string>
+    <string name="reader_catatan_datastore">Pengaturan ini tersimpan lewat DataStore, sehingga tetap sama saat aplikasi dibuka kembali.</string>
+    <string name="reader_catatan_premium">Bab berikutnya adalah bab premium — akan muncul konfirmasi Kakoin.</string>
+    <string name="reader_sebelumnya">Sebelumnya</string>
+    <string name="reader_berikutnya">Bab berikutnya</string>
+
+    <!-- Dialog bab premium -->
+    <string name="dialog_premium_judul">Buka bab premium?</string>
+    <string name="dialog_saldo_sekarang">Saldo sekarang</string>
+    <string name="dialog_pengurangan">Pengurangan</string>
+    <string name="dialog_saldo_sesudah">Saldo setelah transaksi</string>
+    <string name="dialog_catatan">Catatan: transaksi ini hanya simulasi untuk keperluan pengujian. Tidak ada pembayaran sungguhan.</string>
+    <string name="dialog_batal">Batal</string>
+
+    <!-- Koleksi -->
+    <string name="koleksi_judul">Koleksi Saya</string>
+    <string name="koleksi_belum_ada">Belum ada karya tersimpan</string>
+    <string name="koleksi_kosong_judul">Koleksi masih kosong</string>
+    <string name="koleksi_kosong_pesan">Simpan karya favoritmu lewat tombol bookmark pada halaman detail, lalu karya itu akan muncul di sini.</string>
+    <string name="koleksi_kosong_tombol">Jelajahi karya</string>
+
+    <!-- Kakoin -->
+    <string name="kakoin_saldo_judul">Saldo Kakoin kamu</string>
+    <string name="kakoin_satuan">Kakoin</string>
+    <string name="kakoin_saldo_keterangan">Dipakai untuk membuka bab premium dan mendukung kreator.</string>
+    <string name="kakoin_total_masuk">Total masuk</string>
+    <string name="kakoin_total_keluar">Total keluar</string>
+    <string name="kakoin_bab_terbuka">Bab terbuka</string>
+    <string name="kakoin_info">Kakoin adalah koin dalam aplikasi untuk membuka bab premium dan mendukung kreator. Pada aplikasi ini seluruh pembelian bersifat SIMULASI — tidak ada pembayaran sungguhan maupun data kartu.</string>
+    <string name="kakoin_beli_judul">Beli Kakoin (Simulasi)</string>
+    <string name="kakoin_beli">Beli</string>
+    <string name="kakoin_riwayat_judul">Riwayat Transaksi</string>
+
+    <!-- Profil -->
+    <string name="profil_peran">Pembaca KARYAKARSA FAZTIK</string>
+    <string name="profil_tersimpan">Tersimpan</string>
+    <string name="profil_dibaca">Dibaca</string>
+    <string name="profil_bab_terbuka">Bab terbuka</string>
+    <string name="profil_kelompok">Kelompok 10 — ScriptSmiths</string>
+    <string name="profil_anggota_1">• Rico Adicahyo Nirwikoro</string>
+    <string name="profil_anggota_2">• Muhammad Syarif</string>
+    <string name="profil_anggota_3">• Faizal Wiyatnodito</string>
+    <string name="profil_versi">KARYAKARSA FAZTIK v1.0 — replika pembelajaran untuk tugas mata kuliah pengujian aplikasi mobile. Seluruh karya, cover, dan transaksi di dalamnya adalah data contoh buatan kelompok.</string>
+    <string name="profil_data_simulasi">Data Simulasi</string>
+    <string name="profil_data_simulasi_pesan">Mengembalikan saldo, koleksi, progres baca, dan riwayat transaksi ke kondisi awal. Berguna sebelum menjalankan ulang skenario pengujian.</string>
+    <string name="profil_reset">Reset data simulasi</string>
+
+    <!-- Keterangan isi untuk pembaca layar -->
+    <string name="desk_kembali">Kembali</string>
+    <string name="desk_cari">Cari</string>
+    <string name="desk_hapus_kata_kunci">Hapus kata kunci</string>
+    <string name="desk_simpan_koleksi">Simpan ke koleksi</string>
+    <string name="desk_hapus_koleksi">Hapus dari koleksi</string>
+    <string name="desk_pengaturan_baca">Pengaturan baca</string>
+    <string name="desk_ubah_nama">Ubah nama tampilan</string>
+    <string name="desk_cover_karya">Cover karya</string>
+    <string name="desk_panel_komik">Panel komik</string>
+    <string name="desk_bab_terkunci">Bab terkunci</string>
+    <string name="desk_bab_dapat_dibaca">Bab dapat dibaca</string>
+
+</resources>

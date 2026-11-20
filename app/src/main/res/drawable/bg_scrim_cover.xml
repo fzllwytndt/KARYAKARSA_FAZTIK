@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Lapis gelap di bagian bawah cover supaya judul tetap terbaca.
+    Menyalin drawRect gradien vertikal (transparan sampai hitam 62%) pada WorkCover.kt.
+-->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <gradient
+        android:angle="90"
+        android:startColor="#9E000000"
+        android:endColor="#00000000"
+        android:type="linear" />
+    <corners
+        android:bottomLeftRadius="@dimen/sudut_cover"
+        android:bottomRightRadius="@dimen/sudut_cover" />
+</shape>

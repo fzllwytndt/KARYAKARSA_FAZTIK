@@ -1,0 +1,48 @@
+# Flow 01 — Pengujian Navigasi
+# Memastikan splash screen berpindah ke beranda dan kelima tab navigasi bawah
+# dapat dibuka serta menampilkan halaman yang benar.
+appId: com.scriptsmiths.karyakarsa
+name: 01 Navigasi Lima Tab
+---
+- launchApp:
+    clearState: true
+
+# Splash screen tampil lalu berpindah sendiri ke beranda
+- assertVisible: "KARYAKARSA FAZTIK"
+- extendedWaitUntil:
+    visible: "Jelajahi Genre"
+    timeout: 10000
+
+# Beranda
+- assertVisible: "Selamat membaca,"
+- assertVisible: "Sedang Populer"
+
+# Tab Jelajah
+- tapOn: "Tab Jelajah"
+- assertVisible: "Cari judul atau nama penulis"
+- assertVisible: "Semua"
+
+# Tab Koleksi
+- tapOn: "Tab Koleksi"
+- assertVisible: "Koleksi Saya"
+
+# Tab Kakoin
+- tapOn: "Tab Kakoin"
+- assertVisible: "Saldo Kakoin kamu"
+- assertVisible: "Beli Kakoin (Simulasi)"
+
+# Tab Profil
+- tapOn: "Tab Profil"
+- assertVisible: "Pengaturan Baca"
+- assertVisible: "Kelompok 10 — ScriptSmiths"
+
+# Kembali ke Beranda
+- tapOn: "Tab Beranda"
+- assertVisible: "Sedang Populer"
+
+# Halaman Kategori (di luar navigasi bawah) dan tombol kembali
+- tapOn: "Semua kategori"
+- assertVisible: "Kategori & Genre"
+- assertVisible: "Romance"
+- tapOn: "Kembali"
+- assertVisible: "Jelajahi Genre"
