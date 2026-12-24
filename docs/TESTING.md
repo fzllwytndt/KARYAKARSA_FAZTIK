@@ -345,9 +345,9 @@ C:\xampp\php\php.exe backend\tests\api_smoke_test.php
 | 03 Koleksi | ✅ Lulus | |
 | 04 Reader | ✅ Lulus | |
 | 05 Kakoin | ✅ Lulus | |
-| 06 Bab premium beruntun | ⚠️ Enam pembukaan bab dan saldo 999.880 terverifikasi; assertion "Total keluar" diperbaiki dari −120 ke −150 setelah run terakhir dan belum diulang penuh | |
+| 06 Bab premium beruntun | ⚠️ Belum lulus penuh | Run terakhir: enam pembukaan bab dan saldo akhir 999.880 terverifikasi, lalu gagal di assertion "Total keluar −120" (seharusnya −150, karena akun baru membawa 4 riwayat contoh senilai −30). Assertion sudah diperbaiki tetapi **belum dijalankan ulang** |
 | 07 Masuk, daftar, keluar | ✅ Lulus | Termasuk akun admin otomatis masuk ke dasbor admin |
-| 08 Ulasan | ⏳ lihat catatan di bawah | |
-| 09 Komentar | ⏳ lihat catatan di bawah | |
+| 08 Ulasan | ⏳ Ditulis, **belum terverifikasi** | Dihentikan karena emulator lambat; belum ada hasil lulus/gagal |
+| 09 Komentar | ⏳ Ditulis, **belum terverifikasi** | Belum dijalankan. Fiturnya sudah diuji manual (TC-17) dan lewat uji backend |
 
 > Skenario Karya Saya dan dasbor Admin belum punya flow Maestro; fiturnya diuji manual (TC-15…TC-20) dan lewat uji backend.

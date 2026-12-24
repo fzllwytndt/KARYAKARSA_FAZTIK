@@ -275,7 +275,8 @@ akun-akun uji itu tertinggal di database server dan dapat dihapus lewat dasbor A
 Pada Android 17 muncul dialog izin "jaringan lokal"; flow menekannya otomatis bila tampil.
 
 **Hasil eksekusi terakhir (25 Des 2026, emulator Android 17, Maestro 2.14.0):** 01–05 dan 07
-lulus; hasil 06, 08, dan 09 tercatat di [`docs/TESTING.md`](docs/TESTING.md) bagian 5.
+lulus. Skenario 06 belum lulus penuh (assertion sudah diperbaiki, belum diulang), sedangkan 08 dan 09
+sudah ditulis tetapi belum dijalankan. Rinciannya ada di [`docs/TESTING.md`](docs/TESTING.md) bagian 5.1.
 
 ### 8.2 Pengujian manual
 Langkah per fitur beserta kriteria lulusnya ada pada [`docs/TESTING.md`](docs/TESTING.md).
@@ -394,6 +395,6 @@ menghasilkan APK, sehingga tampilannya sama dengan tangkapan layar aplikasi.
 | `./gradlew testDebugUnitTest` | ✅ 42 test, 0 gagal |
 | `./gradlew connectedDebugAndroidTest` | ✅ 14 test, 0 gagal (emulator API 37) |
 | Uji backend | ✅ 125 LULUS, 0 GAGAL |
-| Maestro | 01–05 dan 07 ✅ lulus; lihat `docs/TESTING.md` bagian 5 untuk 06, 08, 09 |
+| Maestro | 01–05 dan 07 ✅ lulus; 06 belum lulus penuh; 08 dan 09 belum dijalankan (`docs/TESTING.md` bagian 5.1) |
 
 # KARYAKARSA_FAZTIK
