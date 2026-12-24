@@ -72,6 +72,11 @@ luar: seluruh cover karya dan panel komik digambar secara prosedural memakai Com
 * **JDK 17** (sudah tertanam di Android Studio).
 * **Android SDK Platform 37** dan **Build Tools 36.0.0** terpasang melalui SDK Manager.
 * Emulator Android (API 24+) atau perangkat Android fisik dengan USB debugging aktif.
+* **XAMPP** (Apache + MySQL + PHP) untuk menjalankan backend. Aplikasi memerlukan backend untuk
+  masuk akun, ulasan, komentar, dan sinkronisasi — langkahnya ada di
+  [`backend/README.md`](backend/README.md). Dari emulator, server di komputer dibaca lewat
+  `http://10.0.2.2:3001` (bawaan); untuk perangkat fisik isi `api.url=http://<IP-komputer>:3001`
+  di `local.properties`.
 
 ---
 
@@ -208,6 +213,14 @@ KaryaKarsaClone/
     dikosongkan agar akun berikutnya tidak melihat milik akun sebelumnya.
     *Batasan:* dua perangkat yang mengubah data bersamaan diselesaikan dengan "yang terakhir
     mengunggah menang" (per seluruh data, bukan per butir).
+
+### Halaman tambahan (v2.0)
+11. **Masuk / Daftar** — pilih peran User atau Admin; daftar hanya untuk pembaca.
+12. **Lupa kata sandi** — kode 6 angka (pengiriman disimulasikan).
+13. **Karya Saya** + **Editor Karya** + **Daftar Bab** + **Editor Bab** — pembaca mengunggah,
+    mengubah, dan menghapus novel/komik miliknya.
+14. **Dasbor Admin**, **Kelola Pengguna**, **Kelola Karya** — statistik, tambah/ubah/nonaktifkan/hapus
+    akun, dan moderasi seluruh karya.
 
 ### Perilaku penting
 * Koleksi, progres baca, saldo Kakoin, riwayat transaksi, dan daftar bab terbuka

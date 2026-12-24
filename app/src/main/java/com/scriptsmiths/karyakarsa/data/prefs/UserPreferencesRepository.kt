@@ -10,6 +10,7 @@ import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
 import com.scriptsmiths.karyakarsa.data.model.ReaderTheme
+import com.scriptsmiths.karyakarsa.data.repository.PenyimpanSaldo
 import com.scriptsmiths.karyakarsa.data.model.ThemeMode
 import androidx.datastore.preferences.core.longPreferencesKey
 import kotlinx.coroutines.flow.Flow
@@ -37,7 +38,7 @@ private val Context.dataStore: DataStore<Preferences> by preferencesDataStore(na
  * Saldo Kakoin ikut di sini karena berupa satu nilai yang sering dibaca di banyak halaman,
  * sementara riwayat transaksinya disimpan sebagai baris-baris di Room.
  */
-class UserPreferencesRepository(private val context: Context) {
+class UserPreferencesRepository(private val context: Context) : PenyimpanSaldo {
 
     private object Keys {
         val NAMA = stringPreferencesKey("nama_tampilan")
@@ -69,12 +70,12 @@ class UserPreferencesRepository(private val context: Context) {
         )
     }
 
-    val kakoinBalance: Flow<Int> = preferences.map { it.kakoinBalance.coerceAtLeast(0) }
+    override val kakoinBalance: Flow<Int> = preferences.map { it.kakoinBalance.coerceAtLeast(0) }
 
     /** Id akun yang sedang masuk; dipantau halaman splash untuk memilih halaman tujuan. */
     val activeUserId: Flow<String?> = preferences.map { it.activeUserId }
 
-    suspend fun currentBalance(): Int = preferences.first().kakoinBalance.coerceAtLeast(0)
+    override suspend fun currentBalance(): Int = preferences.first().kakoinBalance.coerceAtLeast(0)
 
     /** Nilai saldo apa adanya; bernilai [UNINITIALIZED_BALANCE] bila belum pernah diisi. */
     suspend fun rawBalance(): Int = preferences.first().kakoinBalance
@@ -123,14 +124,14 @@ class UserPreferencesRepository(private val context: Context) {
     }
 
     /** Menambah saldo (nilai positif) atau menguranginya (nilai negatif). */
-    suspend fun changeBalance(delta: Int) {
+    override suspend fun changeBalance(delta: Int) {
         context.dataStore.edit { prefs ->
             val sekarang = prefs[Keys.SALDO] ?: UNINITIALIZED_BALANCE
             prefs[Keys.SALDO] = (sekarang + delta).coerceAtLeast(0)
         }
     }
 
-    suspend fun setBalance(value: Int) {
+    override suspend fun setBalance(value: Int) {
         context.dataStore.edit { it[Keys.SALDO] = value.coerceAtLeast(0) }
     }
 

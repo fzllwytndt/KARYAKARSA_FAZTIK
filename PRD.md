@@ -9,7 +9,7 @@
 | **Mata Kuliah** | Pengujian Aplikasi Mobile (Pak Triyono) |
 | **Aplikasi Referensi** | KaryaKarsa: Read Write Stories — `com.karyakarsa` (Google Play) |
 | **Platform** | Android (Kotlin + Jetpack Compose) |
-| **Versi Dokumen** | 1.0 — 19 November 2026 |
+| **Versi Dokumen** | 2.0 — 25 Desember 2026 (1.0: 19 November 2026) |
 
 ---
 
@@ -39,10 +39,15 @@ kelompok** dan tidak mengambil aset berhak cipta milik KaryaKarsa.
 3. Pembaca butuh cara sederhana dan transparan untuk membuka konten premium.
 
 ### 1.2 Batasan (scope)
-* **Masuk scope:** seluruh fitur baca, cari, koleksi, dan simulasi Kakoin yang berjalan **offline**
-  dengan data lokal (Room + DataStore).
-* **Di luar scope:** pembayaran sungguhan, backend/REST API, akun & autentikasi daring, unggah
-  karya oleh kreator, notifikasi push, dan komentar antar pengguna.
+* **Masuk scope (MVP, v1.0):** seluruh fitur baca, cari, koleksi, dan simulasi Kakoin yang berjalan
+  **offline** dengan data lokal (Room + DataStore).
+* **Masuk scope (v2.0, 23 Desember 2026):** backend **PHP + MySQL** (REST API), akun & autentikasi
+  (peran Pembaca dan Admin), unggah karya oleh pembaca, ulasan & rating, komentar per bab, mode gelap,
+  ganti/lupa kata sandi, dan sinkronisasi data akun. Katalog, koleksi, dan progres tetap disalin ke Room
+  sehingga membaca masih bisa dilakukan saat offline.
+* **Di luar scope:** pembayaran sungguhan (seluruh Kakoin adalah simulasi), notifikasi push, pengiriman
+  email/SMS sungguhan untuk kode lupa sandi (disimulasikan), dan penyelesaian konflik sinkronisasi per butir
+  (aturannya "unggahan terakhir menang").
 
 ---
 
@@ -167,9 +172,26 @@ Kolom *Status* menunjukkan kondisi implementasi saat dokumen ini ditulis.
 | F-63 | Profil menampilkan identitas kelompok & versi aplikasi | W | ✅ |
 | F-64 | Pengguna dapat mengatur ulang data simulasi (saldo, koleksi, progres) | T | ✅ |
 
-### 4.8 Di luar MVP (tidak diimplementasikan)
-Login/registrasi daring, unggah karya, pembayaran nyata (Google Play Billing), komentar,
-notifikasi push, dan sinkronisasi antarperangkat.
+### 4.8 Fitur tambahan v2.0 (23 Desember 2026)
+Fitur yang pada v1.0 berstatus "di luar MVP" kini dikerjakan di atas backend PHP + MySQL
+(lihat [`backend/README.md`](backend/README.md)).
+
+| ID | Kebutuhan | Prioritas | Status |
+|---|---|---|---|
+| F-70 | Pengguna dapat mendaftar akun pembaca (nama akun 4–16 karakter huruf kecil/angka/titik/garis bawah, sandi ≥ 6 karakter tanpa spasi) | M | ✅ |
+| F-71 | Pengguna masuk dengan memilih peran (User/Admin); akun yang salah peran ditolak dengan pesan jelas | M | ✅ |
+| F-72 | Sandi disimpan sebagai hash bcrypt di server dan tidak pernah dikirim balik ke aplikasi | M | ✅ |
+| F-73 | Pembaca dapat mengunggah, mengubah, dan menghapus novel/komik miliknya sendiri beserta babnya ("Karya Saya") | S | ✅ |
+| F-74 | Admin mengelola seluruh karya dan seluruh akun (tambah, ubah, nonaktifkan, hapus) lewat dasbor | S | ✅ |
+| F-75 | Pembaca memberi ulasan bintang 1–5 + teks (≤ 500 karakter); satu ulasan per akun; penulis tidak dapat menilai karyanya sendiri | S | ✅ |
+| F-76 | Komentar per bab (terbaru dahulu, 20 per halaman, ≤ 500 karakter, jeda 5 detik); dapat dihapus oleh penulis komentar, pemilik karya, dan admin | S | ✅ |
+| F-77 | Mode tampilan Ikuti sistem / Terang / Gelap, tersimpan di DataStore | C | ✅ |
+| F-78 | Ganti kata sandi (memutus sesi perangkat lain) dan lupa kata sandi (kode 6 angka, berlaku 10 menit, maks. 5 percobaan; pengiriman disimulasikan) | S | ✅ |
+| F-79 | Sinkronisasi koleksi, progres baca, bab terbuka, saldo, dan riwayat Kakoin per akun; antrean otomatis saat offline | S | ✅ |
+
+### 4.9 Di luar cakupan
+Pembayaran nyata (Google Play Billing), notifikasi push, mengikuti penulis, dan unduh bab untuk
+dibaca offline.
 
 ---
 
@@ -180,14 +202,14 @@ notifikasi push, dan sinkronisasi antarperangkat.
 | NF-01 | Kinerja | Splash → beranda ≤ 2 detik pada emulator standar | Pengamatan & Maestro |
 | NF-02 | Kinerja | Hasil pencarian tampil ≤ 300 ms untuk katalog MVP | Kueri Room terindeks pada kolom `title`, `genre`, `type` |
 | NF-03 | Keandalan | Tidak *crash* pada seluruh alur MVP | Uji Maestro seluruh flow |
-| NF-04 | Ketersediaan | Seluruh fitur berjalan tanpa koneksi internet | Uji dalam mode pesawat |
+| NF-04 | Ketersediaan | Membaca katalog, koleksi, dan bab yang sudah disalin tetap berjalan tanpa koneksi internet; masuk akun, ulasan, komentar, dan sinkronisasi memerlukan server | Uji dalam mode pesawat |
 | NF-05 | Persistensi | Koleksi, progres, saldo, transaksi bertahan setelah proses dimatikan | Tutup paksa lalu buka kembali |
 | NF-06 | Kompatibilitas | Android 7.0 (API 24) hingga API 37 | `minSdk 24`, `targetSdk 37` |
 | NF-07 | Responsivitas | Layout rapi pada lebar 320 dp hingga tablet 7" | Grid adaptif, teks `Ellipsis`, cover berukuran relatif |
 | NF-08 | Aksesibilitas | Kontras memadai, ukuran teks baca dapat diperbesar, ikon bermakna | Inspeksi manual |
 | NF-09 | Kebergunaan | Seluruh tombol memberi umpan balik; aksi destruktif dikonfirmasi | Telusur manual |
 | NF-10 | Keterpeliharaan | Lapisan data–repository–ViewModel–UI terpisah; tanpa logika bisnis di Composable | Tinjauan kode |
-| NF-11 | Keamanan data | Tanpa izin berbahaya; aplikasi tidak meminta izin internet | `AndroidManifest.xml` tanpa `uses-permission` |
+| NF-11 | Keamanan data | Tanpa izin berbahaya; hanya izin `INTERNET` (dan izin jaringan lokal pada Android 17) untuk menghubungi backend; sandi di-hash bcrypt di server; lalu lintas HTTP biasa hanya untuk demo lokal | `AndroidManifest.xml`, `backend/database/schema.sql` |
 | NF-12 | Legalitas aset | Seluruh teks, warna, ikon, ilustrasi orisinal buatan kelompok | Inspeksi `res/` dan `data/seed/` |
 | NF-13 | Ukuran | APK debug < 25 MB (hasil aktual ±20,5 MB) | Berkas `app-debug.apk` |
 | NF-14 | Testability | Elemen interaktif penting memiliki teks/`contentDescription` stabil | Skrip Maestro |
@@ -277,7 +299,7 @@ Reader: [< kembali] [judul bab + posisi] [Aa pengaturan]
 
 ## 8. USE CASE
 
-**Aktor:** Pembaca (pengguna tunggal aplikasi, tanpa login).
+**Aktor:** Pembaca (pengguna yang masuk dengan akun peran User) dan Admin (UC-14 s.d. UC-18). UC-01 s.d. UC-13 berlaku setelah pengguna masuk.
 
 | ID | Use Case | Prasyarat | Alur normal | Alur alternatif / pengecualian | Pascakondisi |
 |---|---|---|---|---|---|
@@ -294,6 +316,12 @@ Reader: [< kembali] [judul bab + posisi] [Aa pengaturan]
 | UC-11 | Melihat riwayat transaksi | Berada di halaman Kakoin | Sistem menampilkan transaksi terbaru di atas | Belum ada transaksi → keadaan kosong | — |
 | UC-12 | Melanjutkan bacaan | Ada progres baca tersimpan | Pengguna menekan kartu "Lanjut Baca" → reader terbuka pada bab terakhir | Belum ada progres → baris disembunyikan | Pengguna membaca dari posisi terakhir |
 | UC-13 | Mengatur ulang data simulasi | Berada di halaman Profil | Tekan "Reset data simulasi" → konfirmasi → saldo, koleksi, progres kembali awal | Batal → tidak ada perubahan | Basis data kembali ke kondisi awal |
+| UC-14 | Mendaftar dan masuk | Aplikasi terbuka, belum ada sesi | Pengguna memilih peran, mengisi nama akun dan sandi → sistem memeriksa ke server → masuk ke beranda (User) atau dasbor (Admin) | Akun tidak ada / sandi salah / peran salah / akun dinonaktifkan / server tidak terjangkau → pesan galat spesifik | Sesi tersimpan; data akun disinkronkan |
+| UC-15 | Mengunggah dan mengelola karya sendiri | Sudah masuk sebagai User | Profil → Karya Saya → tambah karya → isi data → tambah bab | Data tidak valid → pesan galat; hanya pemilik yang dapat mengubah/menghapus | Karya muncul di katalog |
+| UC-16 | Memberi ulasan dan rating | Berada di detail karya milik orang lain | Tulis ulasan → pilih bintang → kirim | Karya sendiri → tombol diganti catatan; ulasan dapat diubah/dihapus | Rating karya diperbarui |
+| UC-17 | Berkomentar pada bab | Reader terbuka | Komentar bab ini → tulis → kirim | Terlalu cepat (< 5 detik) → ditolak; > 500 karakter → ditolak | Komentar tampil paling atas |
+| UC-18 | Mengelola karya dan akun sebagai Admin | Masuk sebagai Admin | Dasbor → karya/pengguna → ubah, nonaktifkan, atau hapus; moderasi ulasan & komentar | Admin lain tidak dapat dihapus oleh dirinya sendiri | Data server dan lokal diperbarui |
+| UC-19 | Mengganti atau memulihkan kata sandi | Sudah masuk / di halaman masuk | Profil → Ganti kata sandi; atau "Lupa kata sandi?" → kode 6 angka → sandi baru | Kode salah 5 kali / kedaluwarsa 10 menit → ditolak | Sesi perangkat lain diputus |
 
 ---
 
@@ -335,19 +363,22 @@ NavHost (root)
 | Navigasi | Navigation Compose | 2.10.2 | Navigasi antarhalaman beserta argumen rute |
 | Basis data | Room | 2.8.5 | Katalog, koleksi, transaksi, progres, bab terbuka |
 | Anotasi | KSP | 2.2.10-2.0.2 | Pembuat kode Room |
-| Preferensi | DataStore Preferences | 1.3.0 | Nama, ukuran teks, tema baca, saldo Kakoin |
-| Pengujian otomatis | Maestro Studio | — | Skenario UI end-to-end berbasis YAML |
+| Preferensi | DataStore Preferences | 1.3.0 | Nama, ukuran teks, tema baca, mode tampilan, saldo Kakoin, token sesi |
+| Jaringan | `HttpURLConnection` + `org.json` | bawaan Android | Berbicara dengan REST API tanpa pustaka tambahan |
+| Backend | PHP + MySQL (XAMPP) | — | Akun, katalog, ulasan, komentar, sinkronisasi; dapat dicek lewat Postman (`backend/postman`) |
+| Pengujian otomatis | Maestro | — | Skenario UI end-to-end berbasis YAML (`.maestro/`) |
 | Cermin perangkat | Scrcpy | — | Menampilkan & mengontrol perangkat fisik dari komputer |
 | Lingkungan uji | Ruby | — | Prasyarat sebagian alat bantu pengujian Maestro (opsional) |
-| Unit/UI test | JUnit 4, Espresso, Compose UI Test | — | Verifikasi logika & UI |
+| Unit/UI test | JUnit 4 (unit, JVM), AndroidX Test + Room in-memory (instrumented) | — | Verifikasi logika transaksi, validasi, katalog, dan kueri pencarian/koleksi |
+| Uji backend | `backend/tests/api_smoke_test.php`, koleksi Postman | — | Verifikasi endpoint REST |
 
 ### 10.1 Keputusan desain teknis
 
 1. **Tanpa Hilt/Dagger.** Injeksi dilakukan manual melalui `AppContainer` yang dibuat di
    `KaryaKarsaApp`. Untuk ukuran MVP ini, DI manual lebih transparan dan mengurangi risiko build.
 2. **Tanpa gambar jaringan maupun aset bitmap.** Cover karya dan panel komik digambar prosedural
-   dengan Compose `Canvas` (gradien + pola + judul). Konsekuensinya: aplikasi tidak memerlukan izin
-   internet, ukuran APK ringan, dan bebas masalah hak cipta aset.
+   dengan Compose `Canvas` (gradien + pola + judul). Konsekuensinya: ukuran APK ringan dan bebas
+   masalah hak cipta aset. (Izin internet baru ditambahkan pada v2.0, hanya untuk memanggil backend.)
 3. **Katalog ikut masuk Room.** Data awal ditulis ke basis data saat pertama dijalankan sehingga
    pencarian dan filter benar-benar berjalan sebagai kueri SQL — bukan filter daftar di memori.
 4. **Saldo Kakoin di DataStore, riwayat di Room.** Saldo adalah satu nilai yang sering dibaca di

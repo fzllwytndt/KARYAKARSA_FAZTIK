@@ -5,7 +5,6 @@ import com.scriptsmiths.karyakarsa.data.local.KakoinDao
 import com.scriptsmiths.karyakarsa.data.local.TransactionEntity
 import com.scriptsmiths.karyakarsa.data.local.UnlockedChapterEntity
 import com.scriptsmiths.karyakarsa.data.model.TransactionType
-import com.scriptsmiths.karyakarsa.data.prefs.UserPreferencesRepository
 import com.scriptsmiths.karyakarsa.data.seed.SeedCatalog
 import kotlinx.coroutines.flow.Flow
 
@@ -29,6 +28,17 @@ sealed interface TransactionResult {
 }
 
 /**
+ * Penyimpan saldo Kakoin. Dipisahkan menjadi antarmuka agar logika transaksi dapat diuji
+ * di JVM tanpa DataStore; implementasi sebenarnya adalah [UserPreferencesRepository].
+ */
+interface PenyimpanSaldo {
+    val kakoinBalance: Flow<Int>
+    suspend fun currentBalance(): Int
+    suspend fun changeBalance(delta: Int)
+    suspend fun setBalance(value: Int)
+}
+
+/**
  * Logika simulasi Kakoin: saldo, pembelian paket, dan pembukaan bab premium.
  *
  * Catatan penting: seluruh transaksi di sini adalah SIMULASI. Tidak ada pembayaran
@@ -36,7 +46,7 @@ sealed interface TransactionResult {
  */
 class KakoinRepository(
     private val kakoinDao: KakoinDao,
-    private val preferences: UserPreferencesRepository
+    private val preferences: PenyimpanSaldo
 ) {
 
     val balance: Flow<Int> = preferences.kakoinBalance
