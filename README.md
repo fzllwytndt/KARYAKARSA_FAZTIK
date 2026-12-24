@@ -259,13 +259,23 @@ maestro test .maestro/03_koleksi.yaml       # pengujian bookmark
 maestro test .maestro/04_reader.yaml        # pengujian reader mode
 maestro test .maestro/05_kakoin.yaml        # pengujian alur Kakoin
 maestro test .maestro/06_premium_beruntun.yaml  # pengujian bab premium beruntun
+maestro test .maestro/07_login.yaml         # pengujian masuk, daftar, keluar, dan peran admin
+maestro test .maestro/08_ulasan.yaml        # pengujian ulasan dan rating
+maestro test .maestro/09_komentar.yaml      # pengujian komentar bab
 
 maestro test .maestro/00_semua.yaml         # seluruh skenario berurutan
 maestro studio                              # mode interaktif
 ```
 
-Syarat: emulator atau perangkat sudah terhubung (`adb devices`) dan aplikasi sudah terpasang
-(`./gradlew installDebug`).
+Syarat: emulator atau perangkat sudah terhubung (`adb devices`), aplikasi sudah terpasang
+(`./gradlew installDebug`), dan **backend menyala** (Apache + MySQL XAMPP, lihat
+[`backend/README.md`](backend/README.md)). Setiap skenario memulai dengan mendaftarkan akun
+pembaca baru bernama `uji<angka>` lewat sub-flow `_daftar_baru.yaml`, supaya data selalu bersih;
+akun-akun uji itu tertinggal di database server dan dapat dihapus lewat dasbor Admin.
+Pada Android 17 muncul dialog izin "jaringan lokal"; flow menekannya otomatis bila tampil.
+
+**Hasil eksekusi terakhir (25 Des 2026, emulator Android 17, Maestro 2.14.0):** 01–05 dan 07
+lulus; hasil 06, 08, dan 09 tercatat di [`docs/TESTING.md`](docs/TESTING.md) bagian 5.
 
 ### 8.2 Pengujian manual
 Langkah per fitur beserta kriteria lulusnya ada pada [`docs/TESTING.md`](docs/TESTING.md).
@@ -273,9 +283,19 @@ Langkah per fitur beserta kriteria lulusnya ada pada [`docs/TESTING.md`](docs/TE
 ### 8.3 Pengujian unit & instrumentasi
 
 ```bash
-./gradlew testDebugUnitTest          # unit test (JUnit)
+./gradlew testDebugUnitTest          # unit test (JUnit, JVM)
 ./gradlew connectedDebugAndroidTest  # instrumented test (perlu perangkat)
+C:\xampp\php\php.exe backend\tests\api_smoke_test.php   # uji backend (perlu XAMPP menyala)
 ```
+
+| Jenis | Berkas | Jumlah | Yang diuji |
+|---|---|---|---|
+| Unit (JVM) | `KakoinRepositoryTest` | 11 | Beli paket, potong saldo, bab tidak dipungut dua kali, saldo tidak cukup, reset |
+| Unit (JVM) | `ValidasiAkunTest` | 12 | Aturan nama akun, kata sandi, nama tampilan |
+| Unit (JVM) | `ValidasiSosialTest` | 6 | Aturan ulasan dan komentar |
+| Unit (JVM) | `SeedCatalogTest` | 13 | 14 karya, 56 bab, 8 genre, harga bab premium |
+| Instrumented | `DaoInstrumentedTest` | 14 | Kueri Room sungguhan: pencarian (judul, penulis, kategori, genre), koleksi, bab terbuka |
+| Backend | `api_smoke_test.php` | 125 | Seluruh endpoint: akun, karya, ulasan, komentar, sandi, sinkronisasi |
 
 ---
 
@@ -370,6 +390,10 @@ menghasilkan APK, sehingga tampilannya sama dengan tangkapan layar aplikasi.
 | `./gradlew assembleDebug` | ✅ BUILD SUCCESSFUL |
 | Pemasangan ke emulator (Android 17 / API 37, 720×1280) | ✅ Berhasil |
 | Aplikasi dibuka | ✅ Tidak *crash*, seluruh halaman dapat diakses |
-| Ukuran APK debug | ±20,5 MB (`KARYAKARSA-FAZTIK-debug.apk`) |
+| Ukuran APK debug | ±23 MB (`KARYAKARSA-FAZTIK-debug.apk`) |
+| `./gradlew testDebugUnitTest` | ✅ 42 test, 0 gagal |
+| `./gradlew connectedDebugAndroidTest` | ✅ 14 test, 0 gagal (emulator API 37) |
+| Uji backend | ✅ 125 LULUS, 0 GAGAL |
+| Maestro | 01–05 dan 07 ✅ lulus; lihat `docs/TESTING.md` bagian 5 untuk 06, 08, 09 |
 
 # KARYAKARSA_FAZTIK

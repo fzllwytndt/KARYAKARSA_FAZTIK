@@ -13,7 +13,8 @@ name: 02 Pencarian Lintas Genre
 
 # 1. Pencarian berdasarkan JUDUL
 - tapOn: "Kolom pencarian karya"
-- inputText: "Senja"
+- inputText: "Senja di Ujung"
+- hideKeyboard
 - assertVisible: "Senja di Ujung Tangga"
 - assertVisible: "1 karya ditemukan"
 
@@ -21,6 +22,7 @@ name: 02 Pencarian Lintas Genre
 - tapOn: "Hapus kata kunci"
 - tapOn: "Kolom pencarian karya"
 - inputText: "Rasendriya"
+- hideKeyboard
 - assertVisible: "Detektif Kampus"
 - assertVisible: "Hanif Rasendriya"
 
@@ -28,6 +30,7 @@ name: 02 Pencarian Lintas Genre
 - tapOn: "Hapus kata kunci"
 - tapOn: "Kolom pencarian karya"
 - inputText: "qwerty tidak ada"
+- hideKeyboard
 - assertVisible: "Karya tidak ditemukan"
 - tapOn: "Hapus semua filter"
 

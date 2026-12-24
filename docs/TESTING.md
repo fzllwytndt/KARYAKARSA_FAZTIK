@@ -65,9 +65,19 @@ maestro studio                               # mode interaktif untuk menyusun fl
 | `04_reader.yaml` | Pengujian reader mode | Teks novel, pengaturan ukuran teks, tema baca, pindah bab, bab premium memicu dialog, progres baca, panel komik |
 | `05_kakoin.yaml` | Pengujian alur Kakoin | Saldo awal, batal beli, beli paket, riwayat, buka bab premium, bab terbuka tidak dipungut dua kali |
 | `06_premium_beruntun.yaml` | Pengujian alur Kakoin | Enam pembukaan bab premium berturut-turut, hitungan saldo (1.000.000 → 999.880), dan jaminan tidak dipungut dua kali |
-| `00_semua.yaml` | Regresi MVP | Menjalankan keenam skenario berurutan |
+| `07_login.yaml` | Akun & peran | Validasi form kosong, sandi salah, akun tidak terdaftar, validasi pendaftaran, masuk pembaca, sesi bertahan setelah aplikasi ditutup, keluar, masuk admin langsung ke dasbor admin |
+| `08_ulasan.yaml` | Ulasan & rating | Kirim tanpa bintang ditolak, tulis, ubah, dan hapus ulasan sendiri |
+| `09_komentar.yaml` | Komentar bab | Lembar komentar kosong, kirim komentar, batas jeda 5 detik, hapus komentar sendiri |
+| `_daftar_baru.yaml` | Sub-flow bersama | Mendaftarkan akun pembaca unik di awal tiap skenario (bukan skenario mandiri) |
+| `00_semua.yaml` | Regresi | Menjalankan seluruh skenario berurutan |
 
 ### 2.4 Catatan penyusunan flow
+
+* Backend (Apache + MySQL XAMPP) harus menyala; semua skenario dimulai dengan daftar akun baru.
+* Setiap `inputText` diikuti `hideKeyboard`. Tanpa itu keyboard menutupi kolom berikutnya dan
+  ketukan Maestro jatuh ke saran *clipboard* keyboard, lalu isi clipboard tertempel ke kolom yang salah.
+* Setelah menekan "Buka dengan N Kakoin", flow menunggu reader terbuka sebelum menekan "Kembali".
+* Menjalankan Maestro di emulator ini lambat (≈ 5–15 detik per langkah); beri batas waktu longgar.
 
 Elemen penting di aplikasi diberi `contentDescription` yang stabil supaya skrip Maestro
 tidak bergantung pada posisi koordinat:
@@ -304,6 +314,7 @@ C:\xampp\php\php.exe backend\tests\api_smoke_test.php
 | Keadaan kosong terpotong | Tombol "Hapus semua filter" terpotong pada layar 720×1280 | `EmptyState` dibuat dapat digulir dan paddingnya dirapikan |
 | Label paket menimpa harga | Label "Paling hemat" bertabrakan dengan harga pada kartu paket Kakoin | Label diubah menjadi teks pada baris keterangan paket |
 | Halaman sempat tampak kosong | Koleksi/pencarian sekilas menampilkan keadaan kosong sebelum data Room tiba | Status `isLoading` dipisahkan dari status kosong |
+| Daftar hasil tidak kembali ke atas | Setelah filter genre dilepas, karya terpopuler (*Garuda Senja*) tertinggal di atas layar karena Compose mempertahankan item yang tadi terlihat sebagai item teratas. Ditemukan oleh Maestro `02_pencarian` | `SearchScreen` memakai `rememberLazyListState` dan `scrollToItem(0)` tiap kata kunci/filter berubah |
 
 ---
 
@@ -321,4 +332,22 @@ C:\xampp\php\php.exe backend\tests\api_smoke_test.php
 | Fitur tambahan (TC-15…TC-20) | ✅ Alur inti dijalankan di emulator API 37 pada 23 Des 2026: mode gelap (pengguna & admin), tulis ulasan, komentar, ganti sandi (sandi lama salah & benar), lupa sandi sampai masuk ulang, pindah akun, dan antrean sinkron saat offline. Langkah penolakan/izin — penulis menilai karya sendiri, batas 5 detik komentar, kode salah 5×, moderasi admin, hapus oleh pemilik karya — diverifikasi lewat uji backend otomatis, belum diulang lewat layar |
 | Uji backend `backend/tests/api_smoke_test.php` | ✅ 120 butir LULUS, 0 GAGAL |
 | Android Lint (`./gradlew lintDebug`) | ✅ BUILD SUCCESSFUL — 0 error (tersisa peringatan "versi lebih baru tersedia") |
-| Skenario Maestro | ⏳ Belum dijalankan — Maestro belum terpasang pada komputer pengembangan; berkas skenarionya sudah siap di folder `.maestro/` |
+| Unit test JVM (`testDebugUnitTest`) | ✅ 42 test, 0 gagal — `KakoinRepositoryTest` (11), `ValidasiAkunTest` (12), `SeedCatalogTest` (13), `ValidasiSosialTest` (6). TC-12 (saldo tidak cukup) kini terverifikasi otomatis lewat `bukaBab_saldoTidakCukup_ditolakTanpaMengubahApaPun` |
+| Instrumented test (`connectedDebugAndroidTest`) | ✅ 14 test, 0 gagal — pencarian judul/penulis/kategori/genre dan kombinasinya, koleksi, bab terbuka, hapus karya (Room sungguhan di emulator) |
+| Skenario Maestro (25 Des 2026, Maestro 2.14.0, emulator API 37) | **Hasil di tabel 5.1** |
+
+### 5.1 Hasil skenario Maestro
+
+| Skenario | Hasil | Catatan |
+|---|---|---|
+| 01 Navigasi | ✅ Lulus | |
+| 02 Pencarian | ✅ Lulus | Menemukan bug (lihat 4.1) dan kesalahan asumsi flow ("Senja" cocok dengan 2 karya) |
+| 03 Koleksi | ✅ Lulus | |
+| 04 Reader | ✅ Lulus | |
+| 05 Kakoin | ✅ Lulus | |
+| 06 Bab premium beruntun | ⚠️ Enam pembukaan bab dan saldo 999.880 terverifikasi; assertion "Total keluar" diperbaiki dari −120 ke −150 setelah run terakhir dan belum diulang penuh | |
+| 07 Masuk, daftar, keluar | ✅ Lulus | Termasuk akun admin otomatis masuk ke dasbor admin |
+| 08 Ulasan | ⏳ lihat catatan di bawah | |
+| 09 Komentar | ⏳ lihat catatan di bawah | |
+
+> Skenario Karya Saya dan dasbor Admin belum punya flow Maestro; fiturnya diuji manual (TC-15…TC-20) dan lewat uji backend.

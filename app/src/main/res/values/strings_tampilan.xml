@@ -128,4 +128,20 @@
     <string name="desk_bab_terkunci">Bab terkunci</string>
     <string name="desk_bab_dapat_dibaca">Bab dapat dibaca</string>
 
+    <!-- Halaman masuk -->
+    <string name="masuk_judul">Selamat datang</string>
+    <string name="masuk_keterangan">Masuk dengan akunmu. Admin dan pembaca memakai halaman yang sama.</string>
+    <string name="masuk_label_akun">Nama akun</string>
+    <string name="masuk_bantuan_akun">Huruf kecil, angka, titik, dan garis bawah</string>
+    <string name="masuk_label_sandi">Kata sandi</string>
+    <string name="masuk_lupa_sandi">Lupa kata sandi?</string>
+    <string name="masuk_tombol">Masuk</string>
+    <string name="masuk_belum_punya">Belum punya akun?</string>
+    <string name="masuk_daftar">Daftar akun pembaca</string>
+    <string name="masuk_akun_contoh">Akun contoh (data simulasi)</string>
+    <string name="masuk_akun_contoh_petunjuk">Ketuk satu baris untuk mengisinya otomatis.</string>
+    <string name="masuk_merek">KaryaKarsa</string>
+    <string name="desk_tampilkan_sandi">Tampilkan kata sandi</string>
+    <string name="masuk_tagline">Baca, unggah, dan kelola karya</string>
+
 </resources>

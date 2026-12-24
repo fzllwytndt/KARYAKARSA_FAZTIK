@@ -20,6 +20,7 @@ name: 06 Bab Premium Beruntun
 - tapOn: "Tab Jelajah"
 - tapOn: "Kolom pencarian karya"
 - inputText: "Senja di Ujung"
+- hideKeyboard
 - tapOn: "Karya Senja di Ujung Tangga"
 - scrollUntilVisible:
     element: "Bab 3 Meja Pojok Perpustakaan"
@@ -27,12 +28,18 @@ name: 06 Bab Premium Beruntun
 - tapOn: "Bab 3 Meja Pojok Perpustakaan"
 - assertVisible: "Buka bab premium?"
 - tapOn: "Buka dengan 20 Kakoin"
+- extendedWaitUntil:
+    visible: "Bab [0-9] dari 4 · .*"
+    timeout: 15000
 - tapOn: "Kembali"
 - scrollUntilVisible:
     element: "Bab 4 Pameran dan Pintu Besi Terakhir"
     direction: DOWN
 - tapOn: "Bab 4 Pameran dan Pintu Besi Terakhir"
 - tapOn: "Buka dengan 20 Kakoin"
+- extendedWaitUntil:
+    visible: "Bab [0-9] dari 4 · .*"
+    timeout: 15000
 - tapOn: "Kembali"
 - tapOn: "Kembali"
 # Sisa saldo: 1.000.000 - 40 = 999.960
@@ -41,18 +48,25 @@ name: 06 Bab Premium Beruntun
 - tapOn: "Hapus kata kunci"
 - tapOn: "Kolom pencarian karya"
 - inputText: "Penjaga Gerbang"
+- hideKeyboard
 - tapOn: "Karya Penjaga Gerbang Arunika"
 - scrollUntilVisible:
     element: "Bab 3 Tujuh Benih Cahaya"
     direction: DOWN
 - tapOn: "Bab 3 Tujuh Benih Cahaya"
 - tapOn: "Buka dengan 20 Kakoin"
+- extendedWaitUntil:
+    visible: "Bab [0-9] dari 4 · .*"
+    timeout: 15000
 - tapOn: "Kembali"
 - scrollUntilVisible:
     element: "Bab 4 Nama di Baris Keempat"
     direction: DOWN
 - tapOn: "Bab 4 Nama di Baris Keempat"
 - tapOn: "Buka dengan 20 Kakoin"
+- extendedWaitUntil:
+    visible: "Bab [0-9] dari 4 · .*"
+    timeout: 15000
 - tapOn: "Kembali"
 - tapOn: "Kembali"
 # Sisa saldo: 999.960 - 40 = 999.920
@@ -61,18 +75,25 @@ name: 06 Bab Premium Beruntun
 - tapOn: "Hapus kata kunci"
 - tapOn: "Kolom pencarian karya"
 - inputText: "Kelas Terakhir"
+- hideKeyboard
 - tapOn: "Karya Kelas Terakhir Pak Wiryo"
 - scrollUntilVisible:
     element: "Bab 3 Koridor yang Dingin"
     direction: DOWN
 - tapOn: "Bab 3 Koridor yang Dingin"
 - tapOn: "Buka dengan 20 Kakoin"
+- extendedWaitUntil:
+    visible: "Bab [0-9] dari 4 · .*"
+    timeout: 15000
 - tapOn: "Kembali"
 - scrollUntilVisible:
     element: "Bab 4 Soal yang Tidak Ada Jawabannya"
     direction: DOWN
 - tapOn: "Bab 4 Soal yang Tidak Ada Jawabannya"
 - tapOn: "Buka dengan 20 Kakoin"
+- extendedWaitUntil:
+    visible: "Bab [0-9] dari 4 · .*"
+    timeout: 15000
 - tapOn: "Kembali"
 
 # Bab yang sudah dibuka tidak dipungut lagi: langsung masuk reader tanpa dialog
@@ -89,7 +110,8 @@ name: 06 Bab Premium Beruntun
 - assertVisible: "Saldo Kakoin kamu"
 - assertVisible: "999.880"
 - assertVisible: "Bab terbuka"
-- assertVisible: "-120"
+# Total keluar = 30 (riwayat contoh bawaan akun baru) + 120 (enam bab) = 150
+- assertVisible: "-150"
 - scrollUntilVisible:
     element: "Riwayat Transaksi"
     direction: DOWN

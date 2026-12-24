@@ -117,7 +117,7 @@ Fitur yang semula masuk daftar di atas, kini dikerjakan di atas backend PHP + My
 
 | Hal | Keterangan | Alternatif yang sudah disiapkan |
 |---|---|---|
-| Menjalankan Maestro | Maestro belum terpasang di komputer | 7 berkas skenario `.maestro/*.yaml` sudah ditulis lengkap; cara pemasangan ada di README bagian 8.1 |
+| Menjalankan Maestro | Sudah dijalankan pada 25 Desember 2026 (Maestro 2.14.0, emulator API 37) | Hasil per skenario ada di `docs/TESTING.md` bagian 5; Maestro tidak tersedia lewat `winget`, dipasang dari `maestro.zip` rilis resmi |
 | Dialog "saldo tidak cukup" | Saldo awal simulasi 1.000.000 Kakoin, sehingga sulit dihabiskan lewat UI | Logikanya tetap ada di `KakoinRepository`; cara mengujinya dijelaskan pada `docs/TESTING.md` TC-12 |
 | Scrcpy | Belum terpasang | Perintah penggunaan didokumentasikan di README bagian 5 |
 | Ruby | Belum terpasang | Hanya dibutuhkan sebagian alat bantu Maestro; tidak dipakai aplikasi |

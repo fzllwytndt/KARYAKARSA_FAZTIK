@@ -23,6 +23,7 @@ name: 07 Masuk, Daftar, dan Keluar
 
 - tapOn: "Kolom nama akun"
 - inputText: "faztik"
+- hideKeyboard
 - tapOn: "Tombol Masuk"
 - assertVisible: "Kata sandi belum diisi"
 
@@ -39,6 +40,7 @@ name: 07 Masuk, Daftar, dan Keluar
 - tapOn: "Kolom nama akun"
 - eraseText: 20
 - inputText: "tidakada99"
+- hideKeyboard
 - tapOn: "Tombol Masuk"
 - extendedWaitUntil:
     visible: "Nama akun tidak terdaftar"
@@ -51,9 +53,11 @@ name: 07 Masuk, Daftar, dan Keluar
 - tapOn: "Daftar akun pembaca"
 - tapOn: "Kolom nama tampilan"
 - inputText: "Penguji"
+- hideKeyboard
 - tapOn: "Kolom nama akun"
 - eraseText: 20
 - inputText: "abc"
+- hideKeyboard
 - tapOn: "Kolom kata sandi"
 - eraseText: 20
 - inputText: "sandi12345"
@@ -66,6 +70,7 @@ name: 07 Masuk, Daftar, dan Keluar
 - tapOn: "Kolom nama akun"
 - eraseText: 20
 - inputText: "faztik"
+- hideKeyboard
 - tapOn: "Kolom kata sandi"
 - eraseText: 20
 - inputText: "faztik123"
@@ -89,6 +94,8 @@ name: 07 Masuk, Daftar, dan Keluar
     element: "Keluar dari akun"
     direction: DOWN
 - tapOn: "Keluar dari akun"
+- assertVisible: "Keluar dari akun ini?"
+- tapOn: "Keluar"
 - extendedWaitUntil:
     visible: "Selamat datang"
     timeout: 20000
@@ -96,6 +103,7 @@ name: 07 Masuk, Daftar, dan Keluar
 # 8. Akun admin memakai halaman masuk yang sama dan otomatis diarahkan ke dasbor admin
 - tapOn: "Kolom nama akun"
 - inputText: "admin"
+- hideKeyboard
 - tapOn: "Kolom kata sandi"
 - inputText: "admin123"
 - hideKeyboard

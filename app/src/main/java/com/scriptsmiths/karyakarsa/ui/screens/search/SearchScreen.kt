@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Clear
 import androidx.compose.material.icons.filled.Search
@@ -75,6 +76,14 @@ fun SearchScreen(
     // (misalnya lewat tombol "Hapus semua filter").
     LaunchedEffect(state.query) {
         if (state.query.isEmpty() && teksPencarian.isNotEmpty()) teksPencarian = ""
+    }
+
+    // Daftar hasil kembali ke atas setiap kali kata kunci atau filter berubah. Tanpa ini Compose
+    // mempertahankan item yang sebelumnya terlihat sebagai item teratas, sehingga setelah filter
+    // dilepas karya terpopuler tertinggal di atas layar.
+    val daftarHasil = rememberLazyListState()
+    LaunchedEffect(state.query, state.selectedType, state.selectedGenre) {
+        daftarHasil.scrollToItem(0)
     }
 
     Column(modifier = modifier.fillMaxSize()) {
@@ -194,6 +203,7 @@ fun SearchScreen(
             )
         } else {
             LazyColumn(
+                state = daftarHasil,
                 contentPadding = PaddingValues(
                     start = UkuranKaryaKarsa.jarakTepi,
                     end = UkuranKaryaKarsa.jarakTepi,

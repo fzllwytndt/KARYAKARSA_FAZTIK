@@ -1,0 +1,283 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Halaman Masuk — padanan ui/screens/auth/LoginScreen.kt.
+    Tangkapan layar acuan: docs/screenshots/17_masuk.png
+
+    Tidak ada pilihan peran. Semua akun (pembaca maupun admin) memakai halaman yang sama; peran
+    dibaca dari akun oleh server, lalu aplikasi mengarahkan admin ke dasbor admin dan pembaca ke
+    beranda. Pendaftaran selalu menghasilkan akun pembaca.
+
+    Susunan: kepala berlengkung gradien merek · judul sambutan · kolom nama akun ·
+    kolom kata sandi · tautan lupa sandi · tombol Masuk · tautan daftar · kartu akun contoh.
+-->
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/layar_masuk"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/latar_terang">
+
+    <!-- ==================== Kepala bermerek ==================== -->
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/kepala_masuk"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:background="@drawable/bg_splash"
+        android:paddingTop="40dp"
+        android:paddingBottom="36dp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <TextView
+            android:id="@+id/lambang_masuk"
+            android:layout_width="72dp"
+            android:layout_height="72dp"
+            android:background="@drawable/bg_logo_splash"
+            android:gravity="center"
+            android:includeFontPadding="false"
+            android:text="@string/splash_inisial"
+            android:textColor="@color/kuning_karsa"
+            android:textSize="28sp"
+            android:textStyle="bold"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <TextView
+            android:id="@+id/nama_merek"
+            style="@style/Teks.TitleLarge"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:text="@string/masuk_merek"
+            android:textColor="@color/kuning_karsa"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/lambang_masuk" />
+
+        <TextView
+            android:id="@+id/tagline_merek"
+            style="@style/Teks.BodyMedium"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:text="@string/masuk_tagline"
+            android:textColor="@color/permukaan_terang"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/nama_merek" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <!-- ==================== Sambutan ==================== -->
+    <TextView
+        android:id="@+id/judul_masuk"
+        style="@style/Teks.HeadlineSmall"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/jarak_tepi"
+        android:layout_marginTop="24dp"
+        android:layout_marginEnd="@dimen/jarak_tepi"
+        android:text="@string/masuk_judul"
+        android:textColor="@color/tinta_gelap"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/kepala_masuk" />
+
+    <TextView
+        android:id="@+id/keterangan_masuk"
+        style="@style/Teks.BodyMedium"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:text="@string/masuk_keterangan"
+        android:textColor="@color/tinta_sedang"
+        app:layout_constraintEnd_toEndOf="@id/judul_masuk"
+        app:layout_constraintStart_toStartOf="@id/judul_masuk"
+        app:layout_constraintTop_toBottomOf="@id/judul_masuk" />
+
+    <!-- ==================== Kolom isian ==================== -->
+    <TextView
+        android:id="@+id/kolom_nama_akun"
+        style="@style/Teks.BodyLarge"
+        android:layout_width="0dp"
+        android:layout_height="@dimen/tinggi_kolom_cari"
+        android:layout_marginTop="20dp"
+        android:background="@drawable/bg_kolom_cari"
+        android:gravity="center_vertical"
+        android:paddingStart="16dp"
+        android:paddingEnd="16dp"
+        android:text="@string/masuk_label_akun"
+        android:textColor="@color/tinta_sedang"
+        app:layout_constraintEnd_toEndOf="@id/judul_masuk"
+        app:layout_constraintStart_toStartOf="@id/judul_masuk"
+        app:layout_constraintTop_toBottomOf="@id/keterangan_masuk" />
+
+    <TextView
+        android:id="@+id/bantuan_nama_akun"
+        style="@style/Teks.BodySmall"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="16dp"
+        android:layout_marginTop="4dp"
+        android:text="@string/masuk_bantuan_akun"
+        android:textColor="@color/tinta_sedang"
+        app:layout_constraintEnd_toEndOf="@id/judul_masuk"
+        app:layout_constraintStart_toStartOf="@id/judul_masuk"
+        app:layout_constraintTop_toBottomOf="@id/kolom_nama_akun" />
+
+    <TextView
+        android:id="@+id/kolom_kata_sandi"
+        style="@style/Teks.BodyLarge"
+        android:layout_width="0dp"
+        android:layout_height="@dimen/tinggi_kolom_cari"
+        android:layout_marginTop="12dp"
+        android:background="@drawable/bg_kolom_cari"
+        android:gravity="center_vertical"
+        android:paddingStart="16dp"
+        android:paddingEnd="56dp"
+        android:text="@string/masuk_label_sandi"
+        android:textColor="@color/tinta_sedang"
+        app:layout_constraintEnd_toEndOf="@id/judul_masuk"
+        app:layout_constraintStart_toStartOf="@id/judul_masuk"
+        app:layout_constraintTop_toBottomOf="@id/bantuan_nama_akun" />
+
+    <ImageView
+        android:id="@+id/ikon_tampilkan_sandi"
+        android:layout_width="24dp"
+        android:layout_height="24dp"
+        android:layout_marginEnd="16dp"
+        android:contentDescription="@string/desk_tampilkan_sandi"
+        android:src="@drawable/ic_mata"
+        app:layout_constraintBottom_toBottomOf="@id/kolom_kata_sandi"
+        app:layout_constraintEnd_toEndOf="@id/kolom_kata_sandi"
+        app:layout_constraintTop_toTopOf="@id/kolom_kata_sandi" />
+
+    <TextView
+        android:id="@+id/tautan_lupa_sandi"
+        style="@style/Teks.LabelLarge"
+        android:layout_width="wrap_content"
+        android:layout_height="40dp"
+        android:gravity="center_vertical"
+        android:text="@string/masuk_lupa_sandi"
+        android:textColor="@color/kuning_karsa_tua"
+        app:layout_constraintEnd_toEndOf="@id/judul_masuk"
+        app:layout_constraintTop_toBottomOf="@id/kolom_kata_sandi" />
+
+    <!-- ==================== Tombol Masuk ==================== -->
+    <TextView
+        android:id="@+id/tombol_masuk"
+        style="@style/Tombol"
+        android:layout_width="0dp"
+        android:layout_height="54dp"
+        android:layout_marginTop="18dp"
+        android:background="@drawable/bg_tombol_utama"
+        android:gravity="center"
+        android:text="@string/masuk_tombol"
+        android:textColor="@color/tinta_gelap"
+        app:layout_constraintEnd_toEndOf="@id/judul_masuk"
+        app:layout_constraintStart_toStartOf="@id/judul_masuk"
+        app:layout_constraintTop_toBottomOf="@id/tautan_lupa_sandi" />
+
+    <TextView
+        android:id="@+id/teks_belum_punya"
+        style="@style/Teks.BodySmall"
+        android:layout_width="wrap_content"
+        android:layout_height="40dp"
+        android:gravity="center_vertical"
+        android:text="@string/masuk_belum_punya"
+        android:textColor="@color/tinta_sedang"
+        app:layout_constraintEnd_toStartOf="@id/tautan_daftar"
+        app:layout_constraintHorizontal_chainStyle="packed"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/tombol_masuk" />
+
+    <TextView
+        android:id="@+id/tautan_daftar"
+        style="@style/Teks.LabelLarge"
+        android:layout_width="wrap_content"
+        android:layout_height="40dp"
+        android:layout_marginStart="6dp"
+        android:gravity="center_vertical"
+        android:text="@string/masuk_daftar"
+        android:textColor="@color/kuning_karsa_tua"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toEndOf="@id/teks_belum_punya"
+        app:layout_constraintTop_toBottomOf="@id/tombol_masuk" />
+
+    <!-- ==================== Kartu akun contoh ==================== -->
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/kartu_akun_contoh"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:background="@drawable/bg_kartu_varian_12"
+        android:padding="14dp"
+        app:layout_constraintEnd_toEndOf="@id/judul_masuk"
+        app:layout_constraintStart_toStartOf="@id/judul_masuk"
+        app:layout_constraintTop_toBottomOf="@id/teks_belum_punya">
+
+        <TextView
+            android:id="@+id/judul_akun_contoh"
+            style="@style/Teks.TitleSmall"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:text="@string/masuk_akun_contoh"
+            android:textColor="@color/tinta_gelap"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <TextView
+            android:id="@+id/petunjuk_akun_contoh"
+            style="@style/Teks.BodySmall"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:text="@string/masuk_akun_contoh_petunjuk"
+            android:textColor="@color/tinta_sedang"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/judul_akun_contoh" />
+
+        <TextView
+            android:id="@+id/akun_contoh_pengguna"
+            style="@style/Teks.BodySmall"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="Pengguna     faztik / faztik123"
+            android:textColor="@color/tinta_sedang"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/petunjuk_akun_contoh"
+            tools:ignore="HardcodedText" />
+
+        <TextView
+            android:id="@+id/akun_contoh_pengguna_dua"
+            style="@style/Teks.BodySmall"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="Pengguna     rico / rico123"
+            android:textColor="@color/tinta_sedang"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/akun_contoh_pengguna"
+            tools:ignore="HardcodedText" />
+
+        <TextView
+            android:id="@+id/akun_contoh_admin"
+            style="@style/Teks.BodySmall"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="Admin          admin / admin123"
+            android:textColor="@color/tinta_sedang"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/akun_contoh_pengguna_dua"
+            tools:ignore="HardcodedText" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</androidx.constraintlayout.widget.ConstraintLayout>

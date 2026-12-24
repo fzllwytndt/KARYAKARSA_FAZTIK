@@ -37,7 +37,9 @@ name: 01 Navigasi Lima Tab
 # Tab Profil
 - tapOn: "Tab Profil"
 - assertVisible: "Pengaturan Baca"
-- assertVisible: "Kelompok 10 — ScriptSmiths"
+- scrollUntilVisible:
+    element: "Kelompok 10 — ScriptSmiths"
+    direction: DOWN
 
 # Kembali ke Beranda
 - tapOn: "Tab Beranda"

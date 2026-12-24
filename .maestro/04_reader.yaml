@@ -12,6 +12,7 @@ name: 04 Reader Novel dan Komik
 - tapOn: "Tab Jelajah"
 - tapOn: "Kolom pencarian karya"
 - inputText: "Senja di Ujung"
+- hideKeyboard
 - tapOn: "Karya Senja di Ujung Tangga"
 - assertVisible: "Mulai Baca"
 - tapOn: "Mulai Baca"
@@ -62,6 +63,7 @@ name: 04 Reader Novel dan Komik
 - tapOn: "Tab Jelajah"
 - tapOn: "Kolom pencarian karya"
 - inputText: "Garuda"
+- hideKeyboard
 - tapOn: "Karya Garuda Senja"
 - tapOn: "Mulai Baca"
 - assertVisible: "PANEL 1"

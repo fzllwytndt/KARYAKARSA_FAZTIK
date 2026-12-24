@@ -16,8 +16,10 @@ appId: com.scriptsmiths.karyakarsa
 - tapOn: "Daftar akun pembaca"
 - tapOn: "Kolom nama tampilan"
 - inputText: "Penguji Maestro"
+- hideKeyboard
 - tapOn: "Kolom nama akun"
 - inputText: ${output.akunUji}
+- hideKeyboard
 - tapOn: "Kolom kata sandi"
 - inputText: "sandi12345"
 - hideKeyboard

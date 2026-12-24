@@ -41,6 +41,7 @@ name: 05 Alur Kakoin
 - tapOn: "Tab Jelajah"
 - tapOn: "Kolom pencarian karya"
 - inputText: "Rumah Nomor"
+- hideKeyboard
 - tapOn: "Karya Rumah Nomor Tiga Belas"
 - scrollUntilVisible:
     element: "Bab 3 Tiga Puluh Sentimeter di Bawah Tanah"
@@ -57,6 +58,9 @@ name: 05 Alur Kakoin
 
 # Menyetujui pembelian bab: 1.000.020 - 20 = 1.000.000
 - tapOn: "Tab Jelajah"
+- tapOn: "Kolom pencarian karya"
+- inputText: "Rumah Nomor"
+- hideKeyboard
 - tapOn: "Karya Rumah Nomor Tiga Belas"
 - scrollUntilVisible:
     element: "Bab 3 Tiga Puluh Sentimeter di Bawah Tanah"
