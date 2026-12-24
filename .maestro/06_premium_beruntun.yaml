@@ -13,9 +13,7 @@ name: 06 Bab Premium Beruntun
 ---
 - launchApp:
     clearState: true
-- extendedWaitUntil:
-    visible: "Jelajahi Genre"
-    timeout: 10000
+- runFlow: _daftar_baru.yaml
 - assertVisible: "1.000.000 Kakoin"
 
 # ---------- Novel 1: Senja di Ujung Tangga (bab 3 dan 4) ----------

@@ -1,0 +1,49 @@
+# Flow 08 — Pengujian Ulasan dan Rating
+# Menguji tulis, ubah, dan hapus ulasan sendiri, serta ringkasan bintang pada detail karya.
+appId: com.scriptsmiths.karyakarsa
+name: 08 Ulasan dan Rating
+---
+- launchApp:
+    clearState: true
+- runFlow: _daftar_baru.yaml
+
+- tapOn: "Tab Jelajah"
+- tapOn: "Kolom pencarian karya"
+- inputText: "Senja di Ujung"
+- tapOn: "Karya Senja di Ujung Tangga"
+- scrollUntilVisible:
+    element: "Ulasan Pembaca"
+    direction: DOWN
+- assertVisible: "Tulis ulasan"
+
+# Kirim ulasan tanpa memilih bintang harus ditolak
+- tapOn: "Tulis ulasan"
+- tapOn: "Kirim ulasan"
+- assertVisible: "Pesan kesalahan ulasan"
+
+# Pilih 4 bintang dan isi teks
+- tapOn: "Bintang 4"
+- tapOn: "Kolom isi ulasan"
+- inputText: "Ceritanya menarik dan alurnya rapi"
+- hideKeyboard
+- tapOn: "Kirim ulasan"
+- extendedWaitUntil:
+    visible: "Ulasanmu"
+    timeout: 15000
+- assertVisible: "Ceritanya menarik dan alurnya rapi"
+
+# Ubah ulasan menjadi 5 bintang
+- tapOn: "Ubah ulasanku"
+- tapOn: "Bintang 5"
+- tapOn: "Kirim ulasan"
+- extendedWaitUntil:
+    visible: "Ulasanmu"
+    timeout: 15000
+
+# Hapus ulasan; tombol tulis ulasan kembali
+- tapOn: "Hapus ulasanku"
+- tapOn: "Hapus"
+- extendedWaitUntil:
+    visible: "Tulis ulasan"
+    timeout: 15000
+- assertNotVisible: "Ulasanmu"

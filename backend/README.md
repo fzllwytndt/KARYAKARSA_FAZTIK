@@ -22,7 +22,7 @@ Sandi disimpan sebagai hash bcrypt (kolom `users.password_hash`), tidak pernah d
 | Metode | Path | Akses |
 |---|---|---|
 | GET | `/api/health` | publik |
-| POST | `/api/auth/login` `{username,password,role}` | publik |
+| POST | `/api/auth/login` `{username,password}` — peran mengikuti akun; `role` opsional, bila diisi harus cocok | publik |
 | POST | `/api/auth/register` `{username,password,displayName}` | publik (role USER) |
 | POST | `/api/auth/logout` | token |
 | GET / PUT | `/api/auth/me` | token |

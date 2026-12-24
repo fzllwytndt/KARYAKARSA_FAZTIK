@@ -251,12 +251,12 @@ Pemeriksaan dilakukan di `KakoinRepository.unlockChapter()`, yang mengembalikan
 ### TC-19 — Lupa kata sandi ✅
 | Langkah | Hasil yang diharapkan |
 |---|---|
-| 1. Halaman masuk (peran User) → "Lupa kata sandi?" | Halaman "Lupa kata sandi" langkah 1 terbuka |
+| 1. Halaman masuk → "Lupa kata sandi?" | Halaman "Lupa kata sandi" langkah 1 terbuka |
 | 2. Nama akun tidak terdaftar → Minta kode | Pesan "tidak terdaftar" |
 | 3. Nama akun benar → Minta kode | Langkah 2; kartu "Mode simulasi" menampilkan kode 6 angka (nol di depan tetap tampil) |
 | 4. Kode salah beberapa kali | Pesan "Kode salah, sisa percobaan N"; setelah 5 kali kode dibatalkan |
 | 5. Kode benar + sandi baru | Layar "Kata sandi berhasil diganti"; masuk memakai sandi baru berhasil |
-| 6. Pilih peran Admin di halaman masuk | Tautan "Lupa kata sandi?" tidak tampil (akun admin diatur ulang oleh admin lain) |
+| 6. Isi nama akun `admin` pada langkah 1 → Minta kode | Ditolak: "Akun admin tidak dapat memakai fitur ini. Minta admin lain mengatur ulang kata sandimu." (akun admin diatur ulang oleh admin lain) |
 
 ### TC-20 — Sinkronisasi data akun ✅
 | Langkah | Hasil yang diharapkan |

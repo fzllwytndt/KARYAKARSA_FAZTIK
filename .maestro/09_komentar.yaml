@@ -1,0 +1,44 @@
+# Flow 09 — Pengujian Komentar per Bab
+# Menguji lembar komentar di reader: keadaan kosong, kirim komentar, batas laju 5 detik,
+# dan hapus komentar sendiri.
+appId: com.scriptsmiths.karyakarsa
+name: 09 Komentar Bab
+---
+- launchApp:
+    clearState: true
+- runFlow: _daftar_baru.yaml
+
+- tapOn: "Tab Jelajah"
+- tapOn: "Kolom pencarian karya"
+- inputText: "Senja di Ujung"
+- tapOn: "Karya Senja di Ujung Tangga"
+- tapOn: "Mulai Baca"
+- scrollUntilVisible:
+    element: "Komentar bab ini"
+    direction: DOWN
+- tapOn: "Komentar bab ini"
+- assertVisible: "Komentar · Bab 1"
+
+# Kirim komentar pertama
+- tapOn: "Kolom tulis komentar"
+- inputText: "Pembukaan yang menegangkan"
+- hideKeyboard
+- tapOn: "Kirim komentar"
+- extendedWaitUntil:
+    visible: "Pembukaan yang menegangkan"
+    timeout: 15000
+- assertVisible: "Komentar · Bab 1 \(1\)"
+
+# Komentar kedua langsung setelahnya (< 5 detik) harus ditolak
+- tapOn: "Kolom tulis komentar"
+- inputText: "Komentar kedua"
+- hideKeyboard
+- tapOn: "Kirim komentar"
+- assertVisible: "Terlalu cepat.*"
+
+# Hapus komentar sendiri
+- tapOn: "Hapus komentar Penguji Maestro"
+- tapOn: "Hapus"
+- extendedWaitUntil:
+    visible: "Belum ada komentar di bab ini.*"
+    timeout: 15000

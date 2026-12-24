@@ -100,6 +100,20 @@ try {
     $lain = buatAkun('ktl', $acak);
     $nonaktif = buatAkun('ktn', $acak);
 
+    // ------------------------------------------------------------------ login tanpa peran
+    echo "== Login: peran mengikuti akun
+";
+    [$s, $r] = req('POST', '/api/auth/login', ['username' => 'admin', 'password' => 'admin123']);
+    t('Login admin tanpa kolom role -> 200, peran ADMIN', $s === 200 && ($r['data']['user']['role'] ?? '') === 'ADMIN', "HTTP $s");
+    [$s, $r] = req('POST', '/api/auth/login', ['username' => $pembaca['username'], 'password' => 'sandi123']);
+    t('Login pembaca tanpa kolom role -> 200, peran USER', $s === 200 && ($r['data']['user']['role'] ?? '') === 'USER', "HTTP $s");
+    [$s, $r] = req('POST', '/api/auth/login', ['username' => $pembaca['username'], 'password' => 'salah-sandi']);
+    t('Login tanpa role, sandi salah -> 401', $s === 401, "HTTP $s");
+    [$s, $r] = req('POST', '/api/auth/login', ['username' => 'tidakada99', 'password' => 'apa-saja']);
+    t('Login tanpa role, akun tidak ada -> 404', $s === 404, "HTTP $s");
+    [$s, $r] = req('POST', '/api/auth/login', ['username' => $pembaca['username'], 'password' => 'sandi123', 'role' => 'ADMIN']);
+    t('Kolom role yang diisi dan tidak cocok tetap ditolak -> 403', $s === 403, "HTTP $s");
+
     $isiBab = str_repeat('Ini adalah isi bab uji untuk pengujian otomatis backend. ', 3);
     [$s, $r] = req('POST', '/api/works', [
         'title' => "Karya Uji $acak", 'author' => 'Penulis Uji', 'type' => 'NOVEL', 'genre' => 'DRAMA',

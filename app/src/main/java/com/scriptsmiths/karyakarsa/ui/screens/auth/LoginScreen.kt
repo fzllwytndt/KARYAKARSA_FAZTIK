@@ -150,38 +150,14 @@ fun LoginScreen(
                     Text(text = "Selamat datang", style = MaterialTheme.typography.headlineSmall)
                     Spacer(Modifier.height(4.dp))
                     Text(
-                        text = "Pilih peran, lalu masuk dengan akunmu.",
+                        text = "Masuk dengan akunmu. Admin dan pembaca memakai halaman yang sama.",
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
                 }
                 Spacer(Modifier.height(16.dp))
 
-                Row(
-                    horizontalArrangement = Arrangement.spacedBy(10.dp),
-                    modifier = Modifier.munculHalus(2)
-                ) {
-                    KartuPeran(
-                        role = UserRole.USER,
-                        judul = "User",
-                        keterangan = "Baca, simpan koleksi, dan unggah karya sendiri",
-                        icon = Icons.Filled.MenuBook,
-                        terpilih = state.role == UserRole.USER,
-                        onClick = { viewModel.pilihRole(UserRole.USER) },
-                        modifier = Modifier.weight(1f)
-                    )
-                    KartuPeran(
-                        role = UserRole.ADMIN,
-                        judul = "Admin",
-                        keterangan = "Kelola seluruh data novel dan data pengguna",
-                        icon = Icons.Filled.AdminPanelSettings,
-                        terpilih = state.role == UserRole.ADMIN,
-                        onClick = { viewModel.pilihRole(UserRole.ADMIN) },
-                        modifier = Modifier.weight(1f)
-                    )
-                }
-
-                Spacer(Modifier.height(20.dp))
+                Spacer(Modifier.height(4.dp))
 
                 AnimatedVisibility(
                     visible = state.mode == ModeMasuk.DAFTAR,
@@ -263,8 +239,8 @@ fun LoginScreen(
                         .semantics { contentDescription = "Kolom kata sandi" }
                 )
 
-                // Lupa sandi hanya untuk akun pembaca yang sedang masuk (bukan daftar, bukan admin).
-                if (state.mode == ModeMasuk.MASUK && state.role == UserRole.USER) {
+                // Lupa sandi hanya pada mode masuk. Akun admin diatur ulang oleh admin lain.
+                if (state.mode == ModeMasuk.MASUK) {
                     TextButton(
                         onClick = onLupaSandi,
                         modifier = Modifier
@@ -328,7 +304,7 @@ fun LoginScreen(
                         .semantics { contentDescription = "Tombol ${state.labelTombol}" }
                 )
 
-                if (state.bolehDaftar) {
+                run {
                     Spacer(Modifier.height(4.dp))
                     Row(
                         modifier = Modifier.fillMaxWidth(),
@@ -368,10 +344,7 @@ fun LoginScreen(
 
                 Spacer(Modifier.height(10.dp))
                 Box(modifier = Modifier.munculHalus(6)) {
-                    KartuAkunContoh(
-                        role = state.role,
-                        onIsiContoh = viewModel::isiContoh
-                    )
+                    KartuAkunContoh(onIsiContoh = viewModel::isiContoh)
                 }
             }
         }
@@ -428,87 +401,6 @@ private fun KepalaMasuk() {
 }
 
 /** Satu pilihan peran berbentuk kartu; yang terpilih diberi garis tepi warna merek. */
-@Composable
-private fun KartuPeran(
-    role: UserRole,
-    judul: String,
-    keterangan: String,
-    icon: ImageVector,
-    terpilih: Boolean,
-    onClick: () -> Unit,
-    modifier: Modifier = Modifier
-) {
-    val bentuk = RoundedCornerShape(UkuranKaryaKarsa.sudutKartu)
-    val warnaGaris by animateColorAsState(
-        targetValue = if (terpilih) MaterialTheme.colorScheme.secondary else MaterialTheme.colorScheme.outline,
-        animationSpec = tween(Gerak.DURASI_SEDANG),
-        label = "garisPeran"
-    )
-    val warnaLatar by animateColorAsState(
-        targetValue = if (terpilih) MaterialTheme.colorScheme.primaryContainer else MaterialTheme.colorScheme.surface,
-        animationSpec = tween(Gerak.DURASI_SEDANG),
-        label = "latarPeran"
-    )
-    Surface(
-        modifier = modifier
-            .clip(bentuk)
-            .klikBerskala(onClick = onClick)
-            .border(
-                width = if (terpilih) 2.dp else 1.dp,
-                color = warnaGaris,
-                shape = bentuk
-            )
-            .semantics {
-                contentDescription = "Pilih peran $judul" + if (terpilih) ", terpilih" else ""
-            },
-        shape = bentuk,
-        color = warnaLatar
-    ) {
-        Column(modifier = Modifier.padding(14.dp)) {
-            Icon(
-                imageVector = icon,
-                contentDescription = null,
-                tint = if (terpilih) {
-                    MaterialTheme.colorScheme.onPrimaryContainer
-                } else {
-                    MaterialTheme.colorScheme.onSurfaceVariant
-                },
-                modifier = Modifier.size(26.dp)
-            )
-            Spacer(Modifier.height(8.dp))
-            Text(
-                text = judul,
-                style = MaterialTheme.typography.titleMedium,
-                color = if (terpilih) {
-                    MaterialTheme.colorScheme.onPrimaryContainer
-                } else {
-                    MaterialTheme.colorScheme.onSurface
-                }
-            )
-            Text(
-                text = keterangan,
-                style = MaterialTheme.typography.labelSmall,
-                color = if (terpilih) {
-                    MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.8f)
-                } else {
-                    MaterialTheme.colorScheme.onSurfaceVariant
-                }
-            )
-            Spacer(Modifier.height(6.dp))
-            Text(
-                text = "Peran: ${role.label}",
-                style = MaterialTheme.typography.labelSmall,
-                fontWeight = FontWeight.SemiBold,
-                color = if (terpilih) {
-                    MaterialTheme.colorScheme.onPrimaryContainer
-                } else {
-                    MaterialTheme.colorScheme.primary
-                }
-            )
-        }
-    }
-}
-
 /**
  * Kartu kredensial contoh.
  *
@@ -516,7 +408,7 @@ private fun KartuPeran(
  * ditampilkan supaya dosen maupun penguji dapat mencoba kedua peran tanpa menebak.
  */
 @Composable
-private fun KartuAkunContoh(role: UserRole, onIsiContoh: () -> Unit) {
+private fun KartuAkunContoh(onIsiContoh: (akun: String, sandi: String) -> Unit) {
     Surface(
         shape = RoundedCornerShape(12.dp),
         color = MaterialTheme.colorScheme.surfaceVariant,
@@ -525,31 +417,40 @@ private fun KartuAkunContoh(role: UserRole, onIsiContoh: () -> Unit) {
         Column(modifier = Modifier.padding(14.dp)) {
             Text(text = "Akun contoh (data simulasi)", style = MaterialTheme.typography.titleSmall)
             Spacer(Modifier.height(8.dp))
-            BarisAkunContoh(peran = "User", akun = "faztik", sandi = "faztik123")
-            BarisAkunContoh(peran = "User", akun = "rico", sandi = "rico123")
-            BarisAkunContoh(peran = "Admin", akun = "admin", sandi = "admin123")
+            Text(
+                text = "Ketuk satu baris untuk mengisinya otomatis.",
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
             Spacer(Modifier.height(6.dp))
-            TextButton(
-                onClick = onIsiContoh,
-                modifier = Modifier.semantics {
-                    contentDescription = "Isi otomatis akun contoh"
-                }
-            ) {
-                Text("Isi otomatis akun ${role.label}")
-            }
+            BarisAkunContoh("Pengguna", "faztik", "faztik123", onIsiContoh)
+            BarisAkunContoh("Pengguna", "rico", "rico123", onIsiContoh)
+            BarisAkunContoh("Admin", "admin", "admin123", onIsiContoh)
         }
     }
 }
 
 @Composable
-private fun BarisAkunContoh(peran: String, akun: String, sandi: String) {
-    Row(modifier = Modifier.fillMaxWidth()) {
+private fun BarisAkunContoh(
+    peran: String,
+    akun: String,
+    sandi: String,
+    onIsi: (akun: String, sandi: String) -> Unit
+) {
+    Row(
+        verticalAlignment = Alignment.CenterVertically,
+        modifier = Modifier
+            .fillMaxWidth()
+            .clickable { onIsi(akun, sandi) }
+            .padding(vertical = 8.dp)
+            .semantics { contentDescription = "Isi akun contoh $akun" }
+    ) {
         Text(
             text = peran,
             style = MaterialTheme.typography.labelSmall,
             fontWeight = FontWeight.SemiBold,
             color = MaterialTheme.colorScheme.primary,
-            modifier = Modifier.width(52.dp)
+            modifier = Modifier.width(72.dp)
         )
         Text(
             text = "$akun / $sandi",

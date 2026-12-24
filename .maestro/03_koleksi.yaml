@@ -6,9 +6,7 @@ name: 03 Koleksi Karya Tersimpan
 ---
 - launchApp:
     clearState: true
-- extendedWaitUntil:
-    visible: "Jelajahi Genre"
-    timeout: 10000
+- runFlow: _daftar_baru.yaml
 
 # Koleksi awal harus kosong
 - tapOn: "Tab Koleksi"

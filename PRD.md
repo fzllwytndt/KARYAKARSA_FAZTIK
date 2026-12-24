@@ -179,7 +179,7 @@ Fitur yang pada v1.0 berstatus "di luar MVP" kini dikerjakan di atas backend PHP
 | ID | Kebutuhan | Prioritas | Status |
 |---|---|---|---|
 | F-70 | Pengguna dapat mendaftar akun pembaca (nama akun 4–16 karakter huruf kecil/angka/titik/garis bawah, sandi ≥ 6 karakter tanpa spasi) | M | ✅ |
-| F-71 | Pengguna masuk dengan memilih peran (User/Admin); akun yang salah peran ditolak dengan pesan jelas | M | ✅ |
+| F-71 | Semua akun masuk lewat satu halaman tanpa memilih peran; peran ditentukan akunnya sendiri — admin otomatis ke dasbor admin, pembaca ke beranda | M | ✅ |
 | F-72 | Sandi disimpan sebagai hash bcrypt di server dan tidak pernah dikirim balik ke aplikasi | M | ✅ |
 | F-73 | Pembaca dapat mengunggah, mengubah, dan menghapus novel/komik miliknya sendiri beserta babnya ("Karya Saya") | S | ✅ |
 | F-74 | Admin mengelola seluruh karya dan seluruh akun (tambah, ubah, nonaktifkan, hapus) lewat dasbor | S | ✅ |
@@ -316,7 +316,7 @@ Reader: [< kembali] [judul bab + posisi] [Aa pengaturan]
 | UC-11 | Melihat riwayat transaksi | Berada di halaman Kakoin | Sistem menampilkan transaksi terbaru di atas | Belum ada transaksi → keadaan kosong | — |
 | UC-12 | Melanjutkan bacaan | Ada progres baca tersimpan | Pengguna menekan kartu "Lanjut Baca" → reader terbuka pada bab terakhir | Belum ada progres → baris disembunyikan | Pengguna membaca dari posisi terakhir |
 | UC-13 | Mengatur ulang data simulasi | Berada di halaman Profil | Tekan "Reset data simulasi" → konfirmasi → saldo, koleksi, progres kembali awal | Batal → tidak ada perubahan | Basis data kembali ke kondisi awal |
-| UC-14 | Mendaftar dan masuk | Aplikasi terbuka, belum ada sesi | Pengguna memilih peran, mengisi nama akun dan sandi → sistem memeriksa ke server → masuk ke beranda (User) atau dasbor (Admin) | Akun tidak ada / sandi salah / peran salah / akun dinonaktifkan / server tidak terjangkau → pesan galat spesifik | Sesi tersimpan; data akun disinkronkan |
+| UC-14 | Mendaftar dan masuk | Aplikasi terbuka, belum ada sesi | Pengguna mengisi nama akun dan sandi → sistem memeriksa ke server → peran dibaca dari akun → masuk ke beranda (User) atau dasbor (Admin) | Akun tidak ada / sandi salah / akun dinonaktifkan / server tidak terjangkau → pesan galat spesifik | Sesi tersimpan; data akun disinkronkan |
 | UC-15 | Mengunggah dan mengelola karya sendiri | Sudah masuk sebagai User | Profil → Karya Saya → tambah karya → isi data → tambah bab | Data tidak valid → pesan galat; hanya pemilik yang dapat mengubah/menghapus | Karya muncul di katalog |
 | UC-16 | Memberi ulasan dan rating | Berada di detail karya milik orang lain | Tulis ulasan → pilih bintang → kirim | Karya sendiri → tombol diganti catatan; ulasan dapat diubah/dihapus | Rating karya diperbarui |
 | UC-17 | Berkomentar pada bab | Reader terbuka | Komentar bab ini → tulis → kirim | Terlalu cepat (< 5 detik) → ditolak; > 500 karakter → ditolak | Komentar tampil paling atas |

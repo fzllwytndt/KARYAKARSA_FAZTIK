@@ -23,7 +23,6 @@ enum class ModeMasuk(val label: String) {
 }
 
 data class LoginUiState(
-    val role: UserRole = UserRole.USER,
     val mode: ModeMasuk = ModeMasuk.MASUK,
     val username: String = "",
     val password: String = "",
@@ -32,11 +31,9 @@ data class LoginUiState(
     val pesanGalat: String? = null,
     val sedangProses: Boolean = false
 ) {
-    /** Pendaftaran hanya tersedia untuk peran pembaca; akun admin dibuat oleh admin. */
-    val bolehDaftar: Boolean get() = role == UserRole.USER
-
+    /** Pendaftaran selalu menghasilkan akun pembaca; akun admin hanya dibuat oleh admin. */
     val labelTombol: String
-        get() = if (mode == ModeMasuk.DAFTAR) "Daftar & Masuk" else "Masuk sebagai ${role.label}"
+        get() = if (mode == ModeMasuk.DAFTAR) "Daftar & Masuk" else "Masuk"
 }
 
 /** Kejadian satu kali dari halaman masuk ke lapisan navigasi. */
@@ -48,8 +45,8 @@ sealed interface LoginEvent {
 /**
  * ViewModel halaman masuk.
  *
- * Peran yang dipilih pengguna dikirim apa adanya ke [AuthRepository] dan diperiksa di sana,
- * sehingga tidak ada jalan masuk ke halaman admin tanpa akun berperan admin.
+ * Tidak ada pilihan peran: server menentukan peran dari akun yang masuk, sehingga halaman
+ * admin hanya dapat dicapai dengan akun berperan admin.
  */
 class LoginViewModel(private val authRepository: AuthRepository) : ViewModel() {
 
@@ -58,17 +55,6 @@ class LoginViewModel(private val authRepository: AuthRepository) : ViewModel() {
 
     private val events = MutableSharedFlow<LoginEvent>(replay = 0, extraBufferCapacity = 2)
     val uiEvents: SharedFlow<LoginEvent> = events.asSharedFlow()
-
-    fun pilihRole(role: UserRole) {
-        _uiState.update { keadaan ->
-            keadaan.copy(
-                role = role,
-                // Peran admin tidak punya mode daftar, jadi mode dikembalikan ke "Masuk".
-                mode = if (role == UserRole.ADMIN) ModeMasuk.MASUK else keadaan.mode,
-                pesanGalat = null
-            )
-        }
-    }
 
     fun pilihMode(mode: ModeMasuk) {
         _uiState.update { it.copy(mode = mode, pesanGalat = null) }
@@ -90,20 +76,10 @@ class LoginViewModel(private val authRepository: AuthRepository) : ViewModel() {
         _uiState.update { it.copy(sandiTerlihat = !it.sandiTerlihat) }
     }
 
-    /** Mengisi kredensial contoh sesuai peran yang dipilih, agar pengujian tidak perlu menghafal. */
-    fun isiContoh() {
-        _uiState.update { keadaan ->
-            val contoh = if (keadaan.role == UserRole.ADMIN) {
-                "admin" to "admin123"
-            } else {
-                "faztik" to "faztik123"
-            }
-            keadaan.copy(
-                mode = ModeMasuk.MASUK,
-                username = contoh.first,
-                password = contoh.second,
-                pesanGalat = null
-            )
+    /** Mengisi kredensial contoh agar pengujian tidak perlu menghafal. */
+    fun isiContoh(akun: String, sandi: String) {
+        _uiState.update {
+            it.copy(mode = ModeMasuk.MASUK, username = akun, password = sandi, pesanGalat = null)
         }
     }
 
@@ -140,8 +116,7 @@ class LoginViewModel(private val authRepository: AuthRepository) : ViewModel() {
     private suspend fun masuk(keadaan: LoginUiState) {
         val hasil = authRepository.login(
             username = keadaan.username,
-            password = keadaan.password,
-            role = keadaan.role
+            password = keadaan.password
         )
         when (hasil) {
             is LoginResult.Success -> {
@@ -157,11 +132,6 @@ class LoginViewModel(private val authRepository: AuthRepository) : ViewModel() {
             LoginResult.NotFound -> galat("Nama akun tidak terdaftar")
 
             LoginResult.WrongPassword -> galat("Kata sandi salah")
-
-            is LoginResult.WrongRole -> galat(
-                "Akun ini terdaftar sebagai ${hasil.actual.label}. " +
-                    "Pilih peran ${hasil.actual.label} untuk masuk."
-            )
 
             LoginResult.Inactive -> galat("Akun ini dinonaktifkan oleh admin")
 

@@ -215,7 +215,8 @@ KaryaKarsaClone/
     mengunggah menang" (per seluruh data, bukan per butir).
 
 ### Halaman tambahan (v2.0)
-11. **Masuk / Daftar** — pilih peran User atau Admin; daftar hanya untuk pembaca.
+11. **Masuk / Daftar** — satu halaman untuk semua akun, tanpa pilihan peran: akun admin otomatis
+    diarahkan ke dasbor admin, akun pembaca ke beranda. Pendaftaran selalu menghasilkan akun pembaca.
 12. **Lupa kata sandi** — kode 6 angka (pengiriman disimulasikan).
 13. **Karya Saya** + **Editor Karya** + **Daftar Bab** + **Editor Bab** — pembaca mengunggah,
     mengubah, dan menghapus novel/komik miliknya.

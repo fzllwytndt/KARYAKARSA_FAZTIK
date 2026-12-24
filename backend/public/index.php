@@ -111,23 +111,27 @@ function login(): void
     $b = jsonBody();
     $username = strtolower(trim(str($b, 'username')));
     $password = str($b, 'password');
-    $role = strtoupper(str($b, 'role') ?: 'USER');
+    // Peran ditentukan oleh akunnya sendiri. Kolom 'role' pada permintaan bersifat opsional dan
+    // hanya dipertahankan agar klien lama tetap berfungsi: bila diisi, harus cocok dengan akun.
+    $roleDiminta = strtoupper(str($b, 'role'));
+    $role = $roleDiminta ?: 'USER';
 
     if ($username === '' || $password === '') {
         fail(422, 'VALIDATION', 'username dan password wajib diisi');
     }
-    if ($e = periksaRole($role)) fail(422, 'VALIDATION', $e);
+    if ($roleDiminta !== '' && ($e = periksaRole($roleDiminta))) fail(422, 'VALIDATION', $e);
 
     $akun = findUserByUsername($username);
     if (!$akun) {
         catatLogin(null, $username, $role, false, 'NOT_FOUND');
         fail(404, 'NOT_FOUND', 'Nama akun tidak terdaftar');
     }
+    if ($roleDiminta === '') $role = $akun['role'];
     if (!password_verify($password, $akun['password_hash'])) {
         catatLogin($akun['id'], $username, $role, false, 'WRONG_PASSWORD');
         fail(401, 'WRONG_PASSWORD', 'Kata sandi salah');
     }
-    if ($akun['role'] !== $role) {
+    if ($roleDiminta !== '' && $akun['role'] !== $roleDiminta) {
         catatLogin($akun['id'], $username, $role, false, 'WRONG_ROLE');
         fail(403, 'WRONG_ROLE', 'Akun ini terdaftar sebagai ' . $akun['role'], ['actualRole' => $akun['role']]);
     }

@@ -24,9 +24,6 @@ sealed interface LoginResult {
     /** Kata sandi salah. */
     data object WrongPassword : LoginResult
 
-    /** Akun ada, tetapi perannya bukan peran yang dipilih di halaman masuk. */
-    data class WrongRole(val actual: UserRole) : LoginResult
-
     /** Akun dinonaktifkan oleh admin. */
     data object Inactive : LoginResult
 
@@ -136,16 +133,14 @@ class AuthRepository(
     // ----- Masuk, daftar, keluar -----
 
     /**
-     * Memeriksa kredensial beserta peran yang dipilih pengguna ke server.
-     *
-     * Peran sengaja diperiksa: akun pembaca yang mencoba masuk lewat pilihan Admin ditolak
-     * dengan pesan yang jelas, bukan diberi hak akses admin.
+     * Memeriksa kredensial ke server. Peran tidak dipilih pengguna: server menentukannya dari
+     * akun itu sendiri, dan [LoginResult.Success] membawa peran tersebut sehingga aplikasi
+     * mengarahkan admin ke dasbor dan pembaca ke beranda.
      */
-    suspend fun login(username: String, password: String, role: UserRole): LoginResult {
+    suspend fun login(username: String, password: String): LoginResult {
         val badan = JSONObject()
             .put("username", username.trim().lowercase())
             .put("password", password)
-            .put("role", role.name)
         return try {
             val data = api.post("/api/auth/login", badan, withAuth = false).getJSONObject("data")
             val akun = data.getJSONObject("user").keAkun()
@@ -157,10 +152,6 @@ class AuthRepository(
                 "NOT_FOUND" -> LoginResult.NotFound
                 "WRONG_PASSWORD" -> LoginResult.WrongPassword
                 "INACTIVE" -> LoginResult.Inactive
-                "WRONG_ROLE" -> LoginResult.WrongRole(
-                    UserRole.entries.firstOrNull { it.name == e.body?.optString("actualRole") }
-                        ?: UserRole.USER
-                )
                 else -> LoginResult.Failure(e.message)
             }
         }

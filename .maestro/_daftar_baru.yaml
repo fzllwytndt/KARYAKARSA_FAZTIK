@@ -1,0 +1,27 @@
+# Sub-flow bersama — dipanggil oleh setiap skenario (bukan skenario mandiri).
+# Mendaftarkan akun pembaca baru dengan nama unik, sehingga setiap skenario dimulai dari
+# akun bersih (saldo awal, koleksi kosong, tanpa progres) dan tidak bentrok dengan data
+# sinkronisasi akun lain di server.
+# Prasyarat: backend menyala (Apache + MySQL XAMPP). Lihat backend/README.md.
+appId: com.scriptsmiths.karyakarsa
+---
+- extendedWaitUntil:
+    visible: "Selamat datang"
+    timeout: 20000
+# Android 17 meminta izin "jaringan lokal" untuk menghubungi server di komputer pengembang
+- tapOn:
+    text: "Allow"
+    optional: true
+- evalScript: ${output.akunUji = 'uji' + String(Date.now()).slice(-9)}
+- tapOn: "Daftar akun pembaca"
+- tapOn: "Kolom nama tampilan"
+- inputText: "Penguji Maestro"
+- tapOn: "Kolom nama akun"
+- inputText: ${output.akunUji}
+- tapOn: "Kolom kata sandi"
+- inputText: "sandi12345"
+- hideKeyboard
+- tapOn: "Tombol Daftar & Masuk"
+- extendedWaitUntil:
+    visible: "Jelajahi Genre"
+    timeout: 20000

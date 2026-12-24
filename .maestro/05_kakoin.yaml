@@ -7,9 +7,7 @@ name: 05 Alur Kakoin
 ---
 - launchApp:
     clearState: true
-- extendedWaitUntil:
-    visible: "Jelajahi Genre"
-    timeout: 10000
+- runFlow: _daftar_baru.yaml
 
 # Saldo awal pengguna baru = 1.000.000 Kakoin
 - assertVisible: "1.000.000 Kakoin"

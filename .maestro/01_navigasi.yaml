@@ -7,11 +7,14 @@ name: 01 Navigasi Lima Tab
 - launchApp:
     clearState: true
 
-# Splash screen tampil lalu berpindah sendiri ke beranda
-- assertVisible: "KARYAKARSA FAZTIK"
+# Splash screen tampil, lalu berpindah ke halaman masuk (belum ada sesi)
+- assertVisible: "KaryaKarsa"
 - extendedWaitUntil:
-    visible: "Jelajahi Genre"
-    timeout: 10000
+    visible: "Selamat datang"
+    timeout: 20000
+
+# Daftar akun baru lalu masuk ke beranda
+- runFlow: _daftar_baru.yaml
 
 # Beranda
 - assertVisible: "Selamat membaca,"
