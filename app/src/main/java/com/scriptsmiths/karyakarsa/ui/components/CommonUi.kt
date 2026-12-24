@@ -1,5 +1,11 @@
 package com.scriptsmiths.karyakarsa.ui.components
 
+import com.scriptsmiths.karyakarsa.ui.theme.GradienMerek
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.TopAppBarDefaults
+import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.rememberScrollState
@@ -219,5 +225,66 @@ fun LoadingBox(modifier: Modifier = Modifier) {
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant
         )
+    }
+}
+
+// ----- Gaya premium bersama -----
+
+/** Latar gradien merek dengan sudut bawah membulat, untuk bilah judul layar admin. */
+fun Modifier.latarTopBarMerek(): Modifier = this
+    .clip(RoundedCornerShape(bottomStart = 26.dp, bottomEnd = 26.dp))
+    .background(Brush.linearGradient(GradienMerek))
+
+/** Warna isi bilah judul di atas gradien: putih. Wadahnya transparan agar gradien terlihat. */
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun warnaTopBarMerek() = TopAppBarDefaults.topAppBarColors(
+    containerColor = Color.Transparent,
+    scrolledContainerColor = Color.Transparent,
+    titleContentColor = Color.White,
+    navigationIconContentColor = Color.White,
+    actionIconContentColor = Color.White
+)
+
+/**
+ * Tombol utama berlatar gradien merek. Mengecil sedikit saat ditekan; saat nonaktif berubah
+ * abu-abu lembut. Dipakai untuk aksi terpenting di satu layar (mis. Masuk).
+ */
+@Composable
+fun TombolGradien(
+    teks: String,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    enabled: Boolean = true,
+    memuat: Boolean = false
+) {
+    val bentuk = RoundedCornerShape(16.dp)
+    Box(
+        modifier = modifier
+            .clip(bentuk)
+            .background(
+                if (enabled) Brush.horizontalGradient(GradienMerek)
+                else Brush.horizontalGradient(
+                    listOf(MaterialTheme.colorScheme.outline, MaterialTheme.colorScheme.outline)
+                )
+            )
+            .klikBerskala(enabled = enabled, onClick = onClick),
+        contentAlignment = Alignment.Center
+    ) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            if (memuat) {
+                CircularProgressIndicator(
+                    modifier = Modifier.size(18.dp),
+                    strokeWidth = 2.dp,
+                    color = Color.White
+                )
+                Spacer(Modifier.width(10.dp))
+            }
+            Text(
+                text = teks,
+                style = MaterialTheme.typography.labelLarge,
+                color = Color.White
+            )
+        }
     }
 }

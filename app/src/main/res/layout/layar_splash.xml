@@ -1,12 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!--
-    Layar pembuka (Splash) — padanan ui/screens/splash/SplashScreen.kt.
-    Tangkapan layar acuan: docs/screenshots/00_splash.png
-
-    Ukuran mengikuti kode Compose:
-    lambang 104dp sudut 26dp, teks "KK" 40sp Black, judul headlineSmall 24sp,
-    slogan bodyMedium 14sp, dan identitas kelompok berjarak 36dp dari tepi bawah.
--->
 <androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/layar_splash"

@@ -16,9 +16,12 @@ Aplikasi Android untuk membaca novel dan komik — replika pembelajaran dari apl
 
 ## 1. Deskripsi Aplikasi
 
-KaryaKarsa Clone adalah aplikasi baca novel dan komik yang berjalan **sepenuhnya offline**.
-Aplikasi ini dibuat sebagai objek pengujian aplikasi mobile, sehingga setiap fitur utamanya
-benar-benar berfungsi — bukan tampilan statis.
+KaryaKarsa Clone adalah aplikasi baca novel dan komik dengan backend **PHP + MySQL** (akun,
+katalog, ulasan, komentar, dan sinkronisasi data pembaca). Katalog, koleksi, dan progres baca
+disalin ke Room di perangkat, sehingga membaca tetap bisa dilakukan saat offline. Aplikasi ini
+dibuat sebagai objek pengujian aplikasi mobile, sehingga setiap fitur utamanya benar-benar
+berfungsi — bukan tampilan statis. Cara menjalankan backend ada di
+[`backend/README.md`](backend/README.md).
 
 Empat fokus fitur sesuai brief:
 
@@ -57,9 +60,9 @@ delapan genre: Romance, Fantasy, Action, Comedy, Horror, Mystery, Drama, dan Sli
 | Pengujian otomatis | Maestro | — |
 | Alat bantu | Scrcpy (cermin perangkat), Ruby (opsional) | — |
 
-Tidak ada dependensi jaringan: aplikasi **tidak meminta izin internet** dan tidak memuat
-gambar dari luar. Seluruh cover karya dan panel komik digambar secara prosedural
-memakai Compose `Canvas`.
+Komunikasi dengan server memakai `HttpURLConnection` + `org.json` bawaan Android (tanpa
+pustaka jaringan tambahan) dan memerlukan izin internet. Aplikasi tidak memuat gambar dari
+luar: seluruh cover karya dan panel komik digambar secara prosedural memakai Compose `Canvas`.
 
 ---
 
@@ -184,6 +187,27 @@ KaryaKarsaClone/
 9. **Kakoin** — saldo, ringkasan pemakaian, informasi, paket pembelian, riwayat transaksi.
 10. **Profil** — identitas pengguna, statistik, pengaturan baca, identitas kelompok,
     tombol reset data simulasi.
+
+### Fitur tambahan (23 Desember 2026)
+11. **Ulasan dan rating pembaca** — pada Detail Karya: ringkasan bintang, tulis/ubah/hapus ulasan
+    sendiri, daftar ulasan berhalaman. Penulis tidak dapat menilai karyanya sendiri; admin dapat
+    menghapus ulasan siapa pun. Rating karya = campuran rating awal dan ulasan pembaca.
+12. **Komentar per bab** — tombol "Komentar bab ini" di Reader membuka lembar komentar (terbaru
+    dulu, 20 per halaman, maksimal 500 karakter, jeda 5 detik antarkomentar). Penulis, pemilik
+    karya, dan admin dapat menghapus komentar.
+13. **Mode gelap penuh** — Profil → Tampilan: *Ikuti sistem / Terang / Gelap*; admin memakai tombol
+    matahari/bulan di bilah atas dasbor. Pilihan tersimpan di DataStore.
+14. **Ganti kata sandi** (Profil) dan **Lupa kata sandi** (halaman masuk). Lupa sandi memakai kode
+    6 angka yang berlaku 10 menit dan maksimal 5 kali percobaan. Karena akun tidak menyimpan
+    email/nomor telepon, pengiriman kode **disimulasikan**: server menulisnya ke
+    `backend/storage/outbox.log` dan, selama `demo_reset_code` menyala, menampilkannya di layar.
+    Akun admin diatur ulang oleh admin lain.
+15. **Sinkronisasi data akun** — koleksi, progres baca, bab terbuka, saldo, dan riwayat Kakoin
+    disimpan per akun di server. Perubahan dikirim ±1,5 detik setelah terjadi; bila offline,
+    ditandai "Menunggu terkirim" dan dicoba lagi otomatis tiap menit. Saat keluar, data lokal
+    dikosongkan agar akun berikutnya tidak melihat milik akun sebelumnya.
+    *Batasan:* dua perangkat yang mengubah data bersamaan diselesaikan dengan "yang terakhir
+    mengunggah menang" (per seluruh data, bukan per butir).
 
 ### Perilaku penting
 * Koleksi, progres baca, saldo Kakoin, riwayat transaksi, dan daftar bab terbuka

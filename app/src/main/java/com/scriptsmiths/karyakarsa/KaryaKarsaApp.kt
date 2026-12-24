@@ -25,6 +25,8 @@ class KaryaKarsaApp : Application() {
         container = AppContainer(this)
         appScope.launch {
             container.seedIfNeeded(System.currentTimeMillis())
+            // Dimulai setelah seeding supaya saldo awal sudah terisi sebelum snapshot pertama dibaca.
+            container.sinkronRepository.mulai(appScope)
         }
     }
 }

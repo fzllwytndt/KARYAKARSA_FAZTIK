@@ -18,3 +18,11 @@ local.properties
 .DS_Store
 Thumbs.db
 .kotlin/
+
+# Kotak surat simulasi backend (kode pemulihan sandi)
+backend/storage/
+
+# Berkas kunci & cadangan Office
+~$*
+docs/*.BACKUP.pptx
+docs/*.SEBELUM-*.pptx

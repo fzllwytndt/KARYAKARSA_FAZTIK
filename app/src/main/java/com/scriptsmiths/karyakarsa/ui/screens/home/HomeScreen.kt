@@ -1,5 +1,6 @@
 package com.scriptsmiths.karyakarsa.ui.screens.home
 
+import com.scriptsmiths.karyakarsa.ui.components.klikBerskala
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -22,6 +23,9 @@ import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Circle
+import androidx.compose.material.icons.filled.CloudUpload
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -30,6 +34,8 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
@@ -63,6 +69,7 @@ fun HomeScreen(
     onGenreClick: (Genre) -> Unit,
     onSeeAllCategories: () -> Unit,
     onKakoinClick: () -> Unit,
+    onKaryaSayaClick: () -> Unit,
     onContinueReading: (String, Int) -> Unit,
     modifier: Modifier = Modifier
 ) {
@@ -81,7 +88,14 @@ fun HomeScreen(
         contentPadding = PaddingValues(bottom = 24.dp),
         verticalArrangement = Arrangement.spacedBy(18.dp)
     ) {
-        item { HeaderBeranda(nama = state.displayName, saldo = state.kakoinBalance, onKakoinClick = onKakoinClick) }
+        item {
+            HeaderBeranda(
+                nama = state.displayName,
+                saldo = state.kakoinBalance,
+                onKakoinClick = onKakoinClick,
+                onKaryaSayaClick = onKaryaSayaClick
+            )
+        }
 
         if (state.featured.isNotEmpty()) {
             item { BannerSorotan(works = state.featured, onWorkClick = onWorkClick) }
@@ -154,7 +168,12 @@ fun HomeScreen(
 }
 
 @Composable
-private fun HeaderBeranda(nama: String, saldo: Int, onKakoinClick: () -> Unit) {
+private fun HeaderBeranda(
+    nama: String,
+    saldo: Int,
+    onKakoinClick: () -> Unit,
+    onKaryaSayaClick: () -> Unit
+) {
     Row(
         modifier = Modifier
             .fillMaxWidth()
@@ -172,6 +191,17 @@ private fun HeaderBeranda(nama: String, saldo: Int, onKakoinClick: () -> Unit) {
                 style = MaterialTheme.typography.titleLarge,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis
+            )
+        }
+        // Pintasan unggah: pengguna dapat langsung menulis karyanya dari beranda.
+        IconButton(
+            onClick = onKaryaSayaClick,
+            modifier = Modifier.semantics { contentDescription = "Buka halaman Karya Saya" }
+        ) {
+            Icon(
+                imageVector = Icons.Filled.CloudUpload,
+                contentDescription = null,
+                tint = MaterialTheme.colorScheme.primary
             )
         }
         KakoinPill(balance = saldo, onClick = onKakoinClick)
@@ -197,7 +227,7 @@ private fun BannerSorotan(works: List<WorkEntity>, onWorkClick: (String) -> Unit
                     .fillMaxWidth()
                     .height(168.dp)
                     .clip(RoundedCornerShape(UkuranKaryaKarsa.sudutKartu))
-                    .clickable { onWorkClick(work.id) },
+                    .klikBerskala { onWorkClick(work.id) },
                 color = MaterialTheme.colorScheme.surface
             ) {
                 Box(
@@ -301,7 +331,7 @@ private fun PintasanGenre(
                 Surface(
                     shape = RoundedCornerShape(20.dp),
                     color = MaterialTheme.colorScheme.surfaceVariant,
-                    modifier = Modifier.clickable { onGenreClick(genre) }
+                    modifier = Modifier.klikBerskala { onGenreClick(genre) }
                 ) {
                     Row(
                         modifier = Modifier.padding(horizontal = 14.dp, vertical = 9.dp),

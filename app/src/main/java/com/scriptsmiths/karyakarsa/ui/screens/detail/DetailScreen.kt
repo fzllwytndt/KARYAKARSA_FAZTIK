@@ -1,5 +1,6 @@
 package com.scriptsmiths.karyakarsa.ui.screens.detail
 
+import androidx.compose.animation.animateContentSize
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -92,6 +93,18 @@ fun DetailScreen(
     val pendingUnlock by viewModel.pendingUnlock.collectAsStateWithLifecycle()
     val snackbarHostState = remember { SnackbarHostState() }
     var saldoKurang by remember { mutableStateOf<Pair<Int, Int>?>(null) }
+
+    val ulasanViewModel: UlasanViewModel = viewModel(
+        key = "ulasan-$workId",
+        factory = AppViewModelProvider.ulasanFactory(container, workId)
+    )
+    val ulasanState by ulasanViewModel.uiState.collectAsStateWithLifecycle()
+    var dialogUlasan by remember { mutableStateOf(false) }
+    var ulasanDihapus by remember { mutableStateOf(false) }
+
+    LaunchedEffect(Unit) {
+        ulasanViewModel.pesanUntukLayar.collect { snackbarHostState.showSnackbar(it) }
+    }
 
     LaunchedEffect(Unit) {
         viewModel.uiEvents.collect { event ->
@@ -191,6 +204,18 @@ fun DetailScreen(
                 )
             }
 
+            if (state.chapters.isEmpty()) {
+                item {
+                    Text(
+                        text = "Karya ini belum memiliki bab. Pemiliknya masih menulis — " +
+                            "simpan ke koleksi agar mudah ditemukan saat babnya terbit.",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        modifier = Modifier.padding(horizontal = UkuranKaryaKarsa.jarakTepi)
+                    )
+                }
+            }
+
             items(state.chapters.size) { indeks ->
                 val chapter = state.chapters[indeks]
                 BarisBab(
@@ -201,7 +226,37 @@ fun DetailScreen(
                     modifier = Modifier.padding(horizontal = UkuranKaryaKarsa.jarakTepi)
                 )
             }
+
+            bagianUlasan(
+                state = ulasanState,
+                onTulis = { dialogUlasan = true },
+                onHapusMilikku = { ulasanDihapus = true },
+                onHapusUlasan = ulasanViewModel::hapusUlasan,
+                onMuatLagi = ulasanViewModel::muatLagi,
+                onCobaLagi = ulasanViewModel::muat
+            )
         }
+    }
+
+    if (dialogUlasan) {
+        DialogUlasan(
+            ulasanAwal = ulasanState.data.milikku,
+            onKirim = ulasanViewModel::kirim,
+            onTutup = { dialogUlasan = false }
+        )
+    }
+
+    if (ulasanDihapus) {
+        com.scriptsmiths.karyakarsa.ui.components.KonfirmasiDialog(
+            judul = "Hapus ulasanmu?",
+            pesan = "Bintang dan teks ulasanmu dihapus, dan rating karya dihitung ulang.",
+            labelSetuju = "Hapus",
+            onSetuju = {
+                ulasanDihapus = false
+                ulasanViewModel.hapusMilikku()
+            },
+            onBatal = { ulasanDihapus = false }
+        )
     }
 
     // Dialog konfirmasi pembelian bab premium.
@@ -377,7 +432,11 @@ private fun Sinopsis(text: String) {
             text = text,
             style = MaterialTheme.typography.bodyMedium,
             maxLines = if (dibentangkan) Int.MAX_VALUE else 4,
-            overflow = TextOverflow.Ellipsis
+            overflow = TextOverflow.Ellipsis,
+            // Sinopsis mengembang dan menciut dengan halus, bukan melompat.
+            modifier = Modifier.animateContentSize(
+                animationSpec = androidx.compose.animation.core.tween(320)
+            )
         )
         Row(
             modifier = Modifier

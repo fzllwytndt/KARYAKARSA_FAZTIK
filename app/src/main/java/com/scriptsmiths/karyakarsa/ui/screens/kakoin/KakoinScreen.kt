@@ -1,5 +1,6 @@
 package com.scriptsmiths.karyakarsa.ui.screens.kakoin
 
+import com.scriptsmiths.karyakarsa.ui.components.klikBerskala
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -298,7 +299,7 @@ private fun KartuPaket(
         modifier = modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(12.dp))
-            .clickable(onClick = onClick)
+            .klikBerskala(onClick = onClick)
             .semantics { contentDescription = "Paket ${paket.name}" },
         color = MaterialTheme.colorScheme.surface,
         tonalElevation = 1.dp

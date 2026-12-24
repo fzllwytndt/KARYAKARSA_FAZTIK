@@ -1,5 +1,6 @@
 package com.scriptsmiths.karyakarsa.ui.screens.category
 
+import com.scriptsmiths.karyakarsa.ui.components.klikBerskala
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -105,7 +106,7 @@ private fun KartuGenre(genre: Genre, total: Int, onClick: () -> Unit) {
             .height(96.dp)
             .clip(RoundedCornerShape(UkuranKaryaKarsa.sudutKartu))
             .background(Brush.linearGradient(listOf(pasangan.first, pasangan.second)))
-            .clickable(onClick = onClick)
+            .klikBerskala(onClick = onClick)
     ) {
         Column(
             modifier = Modifier

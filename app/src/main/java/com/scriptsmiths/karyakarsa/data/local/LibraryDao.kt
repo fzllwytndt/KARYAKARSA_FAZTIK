@@ -34,6 +34,26 @@ interface LibraryDao {
     @Query("DELETE FROM bookmarks")
     suspend fun clearBookmarks()
 
+    // ----- Dipakai sinkronisasi dengan server -----
+
+    @Query("SELECT * FROM bookmarks ORDER BY savedAt DESC")
+    fun observeAllBookmarks(): Flow<List<BookmarkEntity>>
+
+    @Query("SELECT * FROM bookmarks")
+    suspend fun getAllBookmarks(): List<BookmarkEntity>
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun saveBookmarks(bookmarks: List<BookmarkEntity>)
+
+    @Query("SELECT * FROM read_progress ORDER BY updatedAt DESC")
+    fun observeAllProgress(): Flow<List<ReadProgressEntity>>
+
+    @Query("SELECT * FROM read_progress")
+    suspend fun getAllProgress(): List<ReadProgressEntity>
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun saveProgressList(progress: List<ReadProgressEntity>)
+
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun saveProgress(progress: ReadProgressEntity)
 

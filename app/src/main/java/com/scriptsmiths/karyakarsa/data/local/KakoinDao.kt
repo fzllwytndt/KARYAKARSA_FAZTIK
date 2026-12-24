@@ -39,4 +39,31 @@ interface KakoinDao {
 
     @Query("DELETE FROM unlocked_chapters")
     suspend fun clearUnlocked()
+
+    // ----- Dipakai sinkronisasi dengan server -----
+
+    @Query("SELECT * FROM unlocked_chapters ORDER BY unlockedAt DESC")
+    fun observeAllUnlocked(): Flow<List<UnlockedChapterEntity>>
+
+    @Query("SELECT * FROM unlocked_chapters")
+    suspend fun getAllUnlocked(): List<UnlockedChapterEntity>
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun insertUnlockedList(unlocked: List<UnlockedChapterEntity>)
+
+    @Query("SELECT * FROM transactions ORDER BY createdAt DESC, id DESC")
+    suspend fun getAllTransactions(): List<TransactionEntity>
+
+    /** Melepas tanda "terbuka" pada satu karya; dipakai saat karyanya dihapus. */
+    @Query("DELETE FROM unlocked_chapters WHERE workId = :workId")
+    suspend fun clearUnlockedOfWork(workId: String)
+
+    /**
+     * Melepas tanda "terbuka" mulai dari nomor bab tertentu.
+     *
+     * Dipanggil setelah sebuah bab dihapus dan bab sesudahnya dinomori ulang, agar tidak ada
+     * bab yang terlihat terbuka padahal nomornya kini menunjuk ke bab yang berbeda.
+     */
+    @Query("DELETE FROM unlocked_chapters WHERE workId = :workId AND chapterIndex >= :fromIndex")
+    suspend fun clearUnlockedFrom(workId: String, fromIndex: Int)
 }

@@ -1,5 +1,13 @@
 package com.scriptsmiths.karyakarsa.ui.screens.splash
 
+import com.scriptsmiths.karyakarsa.ui.components.mengambangMengembang
+import com.scriptsmiths.karyakarsa.ui.components.rememberGradienBergerak
+import com.scriptsmiths.karyakarsa.ui.theme.FontJudul
+import com.scriptsmiths.karyakarsa.ui.theme.UnguKarsa
+import com.scriptsmiths.karyakarsa.ui.theme.GradienMerek
+import com.scriptsmiths.karyakarsa.ui.theme.KuningKarsaMuda
+import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.graphics.Color
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
@@ -38,10 +46,17 @@ import kotlinx.coroutines.delay
  * Halaman pembuka (splash screen).
  *
  * Menampilkan lambang aplikasi dengan animasi sederhana selama ±1,6 detik,
- * lalu memanggil [onFinished] untuk berpindah ke beranda.
+ * lalu memanggil [onFinished] untuk berpindah ke halaman tujuan.
+ *
+ * [siapLanjut] bernilai false selama sesi masuk belum selesai dibaca dari penyimpanan.
+ * Splash menahan perpindahan sampai nilainya true agar aplikasi tidak pernah salah tujuan —
+ * misalnya membuka beranda padahal akun yang tersimpan berperan admin.
  */
 @Composable
-fun SplashScreen(onFinished: () -> Unit) {
+fun SplashScreen(
+    onFinished: () -> Unit,
+    siapLanjut: Boolean = true
+) {
     var mulaiAnimasi by remember { mutableStateOf(false) }
 
     val skala by animateFloatAsState(
@@ -57,15 +72,19 @@ fun SplashScreen(onFinished: () -> Unit) {
 
     LaunchedEffect(Unit) {
         mulaiAnimasi = true
-        delay(1_600)
-        onFinished()
     }
 
+    LaunchedEffect(siapLanjut) {
+        delay(1_600)
+        if (siapLanjut) onFinished()
+    }
+
+    val gradien = rememberGradienBergerak(GradienMerek)
     Box(
         modifier = Modifier
             .fillMaxSize()
             .background(
-                Brush.verticalGradient(listOf(KuningKarsa, KuningKarsaTua))
+                gradien
             ),
         contentAlignment = Alignment.Center
     ) {
@@ -78,30 +97,32 @@ fun SplashScreen(onFinished: () -> Unit) {
             // Lambang "KK" buatan sendiri, bukan logo aplikasi referensi.
             Box(
                 modifier = Modifier
-                    .size(104.dp)
-                    .clip(RoundedCornerShape(26.dp))
-                    .background(TintaGelap),
+                    .mengambangMengembang(jarak = 6.dp, skalaMaks = 1.07f)
+                    .size(100.dp)
+                    .clip(RoundedCornerShape(30.dp))
+                    .background(Color.White),
                 contentAlignment = Alignment.Center
             ) {
                 Text(
                     text = "KK",
-                    color = KuningKarsa,
+                    color = UnguKarsa,
                     fontSize = 40.sp,
-                    fontWeight = FontWeight.Black
+                    fontFamily = FontJudul,
+                    fontWeight = FontWeight.Bold
                 )
             }
             Spacer(Modifier.height(20.dp))
             Text(
-                text = "KARYAKARSA FAZTIK",
-                style = MaterialTheme.typography.headlineSmall,
-                color = TintaGelap,
+                text = "KaryaKarsa",
+                style = MaterialTheme.typography.headlineMedium,
+                color = Color.White,
                 textAlign = TextAlign.Center
             )
             Spacer(Modifier.height(6.dp))
             Text(
                 text = "Baca novel dan komik karya kreator",
                 style = MaterialTheme.typography.bodyMedium,
-                color = TintaGelap.copy(alpha = 0.75f),
+                color = Color.White.copy(alpha = 0.85f),
                 textAlign = TextAlign.Center
             )
         }
@@ -109,7 +130,7 @@ fun SplashScreen(onFinished: () -> Unit) {
         Text(
             text = "Kelompok 10 — ScriptSmiths",
             style = MaterialTheme.typography.labelMedium,
-            color = TintaGelap.copy(alpha = 0.7f),
+            color = Color.White.copy(alpha = 0.7f),
             modifier = Modifier
                 .align(Alignment.BottomCenter)
                 .padding(bottom = 36.dp)

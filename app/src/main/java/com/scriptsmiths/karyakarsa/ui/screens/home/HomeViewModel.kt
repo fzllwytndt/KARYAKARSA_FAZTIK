@@ -1,5 +1,6 @@
 package com.scriptsmiths.karyakarsa.ui.screens.home
 
+import kotlinx.coroutines.launch
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.scriptsmiths.karyakarsa.data.local.GenreCount
@@ -38,6 +39,11 @@ class HomeViewModel(
     karyaRepository: KaryaRepository,
     userPreferences: UserPreferencesRepository
 ) : ViewModel() {
+
+    init {
+        // Ambil katalog terbaru dari server; tampilan langsung memakai cache lalu ikut diperbarui.
+        viewModelScope.launch { karyaRepository.syncCatalog() }
+    }
 
     private val katalog = combine(
         karyaRepository.featured(),

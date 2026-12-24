@@ -1,0 +1,8 @@
+RewriteEngine On
+
+# Teruskan header Authorization ke PHP (Apache di Windows membuangnya secara bawaan).
+RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+
+# Semua permintaan diarahkan ke index.php (router sederhana).
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteRule ^ index.php [L]

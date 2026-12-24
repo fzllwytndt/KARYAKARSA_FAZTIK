@@ -48,7 +48,7 @@ fun WorkPosterCard(
         modifier = modifier
             .width(lebar)
             .clip(RoundedCornerShape(UkuranKaryaKarsa.sudutCover))
-            .clickable(onClick = onClick)
+            .klikBerskala(onClick = onClick)
             .semantics { contentDescription = "Karya ${work.title}" }
     ) {
         WorkCover(
@@ -103,7 +103,7 @@ fun WorkRowCard(
         modifier = modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(UkuranKaryaKarsa.sudutKartu))
-            .clickable(onClick = onClick)
+            .klikBerskala(onClick = onClick)
             .semantics { contentDescription = "Karya ${work.title}" },
         color = MaterialTheme.colorScheme.surface,
         tonalElevation = 1.dp
@@ -193,7 +193,7 @@ fun ContinueReadingCard(
         modifier = modifier
             .width(260.dp)
             .clip(RoundedCornerShape(UkuranKaryaKarsa.sudutKartu))
-            .clickable(onClick = onClick)
+            .klikBerskala(onClick = onClick)
             .semantics { contentDescription = "Lanjut baca $title" },
         color = MaterialTheme.colorScheme.surfaceVariant
     ) {
@@ -270,7 +270,9 @@ fun GenreTag(
             text = label,
             style = MaterialTheme.typography.labelSmall,
             color = warnaTeks,
-            fontWeight = FontWeight.SemiBold
+            fontWeight = FontWeight.SemiBold,
+            maxLines = 1,
+            softWrap = false
         )
     }
 }

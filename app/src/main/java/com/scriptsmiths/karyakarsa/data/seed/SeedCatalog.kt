@@ -2,9 +2,11 @@ package com.scriptsmiths.karyakarsa.data.seed
 
 import com.scriptsmiths.karyakarsa.data.local.ChapterEntity
 import com.scriptsmiths.karyakarsa.data.local.TransactionEntity
+import com.scriptsmiths.karyakarsa.data.local.UserEntity
 import com.scriptsmiths.karyakarsa.data.local.WorkEntity
 import com.scriptsmiths.karyakarsa.data.model.Genre
 import com.scriptsmiths.karyakarsa.data.model.TransactionType
+import com.scriptsmiths.karyakarsa.data.model.UserRole
 import com.scriptsmiths.karyakarsa.data.model.WorkType
 
 /**
@@ -17,6 +19,120 @@ internal object SeedCatalog {
 
     /** Saldo Kakoin awal pengguna baru pada simulasi. */
     const val SALDO_AWAL = 1_000_000
+
+    // ----------------------------------------------------------------------------------
+    // Akun bawaan
+    // ----------------------------------------------------------------------------------
+
+    /** Id akun bawaan; ditulis sebagai konstanta agar dapat dirujuk oleh data karya contoh. */
+    const val ID_ADMIN = "u-admin"
+    const val ID_FAZTIK = "u-faztik"
+    const val ID_RICO = "u-rico"
+    const val ID_SYARIF = "u-syarif"
+
+    /** Id karya contoh milik akun pembaca bawaan. */
+    const val ID_KARYA_UNGGAHAN = "k-unggahan1"
+
+    /**
+     * Akun bawaan untuk halaman masuk.
+     *
+     * Kata sandi ditulis apa adanya karena seluruh data aplikasi ini adalah simulasi offline
+     * untuk keperluan tugas; kredensialnya juga ditampilkan di halaman masuk agar penguji
+     * tidak perlu menebak. Aplikasi sungguhan wajib menyimpan kata sandi dalam bentuk hash.
+     */
+    fun users(now: Long): List<UserEntity> = listOf(
+        UserEntity(
+            id = ID_ADMIN,
+            username = "admin",
+            password = "admin123",
+            displayName = "Admin KaryaKarsa",
+            role = UserRole.ADMIN,
+            isActive = true,
+            createdAt = now
+        ),
+        UserEntity(
+            id = ID_FAZTIK,
+            username = "faztik",
+            password = "faztik123",
+            displayName = "Faizal Wiyatnodito",
+            role = UserRole.USER,
+            isActive = true,
+            createdAt = now
+        ),
+        UserEntity(
+            id = ID_RICO,
+            username = "rico",
+            password = "rico123",
+            displayName = "Rico Adicahyo Nirwikoro",
+            role = UserRole.USER,
+            isActive = true,
+            createdAt = now
+        ),
+        UserEntity(
+            id = ID_SYARIF,
+            username = "syarif",
+            password = "syarif123",
+            displayName = "Muhammad Syarif",
+            role = UserRole.USER,
+            isActive = true,
+            createdAt = now
+        )
+    )
+
+    /**
+     * Satu karya contoh yang dimiliki akun pembaca bawaan.
+     *
+     * Karya ini masuk ke katalog seperti karya lain, tetapi kolom ownerId-nya terisi sehingga
+     * muncul di halaman "Karya Saya" dan dapat disunting maupun dihapus oleh pemiliknya.
+     */
+    fun karyaUnggahan(now: Long): WorkEntity = WorkEntity(
+        id = ID_KARYA_UNGGAHAN,
+        title = "Kereta Pukul Enam Dua Puluh",
+        author = "Faizal Wiyatnodito",
+        type = WorkType.NOVEL,
+        genre = Genre.SLICE_OF_LIFE,
+        tagline = "Dua penulis, satu gerbong, dan jadwal kereta yang berubah.",
+        synopsis = "Danu dan Ayu naik kereta yang sama setiap pagi tanpa pernah saling menyapa, " +
+            "sampai sebuah buku tulis terjatuh di perhentian keempat. Cerita tentang naskah " +
+            "yang tidak pernah selesai, kebiasaan kecil yang menjadi penyemangat, dan apa yang " +
+            "terjadi ketika jadwal kereta dihapus dari daftar perjalanan.",
+        rating = 0.0,
+        readerCount = 0,
+        // Satu di atas urutan rilis katalog bawaan agar tampil pada baris "Novel Terbaru".
+        releaseOrder = 15,
+        coverSeed = Genre.SLICE_OF_LIFE.ordinal,
+        isFeatured = false,
+        ownerId = ID_FAZTIK,
+        createdAt = now
+    )
+
+    /** Bab karya contoh: dua bab gratis dan satu bab premium. */
+    fun babKaryaUnggahan(): List<ChapterEntity> = listOf(
+        ChapterEntity(
+            workId = ID_KARYA_UNGGAHAN,
+            chapterIndex = 1,
+            title = "Gerbong Ketiga, Pintu Sebelah Kiri",
+            body = NovelTeksUnggahan.b1,
+            isPremium = false,
+            priceKakoin = 0
+        ),
+        ChapterEntity(
+            workId = ID_KARYA_UNGGAHAN,
+            chapterIndex = 2,
+            title = "Ruang Kerja Berjalan",
+            body = NovelTeksUnggahan.b2,
+            isPremium = false,
+            priceKakoin = 0
+        ),
+        ChapterEntity(
+            workId = ID_KARYA_UNGGAHAN,
+            chapterIndex = 3,
+            title = "Jadwal yang Dihapus",
+            body = NovelTeksUnggahan.b3,
+            isPremium = true,
+            priceKakoin = 15
+        )
+    )
 
     val works: List<WorkEntity> = listOf(
         WorkEntity(

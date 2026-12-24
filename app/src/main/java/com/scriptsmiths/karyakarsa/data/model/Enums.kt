@@ -45,6 +45,21 @@ enum class ReaderTheme(val label: String) {
     }
 }
 
+/**
+ * Mode tampilan seluruh aplikasi, dipilih pengguna di halaman Profil.
+ *
+ * [SISTEM] mengikuti setelan gelap/terang perangkat; dua lainnya memaksa tema tertentu.
+ */
+enum class ThemeMode(val label: String) {
+    SISTEM("Ikuti sistem"),
+    TERANG("Terang"),
+    GELAP("Gelap");
+
+    companion object {
+        fun fromName(value: String?): ThemeMode = entries.firstOrNull { it.name == value } ?: SISTEM
+    }
+}
+
 /** Jenis transaksi pada simulasi Kakoin. */
 enum class TransactionType(val label: String) {
     TOPUP("Pembelian Kakoin"),
@@ -53,5 +68,20 @@ enum class TransactionType(val label: String) {
 
     companion object {
         fun fromName(value: String?): TransactionType = entries.firstOrNull { it.name == value } ?: TOPUP
+    }
+}
+
+/**
+ * Peran akun di dalam aplikasi.
+ *
+ * Peran dipilih pada halaman masuk dan menentukan hak akses: [USER] hanya boleh mengelola
+ * karya miliknya sendiri, sedangkan [ADMIN] boleh mengelola seluruh karya dan data pengguna.
+ */
+enum class UserRole(val label: String) {
+    USER("Pengguna"),
+    ADMIN("Admin");
+
+    companion object {
+        fun fromName(value: String?): UserRole = entries.firstOrNull { it.name == value } ?: USER
     }
 }

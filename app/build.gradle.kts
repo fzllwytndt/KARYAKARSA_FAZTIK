@@ -1,7 +1,18 @@
+import java.util.Properties
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
     alias(libs.plugins.ksp)
+}
+
+// Alamat backend: ubah lewat "api.url" di local.properties bila memakai HP asli, mis.
+//   api.url=http://192.168.1.10:3001
+// Bawaan http://10.0.2.2:3001 = komputer host, dilihat dari emulator Android.
+val alamatApi: String = Properties().let { props ->
+    val berkas = rootProject.file("local.properties")
+    if (berkas.exists()) berkas.inputStream().use { props.load(it) }
+    props.getProperty("api.url", "http://10.0.2.2:3001")
 }
 
 // Nama berkas APK hasil build: KARYAKARSA-FAZTIK-debug.apk / -release.apk
@@ -22,6 +33,7 @@ android {
         targetSdk = 37
         versionCode = 1
         versionName = "1.0"
+        buildConfigField("String", "API_BASE_URL", "\"$alamatApi\"")
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
@@ -47,6 +59,7 @@ android {
 
     buildFeatures {
         compose = true
+        buildConfig = true
     }
 
     packaging {

@@ -209,10 +209,69 @@ Pemeriksaan dilakukan di `KakoinRepository.unlockChapter()`, yang mengembalikan
 | 3. Ubah ukuran teks / tema baca | Pengaturan ikut terpakai saat membuka reader |
 | 4. Tekan "Reset data simulasi" lalu setuju | Saldo kembali 1.000.000, koleksi & progres kosong |
 
+### TC-15 — Mode gelap ✅
+| Langkah | Hasil yang diharapkan |
+|---|---|
+| 1. Profil → bagian "Tampilan" → pilih **Gelap** | Seluruh aplikasi (beranda, jelajah, koleksi, Kakoin, detail, dialog) langsung berlatar gelap |
+| 2. Tutup aplikasi sepenuhnya lalu buka lagi | Pilihan tema tetap Gelap |
+| 3. Pilih **Terang**, lalu **Ikuti sistem** | Tampilan kembali terang / mengikuti setelan gelap-terang perangkat |
+| 4. Buka reader novel bertema baca "Terang" saat aplikasi gelap | Ikon bilah atas dan tombol bab tetap terbaca (kontras mengikuti latar baca) |
+| 5. Masuk sebagai Admin → ikon matahari/bulan di bilah atas dasbor | Tema berpindah terang ↔ gelap |
+
+### TC-16 — Ulasan dan rating pembaca ✅
+| Langkah | Hasil yang diharapkan |
+|---|---|
+| 1. Detail karya → gulir ke "Ulasan Pembaca" | Ringkasan bintang (rata-rata, jumlah, sebaran 1–5) tampil; karya tanpa ulasan menampilkan "belum ada" |
+| 2. Tekan "Tulis ulasan" → pilih 4 bintang, isi teks → Kirim | Ulasan muncul sebagai kartu "Ulasanmu"; rata-rata & sebaran bertambah; rating di kepala detail ikut bergeser |
+| 3. Kirim tanpa memilih bintang | Pesan "Pilih jumlah bintang 1 sampai 5"; dialog tetap terbuka |
+| 4. Ubah ulasan, lalu hapus | Nilai terbarui; setelah dihapus rating karya kembali seperti semula |
+| 5. Masuk sebagai pemilik karya, buka karyanya sendiri | Tombol tulis ulasan diganti catatan "Penulis tidak dapat menilai karyanya sendiri" |
+| 6. Masuk sebagai Admin, buka detail karya | Ikon tempat sampah muncul di ulasan orang lain (moderasi) |
+
+### TC-17 — Komentar bab ✅
+| Langkah | Hasil yang diharapkan |
+|---|---|
+| 1. Reader → tombol "Komentar bab ini" | Lembar komentar terbuka; bab tanpa komentar menampilkan "Belum ada komentar" |
+| 2. Tulis komentar → kirim | Komentar muncul paling atas, jumlah di judul & tombol bertambah |
+| 3. Kirim dua komentar berturut-turut < 5 detik | Pesan "Terlalu cepat, tunggu beberapa detik" |
+| 4. Ketik lebih dari 500 karakter | Kolom berhenti menerima ketikan; penghitung 500/500 |
+| 5. Hapus komentar sendiri | Komentar hilang, jumlah berkurang |
+| 6. Pindah ke bab lain | Komentar yang tampil adalah milik bab tersebut |
+| 7. Pemilik karya / admin membuka komentar orang lain | Ikon hapus tersedia (moderasi); akun biasa hanya bisa menghapus miliknya |
+
+### TC-18 — Ganti kata sandi ✅
+| Langkah | Hasil yang diharapkan |
+|---|---|
+| 1. Profil → "Ganti kata sandi" → sandi lama salah | Pesan "Kata sandi lama salah"; sesi tetap aktif |
+| 2. Sandi baru dan konfirmasi berbeda | Pesan "Kata sandi baru dan konfirmasinya tidak sama" |
+| 3. Sandi baru kurang dari 6 karakter / memakai spasi | Pesan validasi yang sama dengan pendaftaran |
+| 4. Isian benar | Dialog menutup, notifikasi "Kata sandi diganti"; sesi di perangkat ini tetap aktif |
+| 5. Keluar lalu masuk dengan sandi lama / baru | Sandi lama ditolak, sandi baru diterima |
+
+### TC-19 — Lupa kata sandi ✅
+| Langkah | Hasil yang diharapkan |
+|---|---|
+| 1. Halaman masuk (peran User) → "Lupa kata sandi?" | Halaman "Lupa kata sandi" langkah 1 terbuka |
+| 2. Nama akun tidak terdaftar → Minta kode | Pesan "tidak terdaftar" |
+| 3. Nama akun benar → Minta kode | Langkah 2; kartu "Mode simulasi" menampilkan kode 6 angka (nol di depan tetap tampil) |
+| 4. Kode salah beberapa kali | Pesan "Kode salah, sisa percobaan N"; setelah 5 kali kode dibatalkan |
+| 5. Kode benar + sandi baru | Layar "Kata sandi berhasil diganti"; masuk memakai sandi baru berhasil |
+| 6. Pilih peran Admin di halaman masuk | Tautan "Lupa kata sandi?" tidak tampil (akun admin diatur ulang oleh admin lain) |
+
+### TC-20 — Sinkronisasi data akun ✅
+| Langkah | Hasil yang diharapkan |
+|---|---|
+| 1. Masuk, simpan satu karya ke koleksi, tunggu ±3 detik | Kartu "Sinkronisasi" di Profil: *Tersinkron* + jam terakhir; baris `user_state` akun itu di MySQL berisi bookmark tersebut |
+| 2. Keluar, masuk dengan akun lain | Koleksi, progres, saldo, dan riwayat akun lain itu yang tampil — tidak ada data akun sebelumnya |
+| 3. Keluar, masuk kembali dengan akun semula | Koleksi/progres/saldo semula kembali dari server |
+| 4. Mode pesawat → ubah koleksi | Kartu menampilkan *Menunggu terkirim* + "Server tidak terjangkau" |
+| 5. Matikan mode pesawat → "Sinkronkan sekarang" (atau tunggu ±1 menit) | Status kembali *Tersinkron*; server menerima perubahan |
+| 6. Daftar akun baru | Akun mulai dari saldo 1.000.000 dan koleksi kosong |
+
 ### TC-14 — Keandalan
 | Langkah | Hasil yang diharapkan |
 |---|---|
-| 1. Aktifkan mode pesawat, buka aplikasi | Seluruh fitur tetap berjalan (aplikasi sepenuhnya offline) |
+| 1. Aktifkan mode pesawat, buka aplikasi | Data lokal (cache katalog, koleksi, saldo) tetap tampil dan bacaan tetap berjalan; fitur yang butuh server (ulasan, komentar, ganti sandi, sinkron) menampilkan pesan "tidak dapat terhubung" atau menunggu |
 | 2. Putar perangkat (jika rotasi aktif) | Aplikasi tidak *crash* |
 | 3. Pantau logcat selama pengujian | Tidak ada `FATAL EXCEPTION` |
 
@@ -227,6 +286,9 @@ adb logcat | grep -E "FATAL|AndroidRuntime"
 ## 4. Pengujian Berbasis Kode
 
 ```bash
+# Backend (butuh Apache + MySQL XAMPP menyala): uji end-to-end seluruh endpoint ulasan, komentar,
+# sandi, dan sinkron; membersihkan data ujinya sendiri.
+C:\xampp\php\php.exe backend\tests\api_smoke_test.php
 ./gradlew testDebugUnitTest            # unit test
 ./gradlew connectedDebugAndroidTest    # instrumented test (butuh perangkat/emulator)
 ./gradlew lintDebug                    # analisis statis Android Lint
@@ -256,5 +318,7 @@ adb logcat | grep -E "FATAL|AndroidRuntime"
 | TC-12 — saldo tidak mencukupi | ✅ Diverifikasi lewat telaah kode `KakoinRepository.unlockChapter()`; eksekusi penuh perlu menurunkan `SALDO_AWAL` sementara (lihat TC-12) |
 | TC-05 — filter kategori & genre · TC-14 — keandalan | ⏳ Belum dijalankan secara formal; keduanya tercakup skenario Maestro `02_pencarian` dan pemantauan logcat |
 | Pemeriksaan basis data langsung (`adb` + SQLite) | ✅ Katalog 14 karya / 56 bab; bookmark, progres, bab terbuka, dan transaksi tercatat sesuai aksi pengguna |
+| Fitur tambahan (TC-15…TC-20) | ✅ Alur inti dijalankan di emulator API 37 pada 23 Des 2026: mode gelap (pengguna & admin), tulis ulasan, komentar, ganti sandi (sandi lama salah & benar), lupa sandi sampai masuk ulang, pindah akun, dan antrean sinkron saat offline. Langkah penolakan/izin — penulis menilai karya sendiri, batas 5 detik komentar, kode salah 5×, moderasi admin, hapus oleh pemilik karya — diverifikasi lewat uji backend otomatis, belum diulang lewat layar |
+| Uji backend `backend/tests/api_smoke_test.php` | ✅ 120 butir LULUS, 0 GAGAL |
 | Android Lint (`./gradlew lintDebug`) | ✅ BUILD SUCCESSFUL — 0 error (tersisa peringatan "versi lebih baru tersedia") |
 | Skenario Maestro | ⏳ Belum dijalankan — Maestro belum terpasang pada komputer pengembangan; berkas skenarionya sudah siap di folder `.maestro/` |

@@ -1,0 +1,687 @@
+{
+ "works": [
+  {
+   "id": "k7",
+   "title": "Hari Libur Si Bumi",
+   "author": "Putri Lestari",
+   "type": "KOMIK",
+   "genre": "SLICE_OF_LIFE",
+   "tagline": "Libur satu hari setelah 4,5 miliar tahun bekerja.",
+   "synopsis": "Bumi menerima surat resmi: ia mendapat libur satu hari. Masalahnya, selama 4,5 miliar tahun ia belum pernah libur dan tidak tahu harus berbuat apa. Ia pun memakai jas, turun ke sebuah kota kecil di dirinya sendiri, dan membeli kopi — lalu baru menyadari rasanya datang dari tanahnya sendiri.",
+   "rating": 4.8,
+   "readerCount": 158200,
+   "releaseOrder": 1,
+   "coverSeed": 7,
+   "isFeatured": false,
+   "ownerId": null,
+   "createdAt": 0,
+   "chapters": [
+    {
+     "chapterIndex": 1,
+     "title": "Surat Libur",
+     "body": "Panel pembuka: Bumi digambar sebagai pegawai berjas yang baru pulang kerja, lelah.\nBumi membaca surat resmi: \"Anda mendapat libur satu hari. Rotasi dialihkan sementara.\"\nIa tidak tahu harus apa; selama 4,5 miliar tahun ia belum pernah libur.\nBumi menelepon Bulan. Bulan sedang sibuk mengatur pasang laut.\nBumi mencoba duduk diam; seluruh samudra ikut diam dan ikan-ikan kebingungan.\nPanel terakhir: Bumi memutuskan jalan-jalan ke kota kecil di dirinya sendiri.",
+     "isPremium": false,
+     "priceKakoin": 0
+    },
+    {
+     "chapterIndex": 2,
+     "title": "Pasar Pagi",
+     "body": "Bumi berjalan di pasar pagi, memakai jas dan topi, tidak ada yang mengenalinya.\nIa membeli kopi dan takjub karena baru sadar rasanya datang dari tanahnya sendiri.\nSeorang penjual sayur mengeluh musim tidak teratur; Bumi minta maaf pelan-pelan.\nPanel detail: Bumi mencatat keluhan itu di buku kecil berjudul \"untuk besok\".\nAnak-anak bermain di genangan; Bumi ikut, jasnya kotor, ia tidak peduli.\nPanel terakhir: Bumi tertidur di bangku taman; rumput di sekitarnya tumbuh satu senti.",
+     "isPremium": false,
+     "priceKakoin": 0
+    },
+    {
+     "chapterIndex": 3,
+     "title": "Bukit Kecil",
+     "body": "Sore; Bumi mendaki bukit kecil untuk melihat dirinya dari atas.\nIa menemukan tempat sampah penuh di jalur pendakian dan memungutnya satu per satu.\nDua pendaki lewat, ikut memungut tanpa bertanya, lalu pergi tanpa nama.\nBumi mencatat lagi di bukunya: \"ada yang membantu tanpa disuruh. Simpan ini.\"\nPanel lebar: matahari terbenam; Bumi melihat lampu-lampu kota menyala satu per satu.\nBumi berkata pada dirinya sendiri, \"Ternyata bagus juga dilihat dari luar.\"",
+     "isPremium": false,
+     "priceKakoin": 0
+    },
+    {
+     "chapterIndex": 4,
+     "title": "Rotasi Dikembalikan",
+     "body": "Malam; surat kedua datang: \"Libur berakhir tengah malam. Rotasi dikembalikan.\"\nBumi pulang ke kantor orbitnya, menggantung jas, dan membuka buku catatannya.\nPanel detail: tiga halaman penuh keluhan, satu halaman penuh hal-hal baik.\nBumi mulai bekerja lagi; musim diatur ulang satu per satu dengan lebih sabar.\nBulan menelepon balik, terlambat, dan Bumi menjawab, \"Tidak apa-apa. Aku sempat jalan-jalan.\"\nPanel terakhir: pagi di kota kecil itu; secangkir kopi mengepul, dan musim datang tepat waktu.",
+     "isPremium": true,
+     "priceKakoin": 15
+    }
+   ]
+  },
+  {
+   "id": "k6",
+   "title": "Naga Kecil di Atap",
+   "author": "Studio Rimba",
+   "type": "KOMIK",
+   "genre": "FANTASY",
+   "tagline": "Dilarang menjemur kerupuk di punggung naga.",
+   "synopsis": "Ningrum naik ke atap untuk mengambil layangan dan menemukan telur sebesar kelapa. Yang menetas adalah naga abu seukuran kucing dengan sayap sobek — yang tumbuh dua jengkal setiap minggu, dan ternyata satu-satunya harapan kampung ketika sumur mengering.",
+   "rating": 4.9,
+   "readerCount": 214900,
+   "releaseOrder": 2,
+   "coverSeed": 1,
+   "isFeatured": false,
+   "ownerId": null,
+   "createdAt": 0,
+   "chapters": [
+    {
+     "chapterIndex": 1,
+     "title": "Telur Sebesar Kelapa",
+     "body": "Kampung padat di kaki bukit; genting merah berjejer, satu di antaranya bergerak sendiri.\nNingrum, 11 tahun, naik ke atap untuk mengambil layangan dan menemukan telur sebesar kelapa.\nTelur menetas di tangannya; keluar naga seukuran kucing, warna abu dengan sayap sobek.\nNaga itu bersin dan menghanguskan satu sudut sarung Ningrum.\nNingrum menyembunyikannya di bawah ember cucian; ibunya curiga karena air panas sendiri.\nPanel terakhir: naga tertidur di atas genting hangat, asap kecil keluar dari hidungnya.",
+     "isPremium": false,
+     "priceKakoin": 0
+    },
+    {
+     "chapterIndex": 2,
+     "title": "Dua Jengkal Setiap Minggu",
+     "body": "Ningrum memberi nama naga itu Genting, karena di situlah ia selalu tidur.\nMasalah: Genting tumbuh dua jengkal setiap minggu.\nPanel montase: Genting seukuran kucing, lalu seukuran kambing, lalu memenuhi atap dapur.\nWarga mulai bertanya kenapa rumah Ningrum selalu kering saat hujan.\nPak Lurah datang mengukur atap; Genting menahan napas, pura-pura jadi tangki air.\nPanel terakhir: kaki Genting menyerempet antena, seluruh kampung kehilangan siaran TV.",
+     "isPremium": false,
+     "priceKakoin": 0
+    },
+    {
+     "chapterIndex": 3,
+     "title": "Pemanggil Awan",
+     "body": "Musim kemarau; sumur kampung mengering dan sawah pecah-pecah.\nNingrum membaca buku tua pinjaman perpustakaan keliling: naga abu adalah pemanggil awan.\nGenting diajak ke bukit; ia mencoba terbang dengan sayap sobek dan gagal tiga kali.\nNingrum menambal sayap itu dengan kain sarung yang dulu hangus.\nPanel lebar: Genting lepas dari bukit, berputar tinggi, dan meniupkan uap ke langit.\nHujan pertama turun; seluruh kampung keluar rumah tanpa payung.",
+     "isPremium": false,
+     "priceKakoin": 0
+    },
+    {
+     "chapterIndex": 4,
+     "title": "Rumah Genting",
+     "body": "Setelah hujan: Genting terlalu besar untuk atap mana pun di kampung.\nRapat warga memutuskan membangun satu hal yang tidak pernah ada di anggaran desa: atap umum.\nPanel kerja bakti: bambu, genting merah, dan satu papan nama \"RUMAH GENTING\".\nNingrum menempel aturan: dilarang menjemur kerupuk di punggung naga.\nPanel malam: Genting melingkar di atap umum, kampung di bawahnya hangat dan kering.\nPanel terakhir: di bukit yang sama, satu telur baru sebesar kelapa menunggu ditemukan.",
+     "isPremium": true,
+     "priceKakoin": 15
+    }
+   ]
+  },
+  {
+   "id": "k5",
+   "title": "Detektif Kampus",
+   "author": "Hanif Rasendriya",
+   "type": "KOMIK",
+   "genre": "MYSTERY",
+   "tagline": "Tiga fakta di serbet kafe sudah cukup.",
+   "synopsis": "Naskah pemenang lomba karya ilmiah ternyata sama persis dengan naskah tahun lalu, padahal ruang arsip terkunci dan kedua kuncinya ada di tempat. Raras memulai dari hal yang dilewatkan semua orang: debu di gagang pintu yang tersapu hanya di satu sisi.",
+   "rating": 4.7,
+   "readerCount": 143600,
+   "releaseOrder": 3,
+   "coverSeed": 5,
+   "isFeatured": false,
+   "ownerId": null,
+   "createdAt": 0,
+   "chapters": [
+    {
+     "chapterIndex": 1,
+     "title": "Debu di Gagang Pintu",
+     "body": "Papan pengumuman kampus: lomba karya ilmiah, hadiah besar, satu nama pemenang dicoret.\nKafe kampus; Raras membuka laptop berisi berkas berjudul \"kasus 014\".\nKlien: ketua panitia lomba, berbisik, \"Naskah pemenang sama persis dengan naskah tahun lalu.\"\nRaras mencatat tiga fakta di serbet: ruang arsip terkunci, kunci cuma dua, keduanya ada.\nPanel detail: debu di gagang pintu arsip tersapu di satu sisi saja.\nRaras tersenyum tipis. \"Berarti dia tidak masuk lewat pintu.\"",
+     "isPremium": false,
+     "priceKakoin": 0
+    },
+    {
+     "chapterIndex": 2,
+     "title": "Delapan Puluh Enam Nama",
+     "body": "Ruang arsip dari dalam; jendela ventilasi kecil di atas lemari.\nRaras mengukur tinggi lemari dengan buku catatan, lalu menoleh ke sepatu klien.\nPanel kilas: seseorang berbadan kecil menaiki lemari dari sisi gudang sebelah.\nDaftar peserta: 86 nama; Raras menyilang 84 karena tingginya tidak muat ventilasi.\nDua nama tersisa dipanggil ke kafe untuk \"wawancara pemenang\".\nSatu dari dua datang membawa tas yang terlalu besar untuk isi dua lembar berkas.",
+     "isPremium": false,
+     "priceKakoin": 0
+    },
+    {
+     "chapterIndex": 3,
+     "title": "Tas yang Terlalu Besar",
+     "body": "Di dalam tas: fotokopi naskah tahun lalu, lengkap dengan catatan pinggir berwarna merah.\nTersangka menunduk. \"Saya cuma mau tahu naskah bagus itu seperti apa.\"\nRaras menanyakan satu hal lain: siapa yang memberi tahu letak arsipnya.\nPanel kilas: seorang asisten dosen menunjuk ventilasi sambil tertawa, \"Dulu kami juga lewat situ.\"\nRaras menutup buku catatan. \"Kasusnya bukan pencurian naskah. Kasusnya kebiasaan.\"\nPanel lebar: ruang panitia, Raras memaparkan empat titik lemah prosedur lomba.",
+     "isPremium": false,
+     "priceKakoin": 0
+    },
+    {
+     "chapterIndex": 4,
+     "title": "Kasus 015",
+     "body": "Sidang etik kampus; naskah dibatalkan, peserta dibina, asisten dosen diberi teguran.\nRaras menolak tawaran jadi anggota panitia: \"Saya lebih berguna di luar sistemnya.\"\nPapan pengumuman baru: prosedur lomba direvisi, ventilasi arsip dipasangi teralis.\nKafe kampus; klien baru duduk di depan Raras membawa map tipis bertanda \"kasus 015\".\nPanel detail: serbet kafe penuh tiga fakta baru dan satu tanda tanya besar.\nPanel terakhir: Raras menutup laptop, menyeruput kopi, dan berkata \"lanjut\".",
+     "isPremium": true,
+     "priceKakoin": 15
+    }
+   ]
+  },
+  {
+   "id": "k4",
+   "title": "Bunga di Halte 7",
+   "author": "Nadia Ayu",
+   "type": "KOMIK",
+   "genre": "ROMANCE",
+   "tagline": "Satu bangku, dua orang, satu payung yang kurang lebar.",
+   "synopsis": "Setiap hari ada satu tangkai bunga kertas baru tertinggal di bangku Halte 7, dan setiap hari Bima datang lebih awal — menunggu bukan bus, melainkan orangnya. Ketika halte itu akan digusur, keduanya menemukan alasan untuk akhirnya berbicara.",
+   "rating": 4.8,
+   "readerCount": 205400,
+   "releaseOrder": 4,
+   "coverSeed": 0,
+   "isFeatured": true,
+   "ownerId": null,
+   "createdAt": 0,
+   "chapters": [
+    {
+     "chapterIndex": 1,
+     "title": "Payung yang Kurang Lebar",
+     "body": "Halte 7 saat hujan; satu bangku, dua orang, satu payung yang kurang lebar.\nBima, mahasiswa arsitektur, memegang maket yang mulai basah di sudutnya.\nSeruni menyodorkan payungnya tanpa berkata apa-apa, lalu kembali menatap jalan.\nBus datang; Seruni naik, Bima tidak karena maketnya tidak boleh terlipat.\nPanel detail: di bangku halte tertinggal satu tangkai bunga kertas buatan tangan.\nBima menyimpannya di dalam maket, tepat di taman mini di tengah rancangannya.",
+     "isPremium": false,
+     "priceKakoin": 0
+    },
+    {
+     "chapterIndex": 2,
+     "title": "Dua Minggu Bunga Kertas",
+     "body": "Dua minggu berturut-turut, selalu ada satu bunga kertas baru di bangku Halte 7.\nBima datang lebih awal setiap hari, menunggu bukan bus, tapi orangnya.\nPanel montase: bunga kertas motif batik, bunga kertas dari lembar soal, bunga kertas dari tiket bus.\nBima mulai membalas: ia meninggalkan sketsa halte itu di bawah bangku.\nSeruni menemukan sketsanya dan tertawa kecil; di gambar itu haltenya punya atap dua kali lebih lebar.\nPanel terakhir: dua tangan hampir bersamaan menaruh sesuatu di bangku yang sama.",
+     "isPremium": false,
+     "priceKakoin": 0
+    },
+    {
+     "chapterIndex": 3,
+     "title": "Spanduk Penggusuran",
+     "body": "Halte 7 akan digusur untuk pelebaran jalan; spanduk pengumuman dipasang di tiangnya.\nBima mendatangi kantor dinas dengan maketnya, gagal, lalu pulang dengan wajah kusut.\nSeruni menunggu di halte dengan setumpuk bunga kertas — 40 tangkai, satu untuk setiap tanda tangan warga.\nMereka bekerja sampai malam membuat usulan rancangan halte baru yang lebih lebar.\nPanel lebar: warga menandatangani usulan di atas bangku halte yang mau digusur.\nDi sudut panel, Bima akhirnya menanyakan nama Seruni — setelah dua bulan.",
+     "isPremium": false,
+     "priceKakoin": 0
+    },
+    {
+     "chapterIndex": 4,
+     "title": "Atap Dua Kali Lebih Lebar",
+     "body": "Enam bulan kemudian: Halte 7 berdiri baru, atapnya dua kali lebih lebar, tepat seperti sketsa.\nDi salah satu tiangnya ada kotak kaca kecil berisi satu tangkai bunga kertas pertama.\nPlakat kecil: \"Halte ini dirancang oleh warga, 40 tanda tangan, 2 orang yang kehujanan.\"\nBima dan Seruni duduk di bangku yang sama; payungnya sekarang dua, keduanya kering.\nPanel detail: maket lama Bima dipajang di kampus, taman mini di tengahnya masih berisi bunga kertas.\nPanel terakhir: bus datang, keduanya naik bersama, bangku halte kosong untuk pertama kalinya.",
+     "isPremium": true,
+     "priceKakoin": 15
+    }
+   ]
+  },
+  {
+   "id": "k3",
+   "title": "Lorong Belakang Sekolah",
+   "author": "Tim Kelam",
+   "type": "KOMIK",
+   "genre": "HORROR",
+   "tagline": "Jalur ini ditutup sejak 1998.",
+   "synopsis": "Empat anggota klub jurnalistik SMA Harapan Satu masuk ke lorong sempit di belakang sekolah yang sudah ditutup lebih dari dua puluh tahun. Di langkah ketujuh, suara mereka berhenti bergema. Di ujung lorong, ada pintu kelas bernomor yang tidak pernah ada di sekolah itu.",
+   "rating": 4.6,
+   "readerCount": 167800,
+   "releaseOrder": 5,
+   "coverSeed": 4,
+   "isFeatured": false,
+   "ownerId": null,
+   "createdAt": 0,
+   "chapters": [
+    {
+     "chapterIndex": 1,
+     "title": "Langkah Ketujuh",
+     "body": "Halaman belakang SMA Harapan Satu; tembok berlumut dengan lorong sempit di antara dua gedung.\nPapan peringatan pudar: \"JALUR INI DITUTUP SEJAK 1998\".\nEmpat anggota klub jurnalistik berdiri di mulut lorong; satu membawa kamera, satu membawa garam.\nTia, ketua klub, menyalakan lampu ponsel. Lorongnya terlihat lebih panjang dari lebar gedungnya.\nPanel sempit berurutan: langkah, langkah, langkah; di langkah ketujuh suara mereka tidak bergema lagi.\nDi ujung lorong ada pintu kelas dengan nomor yang tidak ada di sekolah itu: 1-D.",
+     "isPremium": false,
+     "priceKakoin": 0
+    },
+    {
+     "chapterIndex": 2,
+     "title": "Kelas 1-D",
+     "body": "Kelas 1-D: bangku lengkap, papan tulis penuh tulisan tangan rapi, kapur masih utuh.\nDi papan tertulis daftar absen 38 nama; nama ke-38 adalah nama Tia.\nRekaman kamera hanya menangkap ruang kosong — tanpa bangku, tanpa papan.\nSatu kursi bergeser sendiri, lalu seluruh kelas bergeser serentak menghadap pintu.\nSuara perempuan dari pengeras suara sekolah yang sudah rusak sejak lama: \"Yang sudah absen, duduk.\"\nDua anggota klub otomatis duduk. Mata mereka berubah kosong.",
+     "isPremium": false,
+     "priceKakoin": 0
+    },
+    {
+     "chapterIndex": 3,
+     "title": "Absen Terakhir",
+     "body": "Tia menarik tangan temannya, tapi tangan itu seberat batu.\nPanel kilas balik 1998: lorong penuh asap, pintu kelas dipalang dari luar.\nDi papan tulis, tulisan tangan berubah: \"KAMI TIDAK DIABSEN WAKTU ITU.\"\nTia mengambil kapur dan menulis balik: \"SEKARANG KALIAN DIABSEN. SEMUA 38.\"\nSatu per satu nama di papan memudar, berganti centang.\nLampu lorong menyala untuk pertama kalinya dalam puluhan tahun.",
+     "isPremium": false,
+     "priceKakoin": 0
+    },
+    {
+     "chapterIndex": 4,
+     "title": "Lorong yang Dibuka Kembali",
+     "body": "Pagi; empat anggota klub ditemukan tertidur di halaman belakang, kamera masih merekam.\nRekaman akhir berisi satu bingkai: 38 anak berbaris rapi menghadap kamera.\nKepala sekolah membuka arsip lama dan menemukan satu kelas yang memang tak pernah tercatat.\nUpacara kecil digelar; papan nama kelas 1-D dipasang di dinding bersama 38 nama.\nLorong dibersihkan, tembok dicat, dan jalur itu resmi dibuka kembali.\nPanel terakhir: di ujung lorong yang kini terang, satu kapur baru tergeletak di atas ambang jendela.",
+     "isPremium": true,
+     "priceKakoin": 15
+    }
+   ]
+  },
+  {
+   "id": "k2",
+   "title": "Kedai Mie Dimensi",
+   "author": "ScriptSmiths Komik",
+   "type": "KOMIK",
+   "genre": "COMEDY",
+   "tagline": "Buka 24 jam, 7 dimensi, 1 bumbu.",
+   "synopsis": "Pak Domo hanya ingin menjalankan kedai mie kecilnya dengan tenang. Sayangnya, di bawah meja nomor tiga ada lubang kecil berpendar bertuliskan 'pintu masuk', dan pelanggan pertama hari itu adalah dirinya sendiri — versi lima menit lebih muda, yang memesan mie tanpa sawi.",
+   "rating": 4.7,
+   "readerCount": 189300,
+   "releaseOrder": 6,
+   "coverSeed": 3,
+   "isFeatured": false,
+   "ownerId": null,
+   "createdAt": 0,
+   "chapters": [
+    {
+     "chapterIndex": 1,
+     "title": "Pelanggan Pertama",
+     "body": "Kedai mie kecil di pinggir jalan dengan spanduk miring: \"MIE DIMENSI — buka 24 jam, kadang 25\".\nPak Domo, pemilik kedai, mengaduk kuah sambil menonton TV rusak yang hanya menampilkan garis.\nPelanggan pertama masuk: dirinya sendiri, lima menit lebih muda, memesan mie yang sama.\nDua Pak Domo saling pandang. Yang satu berkata, \"Jangan taruh sawi, nanti kacau.\"\nPanel lebar: pintu kedai terbuka terus-menerus, dua belas Pak Domo mengantre.\nPak Domo asli menulis papan baru: \"SATU ORANG SATU DIMENSI. DILARANG ANTRE DUA KALI.\"",
+     "isPremium": false,
+     "priceKakoin": 0
+    },
+    {
+     "chapterIndex": 2,
+     "title": "Meja Nomor Tiga",
+     "body": "Pagi. Antrean normal, tapi mangkuk di meja nomor 3 selalu kosong sendiri.\nPak Domo memasang kamera dari HP tua untuk mengintai.\nRekaman: tangan berbulu muncul dari bawah meja, mengambil mie, menghilang.\nPak Domo mengangkat kain meja. Di bawahnya ada lubang kecil berpendar dengan satu tulisan: \"pintu masuk\".\nSeekor kucing dimensi lain keluar, memakai celemek kedai mie saingan.\nPak Domo menunjuk papan: \"Dilarang antre dua kali.\" Kucing itu menunjuk papannya sendiri: \"Saya bukan antre, saya dinas.\"",
+     "isPremium": false,
+     "priceKakoin": 0
+    },
+    {
+     "chapterIndex": 3,
+     "title": "Lomba Masak Dimensi Tujuh",
+     "body": "Kedai saingan di dimensi tujuh: identik, tapi semua terbalik dan kuahnya bening.\nPak Domo masuk membawa panci bumbu rahasianya, disambut oleh dirinya versi berkumis.\nLomba masak dadakan. Juri: tiga pelanggan dari tiga dimensi, salah satunya tidak punya mulut.\nPanel detail: kuah Pak Domo mengeluarkan uap berbentuk burung kecil.\nJuri tanpa mulut menang suara karena dia yang paling jujur: dia mencium, bukan mencicip.\nHasil: seri. Keduanya sepakat menukar bumbu dan menutup lubang dimensi di jam sibuk.",
+     "isPremium": false,
+     "priceKakoin": 0
+    },
+    {
+     "chapterIndex": 4,
+     "title": "Satu Bumbu",
+     "body": "Sebulan kemudian: kedai Pak Domo punya papan menu dua kolom — \"versi sini\" dan \"versi sana\".\nAntrean mengular; separuh pelanggan punya wajah yang mirip satu sama lain.\nKucing berdinas sekarang jadi kasir, memakai rompi dan tampak sangat berwibawa.\nPak Domo memasang spanduk baru: \"MIE DIMENSI — buka 24 jam, 7 dimensi, 1 bumbu.\"\nPanel malam: lubang di bawah meja nomor 3 berpendar pelan; stiker kecil menempel di sampingnya, \"tutup pukul 22.00\".\nPanel terakhir: Pak Domo duduk sendiri, makan mie buatannya sendiri, dan akhirnya menaruh sawi.",
+     "isPremium": true,
+     "priceKakoin": 15
+    }
+   ]
+  },
+  {
+   "id": "k1",
+   "title": "Garuda Senja",
+   "author": "Studio Lintang",
+   "type": "KOMIK",
+   "genre": "ACTION",
+   "tagline": "Satu peti, satu rangka sayap, satu kurir paket.",
+   "synopsis": "Jingga, kurir paket berumur sembilan belas tahun, berhenti sepedanya karena melihat isi sebuah peti bergerak. Yang ada di dalamnya bukan barang, melainkan rangka sayap logam yang masih berdenyut — dan tiga orang berjaket abu yang sangat ingin mengambilnya kembali.",
+   "rating": 4.8,
+   "readerCount": 221700,
+   "releaseOrder": 7,
+   "coverSeed": 2,
+   "isFeatured": true,
+   "ownerId": null,
+   "createdAt": 0,
+   "chapters": [
+    {
+     "chapterIndex": 1,
+     "title": "Peti di Gang Sempit",
+     "body": "Kota Nusabaru dari udara saat matahari terbenam; satu siluet bersayap melintas di antara menara.\nDi gang bawah, tiga orang berjaket abu membongkar peti bertanda sayap patah.\nJingga, kurir paket berumur 19 tahun, berhenti sepeda karena melihat isi peti bergerak.\nPeti terbuka. Yang di dalamnya bukan barang, melainkan rangka sayap logam yang masih berdenyut.\nJaket abu menoleh. \"Anak itu lihat.\" Jingga menjatuhkan paketnya.\nJingga memeluk rangka sayap itu dan berlari masuk ke terowongan kereta tua.",
+     "isPremium": false,
+     "priceKakoin": 0
+    },
+    {
+     "chapterIndex": 2,
+     "title": "Protokol Garuda",
+     "body": "Terowongan gelap; hanya rangka sayap yang bercahaya biru redup.\nRangka itu menempel sendiri ke punggung Jingga. Ia berteriak, bukan karena sakit, tapi karena hangat.\nKilas balik satu panel: ayah Jingga, teknisi penerbangan, berdiri di depan hanggar yang terbakar.\nSuara dari rangka sayap: \"Protokol Garuda. Penerus terdeteksi.\"\nJingga mencoba berdiri, sayap terbuka sebagian, menghantam dinding terowongan.\nDari ujung terowongan, tiga lampu sorot menyala serentak.",
+     "isPremium": false,
+     "priceKakoin": 0
+    },
+    {
+     "chapterIndex": 3,
+     "title": "Senja Pertama",
+     "body": "Pengejaran: Jingga berlari di atas rel, sayap setengah terbuka menyeret percikan api.\nJaket abu melepas drone penjerat; jaring listrik melesat.\nJingga menunduk, melompat, lalu untuk pertama kalinya benar-benar terbang — canggung, zig-zag.\nPanel lebar: Jingga menembus keluar terowongan, langit senja terbuka penuh di hadapannya.\nDi bawah, warga kota menengadah; seorang anak kecil menunjuk sambil berteriak \"Garuda!\"\nPemimpin jaket abu melepas helmnya. Wajahnya mirip ayah Jingga, hanya lebih tua dan berbekas luka.",
+     "isPremium": false,
+     "priceKakoin": 0
+    },
+    {
+     "chapterIndex": 4,
+     "title": "Kartu Akses",
+     "body": "Atap gedung arsip penerbangan. Dua siluet berdiri berhadapan dalam angin kencang.\n\"Sayap itu milik kakakmu, bukan milikmu,\" kata pria berbekas luka.\nJingga mengepalkan tangan. \"Kalau begitu antar aku ke tempat dia jatuh.\"\nPanel kilas balik: dua anak kecil membuat pesawat kertas di halaman hanggar.\nPria itu menurunkan senjatanya dan melempar satu kartu akses ke lantai atap.\nPanel terakhir: Jingga terbang menjauh dengan kartu di tangan; di kejauhan, hanggar lama menyala satu lampu.",
+     "isPremium": true,
+     "priceKakoin": 15
+    }
+   ]
+  },
+  {
+   "id": "n7",
+   "title": "Tuan Kucing dan Tetangga Barunya",
+   "author": "Fajar Alsyad",
+   "type": "NOVEL",
+   "genre": "COMEDY",
+   "tagline": "Kenyamanan dulu, politik kemudian.",
+   "synopsis": "Di Gang Mawar Nomor 4, kuasa tertinggi dipegang seekor kucing oranye bernama Tuan Baskoro. Semuanya berjalan rapi selama enam tahun sampai rumah nomor 6 terjual kepada seorang pria berkemeja rapi yang memasang jaring kawat dua meter — dan lupa memperhitungkan jalur atap.",
+   "rating": 4.9,
+   "readerCount": 198200,
+   "releaseOrder": 8,
+   "coverSeed": 3,
+   "isFeatured": false,
+   "ownerId": null,
+   "createdAt": 0,
+   "chapters": [
+    {
+     "chapterIndex": 1,
+     "title": "Kuasa Tertinggi Gang Mawar",
+     "body": "Di Gang Mawar Nomor 4, yang memegang kuasa tertinggi bukan pemilik rumah,\nmelainkan seekor kucing oranye bernama Tuan Baskoro. Begitu panggilannya,\nlengkap dengan \"Tuan\", karena menurut seluruh penghuni gang itu, memanggilnya\n\"Pus\" akan dibalas dengan penolakan total selama tiga hari.\n\nTuan Baskoro punya jadwal. Pukul enam pagi menagih sarapan di rumah Bu Sri,\npukul sepuluh tidur di kap mobil Pak Hendra yang masih hangat, pukul tiga sore\nmengawasi lapangan dari atas tembok, dan pukul tujuh malam memilih satu rumah\nuntuk ditiduri secara acak — keputusan yang, menurut warga, didasarkan pada\nkualitas sofa.\n\nSemuanya berjalan rapi selama enam tahun, sampai rumah nomor 6 yang lama kosong\nakhirnya terjual kepada seorang pria berkemeja rapi bernama Ardi, yang pada hari\npertama memasang dua benda sekaligus: papan \"Dilarang Masuk\" dan jaring kawat\nsetinggi dua meter.\n\nPukul tujuh malam, Tuan Baskoro berdiri di depan jaring itu. Ia tidak mengeong.\nIa hanya duduk, menatap jaring, lalu menatap Ardi lewat jendela, dengan tatapan\nyang menurut Bu Sri \"mirip orang menghitung kerugian\".",
+     "isPremium": false,
+     "priceKakoin": 0
+    },
+    {
+     "chapterIndex": 2,
+     "title": "Jaring Kawat Dua Meter",
+     "body": "Minggu pertama, Ardi menang. Jaring bertahan, kebunnya rapi, dan kemejanya tetap\nbebas bulu. Ia bahkan memasang pengusir hewan ultrasonik yang dibelinya dari toko\ndaring, lengkap dengan ulasan lima bintang.\n\nMinggu kedua, alat itu ditemukan di tengah gang, dalam keadaan masih menyala,\ndengan satu bekas gigitan pada kabelnya. Tidak ada yang mengaku melihat apa pun.\nTuan Baskoro tidur di kap mobil Pak Hendra seperti biasa, dengan wajah paling\ntidak bersalah yang bisa dicapai oleh seekor kucing.\n\nMinggu ketiga, Ardi mulai menemukan hal-hal kecil di terasnya setiap pagi:\nsatu sandal jepit kiri, satu tutup botol, satu bungkus plastik, dan — pada hari\nKamis — satu ekor tokek mainan yang jelas-jelas milik anak Bu Sri.\n\n\"Itu namanya hadiah,\" jelas Bu Sri sambil menahan tawa ketika Ardi datang mengadu.\n\"Kucing cuma kasih hadiah ke orang yang dia anggap keluarga, Mas.\" Ardi berdiri\ndi depan pintu dengan sandal jepit kiri di tangan, berusaha mencari argumen,\ndan untuk pertama kalinya dalam tiga minggu, tidak menemukan satu pun.",
+     "isPremium": false,
+     "priceKakoin": 0
+    },
+    {
+     "chapterIndex": 3,
+     "title": "Jalur Atap",
+     "body": "Perang dingin itu berakhir pada malam hujan deras di akhir bulan, ketika listrik\ndi Gang Mawar mati selama empat jam dan Ardi mendengar suara mencurigakan dari\narah atap dapurnya.\n\nBersenjatakan lampu ponsel dan sapu, ia naik ke kursi, membuka tutup plafon,\ndan bertemu muka dengan Tuan Baskoro — yang sedang duduk di atas tiga anak kucing\nbasah di dalam kardus bekas mi instan milik Ardi sendiri.\n\nAda jeda panjang. Kucing itu tidak kabur. Ardi tidak memukul. Di luar, hujan\nmenghantam jaring kawat setinggi dua meter yang, ternyata, tidak berguna sama sekali\nterhadap jalur atap.\n\nPagi berikutnya, warga Gang Mawar menemukan dua hal baru di rumah nomor 6:\njaring kawat yang sudah dipotong rapi di satu sisi membentuk lubang seukuran kucing,\ndan kardus mi instan di teras dengan tulisan tangan yang agak kaku —\n\"Sementara. Sampai anak-anaknya bisa jalan.\"",
+     "isPremium": true,
+     "priceKakoin": 20
+    },
+    {
+     "chapterIndex": 4,
+     "title": "Notulen Rapat RT",
+     "body": "Tiga bulan kemudian, kardus itu sudah diganti keranjang anyaman, dan papan\n\"Dilarang Masuk\" di pagar rumah nomor 6 masih ada — tetapi di bawahnya ditempel\nkertas laminating dengan tulisan: \"Kecuali Tuan Baskoro dan keturunannya.\"\n\nArdi, yang dulu berkemeja rapi bebas bulu, sekarang datang ke rapat RT dengan\nsatu lembar proposal berjudul \"Pengadaan Rumah Kucing Bersama Gang Mawar\",\nlengkap dengan rincian biaya, pembagian jadwal pakan, dan satu bagian anggaran\nyang diperdebatkan paling lama: dana obat cacing.\n\nPak Hendra, yang kap mobilnya selama enam tahun jadi tempat tidur umum,\nmenyetujui proposal itu dengan satu syarat yang dicatat dalam notulen: rumah kucing\ntidak boleh dibangun di dekat mobilnya, karena menurut pengalamannya,\n\"yang satu ini pindah kalau ada yang lebih hangat, bukan kalau ada yang lebih bagus.\"\n\nTuan Baskoro sendiri tidak hadir dalam rapat. Pada jam itu ia sedang tidur di kap\nmobil Pak Hendra, di atas mesin yang baru dimatikan, memegang teguh prinsip yang\ntelah ia jalankan selama enam tahun dan yang kini tertulis resmi di notulen\nrapat RT Gang Mawar: kenyamanan dulu, politik kemudian.",
+     "isPremium": true,
+     "priceKakoin": 20
+    }
+   ]
+  },
+  {
+   "id": "n6",
+   "title": "Kopi, Hujan, dan Skripsi",
+   "author": "Dinda Kurnia",
+   "type": "NOVEL",
+   "genre": "SLICE_OF_LIFE",
+   "tagline": "Kopinya pahit, wifinya lambat, bonnya menyelamatkan.",
+   "synopsis": "Di Kedai Sepuluh Menit ada dinding penuh bon kertas berisi target harian mahasiswa tingkat akhir. Aturannya tidak pernah ditulis, tetapi semua mematuhinya. Kisah hangat tentang skripsi yang hilang sebelas hari, laptop yang mati total, dan empat orang asing yang mengetik ulang bab tiga sampai pukul sebelas malam.",
+   "rating": 4.8,
+   "readerCount": 176500,
+   "releaseOrder": 9,
+   "coverSeed": 7,
+   "isFeatured": false,
+   "ownerId": null,
+   "createdAt": 0,
+   "chapters": [
+    {
+     "chapterIndex": 1,
+     "title": "Bon Pertama di Dinding",
+     "body": "Ada tiga hal yang bisa diandalkan di Kedai Sepuluh Menit: kopinya terlalu pahit,\nwifinya terlalu lambat, dan Bu Tatik selalu tahu siapa yang sedang menunda skripsi.\n\nPagi itu Kedai Sepuluh Menit menampung empat mahasiswa tingkat akhir, satu laptop\ndengan baterai 11 persen, dan hujan yang turun sejak pukul enam tanpa tanda-tanda\nakan berhenti. Gilang duduk di meja pojok, membuka berkas berjudul BAB_III_fix_fix_revisi5,\ndan menatapnya selama empat puluh menit tanpa mengetik satu huruf.\n\n\"Sudah ketemu dosennya?\" Bu Tatik meletakkan gelas tanpa diminta. Gilang menggeleng.\n\"Sudah empat kali ke ruangannya. Selalu rapat.\"\n\nBu Tatik mengangguk, lalu melakukan hal yang membuatnya legendaris di kalangan\nmahasiswa tingkat akhir. Ia mengambil kertas bon, menulis satu baris, dan menempelkannya\ndi dinding bersama belasan bon lain: \"Gilang — Bab III — hari ini, 500 kata.\"\n\"Kalau sampai tutup kedai belum kelar,\" katanya, \"besok kopinya saya naikkan dua ribu.\"",
+     "isPremium": false,
+     "priceKakoin": 0
+    },
+    {
+     "chapterIndex": 2,
+     "title": "Aturan yang Tidak Pernah Ditulis",
+     "body": "Dinding bon itu punya aturan yang tidak pernah ditulis. Siapa pun boleh menempel\ntarget, tetapi tidak boleh menempel target orang lain. Siapa pun boleh mencoret\ntarget yang sudah selesai, tetapi harus mentraktir satu gelas untuk meja terdekat.\n\nPada pukul satu siang, Mila menempel bonnya sendiri: \"Mila — hasil uji validitas —\nhari ini.\" Pada pukul dua, Rangga menempel: \"Rangga — kirim email ke pembimbing —\nhari ini, sungguhan.\" Dan pada pukul tiga, Gilang menyadari ada bon lama di sudut\ndinding yang sudah menguning, bertanggal delapan bulan lalu, dengan nama yang\ntidak ia kenal.\n\n\"Itu punya Mbak Sari,\" kata Bu Tatik ketika ditanya. \"Target terakhirnya: cetak\nnaskah final. Tidak pernah dicoret.\" Gilang bertanya apakah Mbak Sari gagal lulus.\nBu Tatik tertawa pendek. \"Lulus. Cum laude malah. Tapi dia minta bonnya jangan\ndicoret, biar jadi pengingat buat yang lain bahwa dia juga dulu di meja pojok itu\nselama tujuh bulan.\"\n\nSore itu Gilang menulis 640 kata. Bukan karena kopinya enak, tetapi karena untuk\npertama kalinya ia merasa sedang mengantre, bukan sedang tertinggal.",
+     "isPremium": false,
+     "priceKakoin": 0
+    },
+    {
+     "chapterIndex": 3,
+     "title": "Sebelas Hari yang Hilang",
+     "body": "Minggu kedua, hujan tetap turun dan dinding bon makin penuh. Mereka mulai saling tahu\nkebiasaan masing-masing: Mila tidak bisa bekerja tanpa headphone, Rangga mengetik\ndengan dua jari tapi paling cepat, dan Gilang selalu berdiri setiap tiga puluh menit\nuntuk memandangi hujan seolah menunggu izin dari langit.\n\nLalu datang hari ketika laptop Gilang mati total. Bukan baterai — motherboard.\nBerkas skripsinya ada di dalamnya, dan salinan terakhir di flashdisk bertanggal\nsebelas hari sebelumnya.\n\nYang terjadi selanjutnya, menurut Bu Tatik, adalah pemandangan paling aneh yang\npernah ia lihat di kedainya. Mila membuka laptopnya dan mendiktekan ulang catatan\nrapat bimbingan Gilang yang dulu ia bantu rapikan. Rangga menelepon temannya di\njurusan komputer untuk mencoba mengambil data dari cakram keras. Dan dua mahasiswa\nlain yang biasanya hanya numpang wifi ikut mengetik ulang dari lembar cetakan\nbab dua yang masih tersimpan di tas Gilang.\n\nMereka berhenti pukul sebelas malam. Yang berhasil diselamatkan 70 persen.\nGilang duduk menatap dinding bon, lalu menulis satu bon baru dengan tangan yang\nmasih gemetar: \"Gilang — mulai lagi dari bab III — besok, pagi.\"",
+     "isPremium": true,
+     "priceKakoin": 20
+    },
+    {
+     "chapterIndex": 4,
+     "title": "Mencoret Bon Sendiri",
+     "body": "Sidang Gilang jatuh pada hari pertama yang tidak hujan dalam dua bulan.\nIa berangkat memakai kemeja pinjaman Rangga, membawa naskah yang dijilid di tempat\nfotokopi sebelah kedai, dan mendapat satu gelas kopi gratis dari Bu Tatik dengan\nsatu syarat: ia harus kembali untuk mencoret bonnya sendiri.\n\nIa kembali pukul empat sore, berkeringat, dengan nilai yang tidak sempurna dan\nrevisi yang masih harus dikerjakan selama dua minggu. Kedai Sepuluh Menit menyambutnya\ndengan tepuk tangan yang jelek — tidak kompak, setengah malu, tapi tulus.\n\nGilang mencoret bonnya, lalu mentraktir meja terdekat sesuai aturan yang tidak\npernah ditulis itu. Sebelum pergi, ia menempelkan satu bon lagi di sudut dinding,\ndi sebelah bon milik Mbak Sari yang sudah menguning: \"Gilang — kembali ke sini\nsetiap Sabtu — sampai Mila dan Rangga coret bon mereka.\"\n\nDua bulan kemudian ada tiga bon yang tidak dicoret di dinding itu, dan tiga nama\nmahasiswa baru yang mulai duduk di meja pojok. Bu Tatik masih membuat kopi yang\nterlalu pahit, wifinya masih lambat, dan menurut semua yang pernah bertahan di sana,\nitulah dua alasan utama mengapa tidak ada yang pernah benar-benar sendirian\nmengerjakan skripsinya di Kedai Sepuluh Menit.",
+     "isPremium": true,
+     "priceKakoin": 20
+    }
+   ]
+  },
+  {
+   "id": "n5",
+   "title": "Kode Sunyi Kota Lama",
+   "author": "Yudha Pratama",
+   "type": "NOVEL",
+   "genre": "MYSTERY",
+   "tagline": "Dua puluh tujuh iklan baris yang digunting rapi.",
+   "synopsis": "Harun, pegawai arsip paling pendiam di Perpustakaan Kota Lama, membuka kotak K-77 dan menemukan dua puluh tujuh surat kabar tahun 1967 dengan satu iklan baris yang hilang di setiap edisi. Di tepi setiap potongan ada tinta pulpen: nomor urut, tulisan tangan seseorang yang jelas ingin dihitung ulang.",
+   "rating": 4.7,
+   "readerCount": 138700,
+   "releaseOrder": 10,
+   "coverSeed": 5,
+   "isFeatured": false,
+   "ownerId": null,
+   "createdAt": 0,
+   "chapters": [
+    {
+     "chapterIndex": 1,
+     "title": "Kotak K-77",
+     "body": "Perpustakaan Kota Lama tutup pukul delapan, tetapi lampu di ruang arsip lantai dua\nmenyala sampai sebelas. Petugas jaga tidak pernah mempersoalkannya karena yang menyala\nhanya satu lampu meja, dan yang duduk di bawahnya hanya satu orang: Harun, pegawai\narsip paling pendiam yang pernah dimiliki kota ini.\n\nPekerjaan Harun sederhana. Setiap surat kabar lama yang mulai lapuk harus ia pindai,\nberi kode, dan simpan. Tiga tahun ia melakukannya tanpa menemukan apa pun yang lebih\nmenarik daripada harga beras tahun 1961.\n\nSampai ia membuka kotak bernomor K-77, yang menurut buku induk seharusnya berisi\nedisi Januari sampai Maret 1967. Yang ada di dalamnya hanya satu bundel surat kabar\nlengkap dengan halaman iklan baris yang dipotong rapi dengan gunting.\n\nPada setiap edisi, satu iklan baris hilang. Dua puluh tujuh edisi, dua puluh tujuh\nlubang persegi kecil. Harun mengambil kaca pembesar, mendekat ke salah satu lubang,\ndan mendapati yang membuatnya tidak pulang sampai subuh: di sisi potongan ada tinta\npulpen, tulisan tangan seseorang, berupa satu angka urut.",
+     "isPremium": false,
+     "priceKakoin": 0
+    },
+    {
+     "chapterIndex": 2,
+     "title": "Angka yang Terlewat",
+     "body": "Angka-angka itu tidak urut sempurna. Ada yang terlewat: 4, 9, 13, 21. Harun mencatat\nsemuanya di buku tulis bergaris, lalu melakukan hal yang tidak diajarkan di pelatihan\nkearsipan mana pun — ia mencari edisi yang sama di arsip provinsi, di kota sebelah,\ndan di koleksi pribadi seorang kolektor tua bernama Pak Thio.\n\nPak Thio punya edisi yang masih utuh. Dan ketika Harun membandingkannya,\nisi iklan baris yang hilang itu ternyata membosankan: kehilangan sepeda,\nrumah dikontrakkan, lowongan juru tulis, kucing hilang warna belang tiga.\n\n\"Yang penting bukan isinya,\" kata Pak Thio, mengisap kreteknya. \"Yang penting siapa\nyang repot-repot menggunting dua puluh tujuh kali, lalu menomorinya. Orang tidak\nmelakukan itu untuk iseng. Orang melakukan itu supaya bisa dihitung ulang nanti.\"\n\nHarun pulang membawa salinan dua puluh tujuh iklan baris itu dan menyusunnya sesuai\nnomor di tepi potongan. Huruf pertama dari setiap baris pertama, dibaca berurutan,\nmembentuk sesuatu yang membuatnya duduk diam sepuluh menit penuh: nama sebuah jalan,\ndan dua angka yang tampak seperti nomor rumah.",
+     "isPremium": false,
+     "priceKakoin": 0
+    },
+    {
+     "chapterIndex": 3,
+     "title": "Jalan Kemuning Nomor 24",
+     "body": "Jalan Kemuning Nomor 24 sekarang berupa bengkel knalpot. Pemiliknya generasi ketiga,\ntidak tahu apa-apa, tetapi mengizinkan Harun melihat gudang belakang karena menurutnya\n\"bapak saya juga tidak pernah mau membongkar lemari besi itu\".\n\nLemari besi itu tidak dikunci. Yang ada di dalamnya hanya satu buku kas, dan satu\namplop cokelat berisi kliping iklan baris — nomor 4, 9, 13, dan 21: justru yang\nhilang dari urutan Harun.\n\nEmpat iklan itu berbunyi sama persis: kehilangan sepeda, warna hijau, hadiah bagi\nyang menemukan. Hanya tanggalnya berbeda, dan hanya nama pelapornya berbeda.\nEmpat nama, empat tanggal, satu bulan yang sama di tahun 1967.\n\nHarun membawa empat nama itu ke kantor catatan sipil dan menunggu tiga hari.\nJawabannya datang dalam bentuk empat lembar fotokopi yang dijepit bersama, dengan\nsatu kesamaan yang membuat tangannya dingin: keempat orang itu dinyatakan hilang\ndalam rentang dua minggu, dan tidak satu pun kasusnya pernah ditutup.",
+     "isPremium": true,
+     "priceKakoin": 20
+    },
+    {
+     "chapterIndex": 4,
+     "title": "Ekor Angka Tujuh",
+     "body": "Yang membuat Harun akhirnya mendatangi kantor polisi bukan keempat nama itu,\nmelainkan tulisan tangan di tepi potongan. Ia membandingkannya dengan buku induk\nperpustakaan — buku yang sejak 1965 ditulis oleh kepala arsip yang sama sampai\npensiun pada 1989.\n\nNamanya tercantum di halaman depan setiap buku induk: Wisnu Hardjo. Dan tulisan\nangka tujuhnya punya ekor melengkung yang khas, sama seperti yang ada di tepi\ndua puluh tujuh potongan iklan baris.\n\nWisnu Hardjo meninggal pada 2004. Tetapi di rumahnya, yang kini ditinggali anaknya,\nmasih ada satu ruang kerja yang dibiarkan utuh — lengkap dengan mesin tik,\ngunting kecil berkarat, dan satu kotak kayu berisi dua puluh tujuh kliping yang\ndisusun menurut nomor, serta satu buku catatan tipis.\n\nIsi buku catatan itu bukan pengakuan. Isinya daftar: tanggal, nama, dan satu kolom\nterakhir yang diisi dengan satu kata yang sama di setiap baris — \"dilaporkan\".\nDi halaman terakhir, dengan tinta yang jauh lebih baru, ada satu baris yang\nHarun baca berkali-kali sampai petugas mengetuk pintu: \"Saya menyimpan semuanya\nkarena suatu hari akan ada pegawai arsip yang cukup sabar untuk menghitungnya ulang.\"",
+     "isPremium": true,
+     "priceKakoin": 20
+    }
+   ]
+  },
+  {
+   "id": "n4",
+   "title": "Rumah Nomor Tiga Belas",
+   "author": "Bagas Narendra",
+   "type": "NOVEL",
+   "genre": "HORROR",
+   "tagline": "Dua belas rumah, satu papan nomor yang salah.",
+   "synopsis": "Perumahan Bukit Asri hanya punya dua belas rumah, tetapi di ujung jalan ada plat besi bertuliskan angka tiga belas yang menempel di tiang pagar miring. Niken tidak memedulikannya — sampai malam ketiga, pukul 02.13, ketika ketukan datang dari dinding yang tidak ada.",
+   "rating": 4.6,
+   "readerCount": 151300,
+   "releaseOrder": 11,
+   "coverSeed": 4,
+   "isFeatured": false,
+   "ownerId": null,
+   "createdAt": 0,
+   "chapters": [
+    {
+     "chapterIndex": 1,
+     "title": "Plat Besi di Tiang Miring",
+     "body": "Perumahan Bukit Asri punya dua belas rumah dan satu papan nomor yang salah.\nDi ujung jalan, menempel di tiang pagar yang sudah miring, ada plat besi bertuliskan\nangka tiga belas — padahal di belakangnya hanya ada tanah kosong ditumbuhi rumput gajah.\n\nNiken tidak memedulikannya saat pindah. Ia butuh rumah murah dekat kantor, dan rumah\nnomor sebelas memenuhi dua syarat itu. Yang ia pedulikan hanya satu hal aneh di hari\npertama: tukang pindahan menolak menurunkan barang setelah pukul enam sore, dan tidak\nmau menjelaskan alasannya selain, \"Nanti saja, Bu. Biar terang.\"\n\nMalam pertama berlalu tanpa apa-apa. Malam kedua juga. Pada malam ketiga, pukul 02.13,\nNiken terbangun karena suara ketukan — bukan di pintunya, melainkan di dinding sebelah,\ndari arah tanah kosong yang tidak punya dinding.\n\nIa menghitung ketukannya karena itu satu-satunya cara agar tangannya berhenti gemetar.\nTiga belas ketukan, berhenti, lalu tiga belas lagi. Esok paginya, tetangga depan rumah\nmenyapanya dengan pertanyaan yang tidak terdengar seperti sapaan: \"Tidur Ibu semalam\nnyaman? Biasanya minggu pertama paling berat.\"",
+     "isPremium": false,
+     "priceKakoin": 0
+    },
+    {
+     "chapterIndex": 2,
+     "title": "Cerita yang Tidak Pernah Diceritakan",
+     "body": "Pak Darno, ketua RT, bercerita dengan cara orang yang sudah mengulang cerita itu\nterlalu sering. Dulu rumah nomor tiga belas berdiri di tanah kosong itu. Pemiliknya\nseorang penjahit yang bekerja malam, dan jendela ruang kerjanya selalu menyala\nsampai subuh.\n\n\"Kebakaran?\" tanya Niken. Pak Darno menggeleng. \"Dibongkar. Satu hari penuh, dua belas\norang. Saya salah satunya.\" Ia berhenti, menuangkan air, dan melanjutkan dengan nada\nyang lebih pelan. \"Yang tidak pernah kami ceritakan ke pembeli baru: kami membongkarnya\nwaktu penjahit itu masih di dalam.\"\n\nNiken meletakkan gelasnya. Pak Darno tidak menatapnya. \"Waktu itu kami percaya dia\nyang bikin anak-anak di sini sakit. Satu kampung percaya. Dan ketika satu kampung\npercaya pada hal yang sama, tidak ada yang merasa sedang melakukan kesalahan.\"\n\nMalam itu ketukan datang lebih awal, pukul 23.13, dan kali ini disertai bunyi lain\nyang membuat Niken berdiri di tengah kamar dengan lampu menyala semua: suara mesin\njahit, pelan dan teratur, dari arah tanah yang kosong.",
+     "isPremium": false,
+     "priceKakoin": 0
+    },
+    {
+     "chapterIndex": 3,
+     "title": "Tiga Puluh Sentimeter di Bawah Tanah",
+     "body": "Niken bukan orang yang percaya. Itulah sebabnya ia melakukan hal paling bodoh yang\nbisa dilakukan seseorang di perumahan Bukit Asri: ia membawa lampu sorot, perekam suara,\ndan sekop ke tanah kosong itu pada pukul satu pagi.\n\nTanahnya gembur di satu titik, tepat di bawah plat nomor tiga belas. Tiga puluh\nsentimeter di bawah permukaan, sekopnya membentur sesuatu yang bukan batu: pedal besi\nmesin jahit, berkarat, dengan kain yang masih tersangkut di porosnya.\n\nPerekam suaranya menangkap ketukan itu dengan jelas — dan sesuatu lagi yang tidak\nNiken dengar di lokasi. Ketika ia memutar rekaman di rumah, di antara ketukan ada\nsuara perempuan yang mengucapkan deretan angka: sebelas, sembilan, tujuh, lima, tiga.\n\nSemua nomor rumah yang ganjil. Dan rumah nomor sebelas, tempat Niken tinggal,\ndisebut paling awal.",
+     "isPremium": true,
+     "priceKakoin": 20
+    },
+    {
+     "chapterIndex": 4,
+     "title": "Mengetuk Balik",
+     "body": "Niken tidak lari. Ia melakukan sesuatu yang, menurut Pak Darno keesokan harinya,\nbelum pernah dilakukan penghuni mana pun: ia mengetuk balik.\n\nTiga belas ketukan di dinding kamarnya, tepat pukul 02.13, lalu satu pertanyaan yang\nia ucapkan dengan suara paling tenang yang bisa ia kumpulkan. \"Bapak mau rumahnya\ndikembalikan, atau mau namanya dikembalikan?\"\n\nKetukan berhenti. Mesin jahit berhenti. Dan di atas meja ruang tamu, pagi itu,\nada selembar kain lap tua yang tidak pernah Niken miliki, terlipat rapi dengan sulaman\nsatu nama di sudutnya: Suryo Hadiwinata, Penjahit.\n\nPapan nomor tiga belas sekarang masih ada di tiang pagar yang miring, tetapi di bawahnya\nberdiri papan kayu kecil yang dibuat Niken bersama dua belas kepala keluarga Bukit Asri.\nIsinya hanya nama lengkap, pekerjaan, dan satu baris yang diperdebatkan selama dua malam\ndi pos ronda sebelum akhirnya disetujui: \"Pernah tinggal di sini, dan tidak pernah salah.\"\n\nSejak papan itu berdiri, tidak ada lagi ketukan. Tetapi setiap kali ada pembeli baru\ndatang melihat-lihat, Pak Darno selalu bercerita lebih dulu — lengkap, tanpa yang\ndisembunyikan — karena menurut Niken, hantu yang paling lama tinggal di sebuah perumahan\nbukan orang mati, melainkan cerita yang tidak pernah diselesaikan.",
+     "isPremium": true,
+     "priceKakoin": 20
+    }
+   ]
+  },
+  {
+   "id": "n3",
+   "title": "Kelas Terakhir Pak Wiryo",
+   "author": "Maria Ratri",
+   "type": "NOVEL",
+   "genre": "DRAMA",
+   "tagline": "Seribu empat ratus pertemuan yang tidak pernah tercatat.",
+   "synopsis": "Tiga puluh satu tahun Pak Wiryo mengajar matematika di ruang 9C tanpa sekali pun menaikkan suara. Ketika surat efisiensi datang dan namanya ada di nomor satu, dua puluh delapan muridnya melakukan satu hal yang tidak diajarkan di pelajaran mana pun: mengumpulkan bukti.",
+   "rating": 4.9,
+   "readerCount": 203100,
+   "releaseOrder": 12,
+   "coverSeed": 6,
+   "isFeatured": true,
+   "ownerId": null,
+   "createdAt": 0,
+   "chapters": [
+    {
+     "chapterIndex": 1,
+     "title": "Surat Tipis di Papan Pengumuman",
+     "body": "SMP Negeri Tiga Kalijaran punya satu ruang kelas yang lantainya selalu dingin, bahkan di\nbulan paling kering. Ruang itu bernomor 9C, dan selama tiga puluh satu tahun Pak Wiryo\nmengajar matematika di dalamnya tanpa sekali pun menaikkan suara.\n\nTahun ini berbeda. Di papan pengumuman guru tertempel surat tipis berisi satu kata yang\nmembuat ruang guru mendadak sunyi setiap kali dibacakan: efisiensi. Tiga guru akan\ndipensiunkan lebih awal, dan nama Pak Wiryo ada di nomor satu karena usianya paling tua.\n\nYang pertama tahu bukan para guru, melainkan Ratna, murid 9C yang bertugas menempel\npengumuman. Ia membaca surat itu dua kali, melipatnya kembali seperti semula, lalu\nduduk di bangku paling depan sepanjang jam istirahat tanpa makan.\n\nSore itu Pak Wiryo masuk kelas, menulis satu soal di papan, dan berkata seperti biasa,\n\"Kerjakan dengan caramu sendiri, bukan caraku.\" Ratna menatap punggung guru itu dan\nmenyadari sesuatu yang membuat matanya panas: kapur di tangan Pak Wiryo bergetar halus,\ndan itu bukan karena usia.",
+     "isPremium": false,
+     "priceKakoin": 0
+    },
+    {
+     "chapterIndex": 2,
+     "title": "Dua Puluh Delapan Tanda Tangan",
+     "body": "Rencana murid-murid 9C sederhana dan, seperti semua rencana murid SMP, agak keliru.\nMereka ingin membuat petisi. Dua puluh delapan tanda tangan, satu lembar folio,\ndan satu kalimat pembuka yang ditulis ulang sebelas kali karena selalu terdengar\nseperti ancaman.\n\nBu Ida, guru Bahasa Indonesia, menemukan draf itu terselip di buku absen. Ia tidak\nmemarahi siapa pun. Ia hanya duduk, membaca, lalu berkata pelan, \"Kalimat kalian benar.\nTapi yang kalian kirim ke dinas bukan perasaan, melainkan bukti. Punya bukti apa kalian?\"\n\nPertanyaan itu mengubah arah segalanya. Selama dua minggu, 9C berubah menjadi ruang\narsip: nilai-nilai angkatan lama dikumpulkan, alumni dihubungi lewat telepon wartel\ntetangga, dan satu buku tulis penuh dengan catatan tentang murid-murid yang pernah\nhampir berhenti sekolah lalu bertahan karena diajari ulang setiap Sabtu pagi tanpa bayaran.\n\nRatna menghitung ulang di rumah, dengan tangan yang gemetar bukan karena takut:\nselama tiga puluh satu tahun, Sabtu pagi itu berarti lebih dari seribu empat ratus\npertemuan yang tidak pernah tercatat di daftar hadir mana pun.",
+     "isPremium": false,
+     "priceKakoin": 0
+    },
+    {
+     "chapterIndex": 3,
+     "title": "Koridor yang Dingin",
+     "body": "Rapat dinas digelar di ruang aula, dan murid tidak diizinkan masuk. Maka 9C melakukan\nsatu-satunya hal yang bisa mereka lakukan: duduk rapi di koridor, membawa buku tulis\nberisi hitungan Ratna, dan menunggu.\n\nPak Wiryo keluar lebih awal dari yang diperkirakan. Ia melihat dua puluh delapan\nmuridnya duduk di lantai dingin, dan untuk pertama kalinya dalam tiga puluh satu tahun,\nsuaranya naik. \"Siapa yang menyuruh kalian menunggu di sini?\"\n\n\"Bapak,\" jawab Ratna. \"Bapak yang mengajari kami mengerjakan dengan cara sendiri.\"\n\nKepala sekolah keluar di belakangnya, membawa buku tulis itu di tangan. Ia tidak\nmenjanjikan apa pun. Ia hanya bertanya kepada Pak Wiryo satu hal yang membuat koridor\nmakin sunyi: \"Kenapa tidak pernah Bapak laporkan kelas Sabtu itu selama ini?\"\nDan Pak Wiryo menjawab dengan nada yang biasa ia pakai untuk membahas sudut siku-siku,\n\"Karena kalau dilaporkan, nanti dihitung. Kalau dihitung, nanti ada yang merasa\ntidak sanggup membayar. Padahal anak-anak itu tetap perlu diajar.\"",
+     "isPremium": true,
+     "priceKakoin": 20
+    },
+    {
+     "chapterIndex": 4,
+     "title": "Soal yang Tidak Ada Jawabannya",
+     "body": "Surat kedua datang enam minggu kemudian, lebih tebal dari yang pertama. Isinya bukan\npembatalan pensiun — usia tetap usia, dan aturan tetap aturan — melainkan sesuatu yang\ntidak pernah diminta siapa pun: kelas Sabtu pagi resmi masuk program sekolah,\ndengan dua guru muda sebagai pendamping, dan Pak Wiryo sebagai pembimbingnya.\n\nHari terakhir Pak Wiryo mengajar 9C jatuh pada Jumat yang mendung. Ia menulis satu soal\ndi papan, seperti biasa, lalu meletakkan kapur dan tidak menulis apa-apa lagi.\n\"Soal ini tidak ada jawabannya,\" katanya. \"Saya cuma ingin kalian tahu, tidak semua\nyang tidak ada jawabannya berarti tidak layak dikerjakan.\"\n\nRatna menyimpan buku tulis berisi hitungan itu sampai lulus, lalu sampai kuliah,\nlalu sampai ia sendiri berdiri di depan kelas lain. Di halaman terakhirnya ada satu\ncatatan yang ia tambahkan bertahun-tahun kemudian, dengan tinta yang berbeda:\nseribu empat ratus pertemuan, dua puluh delapan tanda tangan, satu lantai koridor\nyang dingin, dan satu guru yang tidak pernah menaikkan suara kecuali untuk melarang\nmuridnya duduk di lantai.\n\nRuang 9C sekarang berlantai keramik baru dan tidak lagi dingin. Tetapi setiap Sabtu pagi\nruangan itu penuh, dan itu, menurut Ratna, adalah satu-satunya bukti yang pernah\nbenar-benar dibutuhkan.",
+     "isPremium": true,
+     "priceKakoin": 20
+    }
+   ]
+  },
+  {
+   "id": "n2",
+   "title": "Penjaga Gerbang Arunika",
+   "author": "Raka Danuarta",
+   "type": "NOVEL",
+   "genre": "FANTASY",
+   "tagline": "Jangan sentuh batu berukir di tengah ladang.",
+   "synopsis": "Setiap anak di Desa Watu Garing diajari satu hal sebelum belajar membaca: jangan pernah menyentuh batu berukir di tengah ladang. Arka mematuhinya selama sembilan belas tahun — sampai kabut datang dari arah yang salah dan seekor rusa berjalan masuk ke dalam batu itu seperti masuk ke dalam air.",
+   "rating": 4.7,
+   "readerCount": 164900,
+   "releaseOrder": 13,
+   "coverSeed": 1,
+   "isFeatured": true,
+   "ownerId": null,
+   "createdAt": 0,
+   "chapters": [
+    {
+     "chapterIndex": 1,
+     "title": "Batu Berukir di Tengah Ladang",
+     "body": "Di Desa Watu Garing, setiap anak diajari satu hal sebelum belajar membaca: jangan pernah\nmenyentuh batu berukir di tengah ladang. Batu itu lebih tinggi dari kerbau, berlumut di\nsisi utara, dan ukirannya membentuk lingkaran yang tidak pernah selesai.\n\nSembilan belas tahun Arka mematuhi aturan itu. Sampai sore ketika kabut datang dari arah\nyang salah — dari timur, melawan angin — dan seekor rusa berjalan masuk ke dalam batu\nseperti masuk ke dalam air.\n\nArka berdiri di pinggir ladang dengan cangkul masih di tangan, menghitung sampai sepuluh,\nlalu berjalan mendekat. Permukaan batu terasa hangat, dan di bawah telapak tangannya\nukiran itu bergerak pelan, menyusun diri menjadi lingkaran yang akhirnya menutup.\n\nSuara yang keluar dari dalam batu bukan suara manusia, dan bukan pula suara binatang.\n\"Akhirnya,\" katanya, dalam bahasa yang Arka tidak pernah pelajari tetapi mengerti\nsepenuhnya. \"Penjaga gerbang yang lama sudah tujuh puluh tahun menunggu digantikan.\"",
+     "isPremium": false,
+     "priceKakoin": 0
+    },
+    {
+     "chapterIndex": 2,
+     "title": "Langit Dua Warna",
+     "body": "Dunia di balik batu bernama Arunika, dan hal pertama yang Arka pelajari di sana adalah\nbahwa langitnya punya dua warna sekaligus: biru di bagian yang masih dijaga, dan kelabu\nberdebu di bagian yang gerbangnya sudah mati.\n\nPenjaga lama bernama Nyai Rumbi, seorang perempuan tua bertubuh kecil dengan mata yang\nmemantulkan cahaya seperti kaca. Ia menjelaskan tugas itu dengan sangat singkat, seolah\ntakut Arka berubah pikiran: menjaga agar yang di sana tetap di sana, dan yang di sini\ntetap di sini.\n\n\"Lalu rusa tadi?\" tanya Arka. Nyai Rumbi menggeleng. \"Itu bukan rusa. Itu Pemanggil —\npenjaga yang gagal, berubah bentuk, lalu dikirim mencari pengganti. Setiap tujuh puluh\ntahun ia mencari orang yang cukup penasaran untuk menyentuh batu.\"\n\nArka menatap tangannya, yang kini berkerut halus di ujung jari seperti tangan orang\nyang jauh lebih tua. \"Berapa lama aku di sini?\" Nyai Rumbi menghitung dengan tenang.\n\"Di desamu, sejak kamu menyentuh batu, baru tiga helaan napas. Di sini, dua hari.\nItulah kenapa penjaga tidak pernah bisa pulang terlalu sering.\"",
+     "isPremium": false,
+     "priceKakoin": 0
+    },
+    {
+     "chapterIndex": 3,
+     "title": "Tujuh Benih Cahaya",
+     "body": "Gerbang pertama yang harus Arka perbaiki ada di Lembah Sepi, tempat tanah kehilangan warna\ndan burung-burung kehilangan suara. Nyai Rumbi memberinya satu kantong benih cahaya dan\nsatu peringatan: jangan menanam lebih dari tujuh, karena cahaya menarik hal-hal yang\nlapar akan cahaya.\n\nArka menanam enam, dan hampir menanam yang ketujuh ketika tanah di depannya naik seperti\npunggung binatang yang bangun dari tidur panjang. Dari balik gundukan muncul sesuatu\nyang berjalan dengan terlalu banyak sendi, dan di dahinya ada ukiran lingkaran yang\ntidak selesai — sama seperti batu di ladang.\n\n\"Penjaga,\" katanya, menirukan suara Nyai Rumbi dengan sempurna. \"Aku juga pernah\nmemegang kantong itu.\"\n\nArka tidak melawan. Ia justru menanam benih ketujuh tepat di antara mereka, dan cahaya\nyang meledak dari tanah membuat makhluk itu mundur sambil memekik. Dalam pekikan itu\nArka mendengar sesuatu yang membuat dadanya dingin: suara ibunya, yang hilang di ladang\nketika Arka masih berumur lima tahun.",
+     "isPremium": true,
+     "priceKakoin": 20
+    },
+    {
+     "chapterIndex": 4,
+     "title": "Nama di Baris Keempat",
+     "body": "Nyai Rumbi tidak membantah ketika Arka menuntut penjelasan. Ia hanya mengajak anak muda\nitu ke ruang paling dalam di balik gerbang, tempat dinding dipenuhi ukiran lingkaran\nyang tidak selesai, masing-masing dengan satu nama di bawahnya.\n\nArka menemukan nama ibunya di baris keempat dari bawah. \"Ibumu penjaga sebelum aku,\"\nkata Nyai Rumbi. \"Ia memilih menutup gerbang dari dalam supaya desamu tidak dimasuki.\nHarganya adalah ia tidak bisa keluar lagi.\"\n\n\"Dan rusa itu?\" Nyai Rumbi diam cukup lama. \"Pemanggil memakai bentuk yang paling\ndipercaya orang yang dicarinya. Ibumu dulu memelihara rusa di belakang rumah, bukan?\"\n\nArka berjalan keluar, memandang langit Arunika yang separuh biru separuh kelabu, dan\nuntuk pertama kalinya mengerti kenapa penjaga lama selalu bermata seperti kaca: karena\nmereka melihat dua dunia sekaligus, dan tidak bisa sepenuhnya tinggal di salah satunya.\nIa mengangkat tangan ke arah ukiran di dinding, menyisakan satu lingkaran kosong,\nlalu menuliskan namanya sendiri di bawahnya.",
+     "isPremium": true,
+     "priceKakoin": 20
+    }
+   ]
+  },
+  {
+   "id": "n1",
+   "title": "Senja di Ujung Tangga",
+   "author": "Anindya Prameswari",
+   "type": "NOVEL",
+   "genre": "ROMANCE",
+   "tagline": "Dua orang, satu undakan tangga, dan senja yang jujur.",
+   "synopsis": "Lira selalu duduk di tangga darurat gedung Fakultas Teknik setiap pukul lima sore — satu-satunya tempat ia bisa menangis tanpa ditanya. Sampai suatu hari undakan favoritnya sudah terisi seorang mahasiswa yang sedang menggambar menara air. Sebuah kisah tentang nama baik yang pernah dicabut, permintaan maaf yang datang terlambat, dan gambar teknik yang ternyata bisa jadi surat cinta.",
+   "rating": 4.8,
+   "readerCount": 182400,
+   "releaseOrder": 14,
+   "coverSeed": 0,
+   "isFeatured": true,
+   "ownerId": null,
+   "createdAt": 0,
+   "chapters": [
+    {
+     "chapterIndex": 1,
+     "title": "Undakan Ketiga dari Atas",
+     "body": "Tangga darurat di sisi barat gedung Fakultas Teknik selalu sepi pada pukul lima sore.\nItulah alasan Lira memilihnya. Di sana ia bisa duduk di undakan ketiga dari atas,\nmenyandarkan punggung ke dinding yang masih hangat, dan membiarkan matahari memerah\npelan-pelan di balik menara air kampus tanpa seseorang bertanya kenapa matanya sembap.\n\nHari itu undakan ketiga sudah terisi. Seorang lelaki berkemeja kotak-kotak duduk di sana,\nmemangku papan gambar, dan menatap kertasnya dengan dahi yang bergaris-garis seperti orang\nsedang berdebat dengan dirinya sendiri. Lira berdiri kaku di ujung tangga, menimbang antara\npergi atau mengklaim haknya atas undakan itu.\n\n\"Kalau mau lewat, silakan,\" kata lelaki itu tanpa menoleh. \"Tapi kalau mau duduk, ya sudah,\nduduk saja. Tangga ini milik negara.\"\n\nLira duduk, dua undakan di bawahnya, dan selama dua puluh menit mereka tidak berbicara.\nYang terdengar hanya gesekan pensil di kertas dan derit pintu besi di lantai bawah.\nKetika langit berubah oranye penuh, lelaki itu memutar papan gambarnya dan memperlihatkan\nsketsa menara air dengan garis-garis senja yang tegas.\n\n\"Namaku Jati,\" katanya. \"Aku ke sini setiap sore karena cahayanya jujur. Tidak dibuat-buat\nseperti lampu studio.\" Lira memandang sketsa itu lebih lama dari yang ia rencanakan,\nlalu menyadari sesuatu yang mengganggu: di sudut kertas, ada bayangan kecil seseorang yang\nduduk dua undakan di bawah. Gambar itu dibuat sebelum ia datang.",
+     "isPremium": false,
+     "priceKakoin": 0
+    },
+    {
+     "chapterIndex": 2,
+     "title": "Benda yang Ditinggalkan di Tangga",
+     "body": "Sejak sore itu, tangga darurat berubah fungsi. Bukan lagi tempat Lira bersembunyi,\nmelainkan tempat dua orang bergantian menaruh benda. Hari Senin Jati meninggalkan sketsa\nmenara air di bawah batu kecil. Hari Rabu Lira menukarnya dengan secarik kertas berisi\nhitungan beban rangka jembatan, lengkap dengan catatan kecil: \"menaramu akan roboh kalau\ntiangnya segitu\".\n\nHari Jumat, sketsa baru muncul: menara air yang sama, tetapi tiangnya dibuat lebih tebal,\ndengan tulisan di pinggir, \"sudah kuperbaiki, insinyur\". Lira tertawa sendiri di tangga,\nsuara yang terasa asing di telinganya sendiri karena sudah berbulan-bulan ia tidak\nmelakukannya.\n\nYang Lira tidak ceritakan kepada siapa pun adalah alasan ia mulai menghindari ruang\ngambar: tiga bulan lalu, tugas besarnya dinilai ulang karena ada yang menuduhnya menjiplak.\nNama baiknya pulih, tetapi kepercayaannya pada orang tidak. Sejak itu ia belajar bahwa\nlebih aman menjadi bayangan kecil di sudut kertas orang lain.\n\nSore itu Jati datang membawa dua gelas teh dan satu pertanyaan. \"Kamu Lira Mahanggi, kan?\nYang tugasnya dipermasalahkan semester lalu.\" Lira merasakan tehnya mendingin seketika.\n\"Aku salah satu asisten yang ikut menilai ulang,\" lanjut Jati. \"Dan aku ingin minta maaf\nkarena waktu itu aku diam saja.\"",
+     "isPremium": false,
+     "priceKakoin": 0
+    },
+    {
+     "chapterIndex": 3,
+     "title": "Meja Pojok Perpustakaan",
+     "body": "Permintaan maaf, ternyata, tidak selalu membuat keadaan lebih ringan. Selama seminggu\nLira tidak datang ke tangga. Ia kembali ke perpustakaan, duduk di meja paling pojok,\ndan mengerjakan revisi jembatannya sampai lampu dimatikan.\n\nJati tidak memaksa. Ia hanya menitipkan satu sketsa setiap hari di loker Lira: menara air\ndi hari berawan, menara air saat hujan, menara air dari sisi yang tidak pernah dilihat\norang karena harus memanjat pagar laboratorium. Di hari ketujuh, sketsanya berbeda —\nbukan menara, melainkan meja pojok perpustakaan dengan seseorang yang menunduk di baliknya.\n\nDi bawah gambar itu ada tulisan pendek: \"Aku tidak datang untuk minta dimaafkan.\nAku datang supaya kamu tahu ada yang menyaksikan kamu benar.\"\n\nHari Senin berikutnya, undakan ketiga dari atas kembali terisi dua orang. Kali ini\npapan gambar diletakkan di tengah, dan Lira meminjam pensil tanpa berkata apa-apa.\nMereka menggambar jembatan — bukan menara — dan untuk pertama kalinya Lira menandatangani\nsudut kertas dengan namanya sendiri, lengkap, tanpa takut dibaca siapa pun.",
+     "isPremium": true,
+     "priceKakoin": 20
+    },
+    {
+     "chapterIndex": 4,
+     "title": "Pameran dan Pintu Besi Terakhir",
+     "body": "Pameran karya mahasiswa digelar di aula lama, dan panitia memberi satu papan kosong untuk\nkategori bebas. Jati mengisinya dengan dua puluh sketsa senja; Lira menempelkan satu\nlembar gambar teknik di tengah-tengahnya, membuat orang-orang berhenti dan bertanya kenapa\nada hitungan beban di antara lukisan.\n\n\"Karena yang indah harus berdiri,\" jawab Lira pada seorang pengunjung, \"dan yang berdiri\nlayak dibuat indah.\" Jati, dari balik kerumunan, menatapnya dengan ekspresi yang lebih\nsulit digambar daripada seluruh senja yang pernah ia coba tuangkan ke kertas.\n\nSore itu mereka naik ke tangga darurat untuk terakhir kalinya sebelum gedung direnovasi.\nPintu besi akan diganti, undakan akan dilapis ulang, dan dinding yang hangat itu akan\ndicat putih bersih. Jati mengeluarkan sketsa paling awal — yang dibuat sebelum mereka\nberkenalan — dan menyerahkannya.\n\n\"Kenapa waktu itu kamu sudah menggambar aku padahal belum tahu aku akan datang?\" tanya\nLira. Jati mengangkat bahu, lalu tersenyum kecil. \"Karena kamu duduk di situ setiap sore\nselama empat bulan. Aku cuma belum punya alasan untuk menyapa.\" Senja turun penuh,\ndan untuk pertama kalinya Lira tidak merasa perlu bersembunyi dari cahayanya.",
+     "isPremium": true,
+     "priceKakoin": 20
+    }
+   ]
+  },
+  {
+   "id": "k-unggahan1",
+   "title": "Kereta Pukul Enam Dua Puluh",
+   "author": "Faizal Wiyatnodito",
+   "type": "NOVEL",
+   "genre": "SLICE_OF_LIFE",
+   "tagline": "Dua penulis, satu gerbong, dan jadwal kereta yang berubah.",
+   "synopsis": "Danu dan Ayu naik kereta yang sama setiap pagi tanpa pernah saling menyapa, sampai sebuah buku tulis terjatuh di perhentian keempat. Cerita tentang naskah yang tidak pernah selesai, kebiasaan kecil yang menjadi penyemangat, dan apa yang terjadi ketika jadwal kereta dihapus dari daftar perjalanan.",
+   "rating": 0.0,
+   "readerCount": 0,
+   "releaseOrder": 15,
+   "coverSeed": 7,
+   "isFeatured": false,
+   "ownerId": "u-faztik",
+   "createdAt": 1797389369170,
+   "chapters": [
+    {
+     "chapterIndex": 1,
+     "title": "Gerbong Ketiga, Pintu Sebelah Kiri",
+     "body": "Kereta pukul enam dua puluh selalu membawa dua jenis penumpang: mereka yang sudah terlambat\ndan mereka yang berpura-pura tidak. Danu termasuk jenis kedua. Ia berdiri di dekat pintu,\nmemeluk tas berisi laptop pinjaman kampus, dan menghitung tiang listrik supaya tidak\nmemikirkan presentasi yang belum selesai.\n\nDi seberangnya, seorang perempuan menuliskan sesuatu di buku tulis bergaris — bukan di\nponsel, bukan di tablet, tetapi di buku tulis murah yang sudutnya sudah melengkung.\nDanu menyadari satu hal yang membuatnya penasaran sepanjang perjalanan: perempuan itu\nmenulis dengan tangan kiri, dan setiap kali kereta berguncang, ia berhenti, menunggu\nguncangan itu lewat, lalu melanjutkan tulisannya dengan sabar.\n\nPada perhentian keempat, buku itu terjatuh. Danu mengambilnya, dan tanpa berniat membaca,\nmatanya menangkap satu baris di halaman yang terbuka: \"hari ke-212, masih belum berani\nmenyerahkan naskahnya.\" Ia menutup buku itu cepat-cepat, lalu menyerahkannya kembali\ndengan kedua tangan seperti menyerahkan sesuatu yang mudah pecah.\n\n\"Maaf,\" kata Danu. \"Aku tidak membaca.\"\n\nPerempuan itu tersenyum kecil, memasukkan buku ke dalam tasnya, dan menjawab dengan suara\nyang hampir tertelan deru rel, \"Tidak apa-apa. Lagi pula, sebentar lagi kalimat itu\nharus kuganti.\"",
+     "isPremium": false,
+     "priceKakoin": 0
+    },
+    {
+     "chapterIndex": 2,
+     "title": "Ruang Kerja Berjalan",
+     "body": "Mereka bertemu lagi hari Rabu, di kereta yang sama, pada posisi yang sama, seperti dua\norang yang tanpa sengaja ikut dalam jadwal yang sama selama berbulan-bulan tanpa pernah\nsaling menyapa. Kali ini perempuan itu lebih dulu berbicara.\n\n\"Kamu yang kemarin mengambil bukuku,\" katanya. \"Namaku Ayu. Aku menulis novel sejak dua\ntahun lalu dan belum pernah kuselesaikan satu pun.\"\n\nDanu tidak tahu harus menjawab apa, jadi ia menjawab dengan jujur: ia juga punya satu\nberkas di laptop bernama \"bab-1-final-revisi-3\" yang sudah setahun tidak dibuka. Ayu\ntertawa, dan tawanya cukup keras sampai dua orang di dekat pintu menoleh.\n\nSejak hari itu, perjalanan enam dua puluh berubah menjadi semacam ruang kerja berjalan.\nAyu menulis di buku tulisnya, Danu mengetik di laptop pinjaman dengan baterai yang hanya\ntahan lima puluh menit, dan setiap kali kereta sampai di stasiun terakhir, mereka saling\nmenyebutkan satu kalimat yang paling mereka sukai dari tulisan hari itu.\n\nPada hari keenam belas, Ayu menyebut kalimat milik Danu sebagai kalimat terbaik yang ia\ndengar sepanjang minggu. Danu tidak bilang apa-apa, tetapi malam itu ia membuka berkas\nlamanya, mengganti namanya menjadi \"senin-pagi\", dan mulai menulis dari halaman kosong.",
+     "isPremium": false,
+     "priceKakoin": 0
+    },
+    {
+     "chapterIndex": 3,
+     "title": "Jadwal yang Dihapus",
+     "body": "Yang tidak mereka perhitungkan adalah jadwal. Pada awal bulan, kereta pukul enam dua puluh\ndihapus dari daftar perjalanan dan digantikan dua rangkaian baru: pukul enam dan pukul\nenam empat puluh. Danu memilih yang pertama karena jam kuliahnya maju, Ayu memilih yang\nkedua karena kantornya pindah ke arah berlawanan.\n\nSelama tiga minggu mereka tidak bertemu. Danu tetap menulis, meski tanpa pendengar; Ayu,\nseperti yang ia akui kemudian, berhenti di bab empat dan tidak melanjutkannya selama dua\nbelas hari. Kalimat di buku tulisnya bertambah satu: \"hari ke-240, naskahnya berhenti\nkarena jadwal kereta.\"\n\nDanu mengirim naskahnya lewat alamat surel yang pernah Ayu tulis di sudut halaman. Tidak\nada balasan selama empat hari. Pada hari kelima, balasan datang berupa satu berkas dengan\nnama \"bab-5-akhirnya.docx\" dan satu baris pesan: \"kalau kamu tidak berhenti, aku juga\ntidak.\"\n\nMereka tidak pernah kembali ke kereta pukul enam dua puluh, karena kereta itu memang tidak\nada lagi. Tetapi naskah keduanya selesai pada bulan yang sama — dan di halaman ucapan\nterima kasih, keduanya menulis hal yang sama tanpa pernah berjanji: untuk gerbong ketiga,\npintu sebelah kiri, dan sebuah buku tulis yang pernah terjatuh.",
+     "isPremium": true,
+     "priceKakoin": 15
+    }
+   ]
+  }
+ ]
+}

@@ -93,13 +93,23 @@ Nilai awal simulasi:
 
 Fitur berikut sengaja tidak dikerjakan karena berada di luar brief MVP:
 
-* Login/registrasi dan akun daring
-* Unggah karya oleh kreator
 * Pembayaran sungguhan (Google Play Billing)
-* Komentar, rating dari pengguna, dan interaksi sosial
-* Notifikasi push dan sinkronisasi antarperangkat
-* Mode gelap penuh untuk seluruh aplikasi (saat ini tema gelap hanya pada area baca,
-  sementara seluruh aplikasi sudah menyediakan palet gelap yang mengikuti setelan sistem)
+* Notifikasi push
+* Mengikuti penulis dan halaman profil penulis
+* Unduh bab untuk dibaca offline
+
+### Sudah ditambahkan setelah MVP (23 Desember 2026)
+
+Fitur yang semula masuk daftar di atas, kini dikerjakan di atas backend PHP + MySQL:
+
+| Fitur | Ringkasan |
+|---|---|
+| Login, registrasi, peran Admin, dan unggah karya | Akun di MySQL, sandi di-hash bcrypt, token sesi; pembaca dapat mengunggah novel/komik sendiri |
+| Ulasan dan rating pembaca | Bintang 1–5 + teks per karya, satu ulasan per akun, ringkasan sebaran bintang; rating karya dicampur dengan rating awal |
+| Komentar per bab | Komentar terbaru dulu, paginasi, hapus oleh penulis komentar / pemilik karya / admin, batas laju 5 detik |
+| Mode gelap penuh | Pilihan Ikuti sistem / Terang / Gelap di Profil (dan tombol di dasbor admin), tersimpan di DataStore |
+| Ganti dan lupa kata sandi | Ganti sandi memutus sesi perangkat lain; lupa sandi memakai kode 6 angka berumur 10 menit (pengiriman disimulasikan) |
+| Sinkronisasi antarperangkat | Koleksi, progres baca, bab terbuka, saldo, dan riwayat Kakoin per akun; antrean otomatis saat offline |
 
 ---
 

@@ -6,6 +6,7 @@ import androidx.room.Index
 import androidx.room.PrimaryKey
 import com.scriptsmiths.karyakarsa.data.model.Genre
 import com.scriptsmiths.karyakarsa.data.model.TransactionType
+import com.scriptsmiths.karyakarsa.data.model.UserRole
 import com.scriptsmiths.karyakarsa.data.model.WorkType
 
 /**
@@ -16,7 +17,7 @@ import com.scriptsmiths.karyakarsa.data.model.WorkType
  */
 @Entity(
     tableName = "works",
-    indices = [Index("genre"), Index("type"), Index("title")]
+    indices = [Index("genre"), Index("type"), Index("title"), Index("ownerId")]
 )
 data class WorkEntity(
     @PrimaryKey val id: String,
@@ -32,7 +33,16 @@ data class WorkEntity(
     val releaseOrder: Int,
     /** Benih warna cover (0..7) agar cover prosedural tiap karya berbeda namun konsisten. */
     val coverSeed: Int,
-    val isFeatured: Boolean
+    val isFeatured: Boolean,
+    /**
+     * Pemilik karya: id akun pengguna yang mengunggahnya.
+     *
+     * Bernilai null untuk katalog bawaan aplikasi. Kolom inilah yang membatasi hak akses —
+     * seorang pengguna hanya boleh mengubah atau menghapus karya dengan [ownerId] miliknya.
+     */
+    val ownerId: String? = null,
+    /** Waktu karya diunggah; dipakai mengurutkan daftar "Karya Saya" dan daftar karya admin. */
+    val createdAt: Long = 0L
 )
 
 /**
@@ -143,6 +153,8 @@ data class WorkWithProgress(
     val releaseOrder: Int,
     val coverSeed: Int,
     val isFeatured: Boolean,
+    val ownerId: String?,
+    val createdAt: Long,
     val lastChapterIndex: Int,
     val totalChapters: Int
 ) {
@@ -158,6 +170,110 @@ data class WorkWithProgress(
         readerCount = readerCount,
         releaseOrder = releaseOrder,
         coverSeed = coverSeed,
-        isFeatured = isFeatured
+        isFeatured = isFeatured,
+        ownerId = ownerId,
+        createdAt = createdAt
+    )
+}
+
+/**
+ * Satu akun pengguna aplikasi.
+ *
+ * Akun inilah yang dipakai pada halaman masuk: [username] dan [password] diperiksa,
+ * lalu [role] menentukan halaman tujuan — pembaca masuk ke beranda, admin ke dasbor admin.
+ *
+ * Catatan keamanan: [password] disimpan apa adanya karena seluruh data pada proyek ini
+ * bersifat simulasi dan offline. Pada aplikasi sungguhan, kata sandi wajib disimpan
+ * sebagai hash (misalnya bcrypt) dan tidak pernah ditampilkan kembali.
+ */
+@Entity(
+    tableName = "users",
+    indices = [Index(value = ["username"], unique = true)]
+)
+data class UserEntity(
+    @PrimaryKey val id: String,
+    /** Nama akun untuk masuk; selalu disimpan dalam huruf kecil agar pencocokan konsisten. */
+    val username: String,
+    val password: String,
+    val displayName: String,
+    val role: UserRole,
+    /** Akun nonaktif tetap tersimpan namun tidak dapat masuk. */
+    val isActive: Boolean,
+    val createdAt: Long
+)
+
+/** Satu baris daftar pengguna pada halaman admin, beserta jumlah karya yang ia unggah. */
+data class UserWithWorkCount(
+    val id: String,
+    val username: String,
+    val password: String,
+    val displayName: String,
+    val role: UserRole,
+    val isActive: Boolean,
+    val createdAt: Long,
+    val workCount: Int
+) {
+    fun toUser(): UserEntity = UserEntity(
+        id = id,
+        username = username,
+        password = password,
+        displayName = displayName,
+        role = role,
+        isActive = isActive,
+        createdAt = createdAt
+    )
+}
+
+/** Ringkasan jumlah data untuk dasbor admin. */
+data class AdminStats(
+    val totalWorks: Int = 0,
+    val totalNovels: Int = 0,
+    val totalComics: Int = 0,
+    val totalChapters: Int = 0,
+    val totalUploaded: Int = 0,
+    val totalUsers: Int = 0,
+    val totalAdmins: Int = 0
+)
+
+/**
+ * Satu baris daftar pengelolaan karya.
+ *
+ * Selain kolom karya, baris ini membawa jumlah bab dan nama pemilik agar halaman "Karya Saya"
+ * maupun halaman kelola karya admin tidak perlu melakukan kueri tambahan per baris.
+ */
+data class WorkWithChapterCount(
+    val id: String,
+    val title: String,
+    val author: String,
+    val type: WorkType,
+    val genre: Genre,
+    val tagline: String,
+    val synopsis: String,
+    val rating: Double,
+    val readerCount: Int,
+    val releaseOrder: Int,
+    val coverSeed: Int,
+    val isFeatured: Boolean,
+    val ownerId: String?,
+    val createdAt: Long,
+    val chapterCount: Int,
+    /** Nama pemilik; null berarti karya katalog bawaan aplikasi. */
+    val ownerName: String?
+) {
+    fun toWork(): WorkEntity = WorkEntity(
+        id = id,
+        title = title,
+        author = author,
+        type = type,
+        genre = genre,
+        tagline = tagline,
+        synopsis = synopsis,
+        rating = rating,
+        readerCount = readerCount,
+        releaseOrder = releaseOrder,
+        coverSeed = coverSeed,
+        isFeatured = isFeatured,
+        ownerId = ownerId,
+        createdAt = createdAt
     )
 }

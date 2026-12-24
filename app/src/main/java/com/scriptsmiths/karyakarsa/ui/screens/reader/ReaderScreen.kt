@@ -19,6 +19,8 @@ import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.automirrored.filled.Comment
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material.icons.automirrored.filled.NavigateBefore
 import androidx.compose.material.icons.automirrored.filled.NavigateNext
 import androidx.compose.material.icons.filled.FormatSize
@@ -99,6 +101,15 @@ fun ReaderScreen(
     val snackbarHostState = remember { SnackbarHostState() }
     var saldoKurang by remember { mutableStateOf<Pair<Int, Int>?>(null) }
     val sheetState = rememberModalBottomSheetState()
+    var komentarTampil by remember { mutableStateOf(false) }
+    val komentarSheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
+
+    // Komentar dimuat per bab: berganti bab berarti ViewModel komentar yang baru.
+    val komentarViewModel: KomentarViewModel = viewModel(
+        key = "komentar-$workId-${state.currentIndex}",
+        factory = AppViewModelProvider.komentarFactory(container, workId, state.currentIndex)
+    )
+    val komentarState by komentarViewModel.uiState.collectAsStateWithLifecycle()
 
     LaunchedEffect(Unit) {
         viewModel.uiEvents.collect { event ->
@@ -107,6 +118,9 @@ fun ReaderScreen(
                 is ReaderEvent.NeedTopUp -> saldoKurang = event.needed to event.balance
             }
         }
+    }
+    LaunchedEffect(komentarViewModel) {
+        komentarViewModel.pesanUntukLayar.collect { snackbarHostState.showSnackbar(it) }
     }
 
     val latar = when (state.readerTheme) {
@@ -129,7 +143,11 @@ fun ReaderScreen(
             TopAppBar(
                 colors = TopAppBarDefaults.topAppBarColors(
                     containerColor = if (isNovel) latar else MaterialTheme.colorScheme.surface,
-                    titleContentColor = if (isNovel) warnaTeks else MaterialTheme.colorScheme.onSurface
+                    titleContentColor = if (isNovel) warnaTeks else MaterialTheme.colorScheme.onSurface,
+                    // Latar baca (terang/sepia/gelap) tidak selalu sama dengan tema aplikasi, jadi
+                    // ikon harus mengikuti warna teks baca agar tetap terbaca.
+                    navigationIconContentColor = if (isNovel) warnaTeks else MaterialTheme.colorScheme.onSurface,
+                    actionIconContentColor = if (isNovel) warnaTeks else MaterialTheme.colorScheme.onSurface
                 ),
                 title = {
                     Column {
@@ -235,9 +253,54 @@ fun ReaderScreen(
                         ?.let { !state.isAccessible(it) } == true,
                     onSebelumnya = viewModel::goToPreviousChapter,
                     onBerikutnya = viewModel::goToNextChapter,
-                    onSelesai = onBack
+                    onSelesai = onBack,
+                    warnaTeksBaca = if (isNovel) warnaTeks else null
                 )
             }
+            item {
+                Spacer(Modifier.height(8.dp))
+                OutlinedButton(
+                    onClick = {
+                        komentarViewModel.muat()
+                        komentarTampil = true
+                    },
+                    colors = if (isNovel) {
+                        ButtonDefaults.outlinedButtonColors(contentColor = warnaTeks)
+                    } else {
+                        ButtonDefaults.outlinedButtonColors()
+                    },
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .semantics { contentDescription = "Buka komentar bab" }
+                ) {
+                    Icon(
+                        imageVector = Icons.AutoMirrored.Filled.Comment,
+                        contentDescription = null,
+                        modifier = Modifier.size(18.dp)
+                    )
+                    Spacer(Modifier.width(8.dp))
+                    val total = komentarState.data.total
+                    Text(if (total > 0) "Komentar bab ini ($total)" else "Komentar bab ini")
+                }
+            }
+        }
+    }
+
+    // Lembar komentar bab.
+    if (komentarTampil) {
+        ModalBottomSheet(
+            onDismissRequest = { komentarTampil = false },
+            sheetState = komentarSheetState
+        ) {
+            IsiLembarKomentar(
+                nomorBab = state.currentIndex,
+                state = komentarState,
+                onIsianBerubah = komentarViewModel::ubahIsian,
+                onKirim = komentarViewModel::kirim,
+                onHapus = komentarViewModel::hapus,
+                onMuatLagi = komentarViewModel::muatLagi,
+                onCobaLagi = komentarViewModel::muat
+            )
         }
     }
 
@@ -291,7 +354,8 @@ private fun NavigasiBab(
     babBerikutnyaPremium: Boolean,
     onSebelumnya: () -> Unit,
     onBerikutnya: () -> Unit,
-    onSelesai: () -> Unit
+    onSelesai: () -> Unit,
+    warnaTeksBaca: androidx.compose.ui.graphics.Color? = null
 ) {
     Column(modifier = Modifier.fillMaxWidth()) {
         Row(
@@ -301,6 +365,10 @@ private fun NavigasiBab(
             OutlinedButton(
                 onClick = onSebelumnya,
                 enabled = adaSebelumnya,
+                colors = ButtonDefaults.outlinedButtonColors(
+                    contentColor = warnaTeksBaca ?: MaterialTheme.colorScheme.primary,
+                    disabledContentColor = (warnaTeksBaca ?: MaterialTheme.colorScheme.onSurface).copy(alpha = 0.35f)
+                ),
                 modifier = Modifier.weight(1f)
             ) {
                 Icon(
@@ -337,7 +405,7 @@ private fun NavigasiBab(
             Text(
                 text = "Bab berikutnya adalah bab premium — akan muncul konfirmasi Kakoin.",
                 style = MaterialTheme.typography.labelSmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant
+                color = warnaTeksBaca?.copy(alpha = 0.7f) ?: MaterialTheme.colorScheme.onSurfaceVariant
             )
         }
     }

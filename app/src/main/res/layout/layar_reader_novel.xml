@@ -1,18 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!--
-    Layar Reader Novel — padanan ui/screens/reader/ReaderScreen.kt bagian isNovel.
-    Tangkapan layar acuan: docs/screenshots/05_reader_novel.png
-
-    Susunan mengikuti kode Compose: bilah atas 64dp (judul bab titleMedium + keterangan
-    labelSmall), isi dengan tepi 16dp, jarak atas 10dp dan bawah 28dp, judul bab titleLarge,
-    jarak 14dp, lalu paragraf berukuran sesuai pengaturan (baku 17sp, tinggi baris 1,72x)
-    dengan jarak bawah 16dp, dan tombol navigasi bab berjarak 10dp.
-
-    Warna latar dan warna teks mengikuti tema baca:
-    Terang  -> @color/baca_terang_latar + @color/baca_terang_teks
-    Sepia   -> @color/baca_sepia_latar  + @color/baca_sepia_teks
-    Gelap   -> @color/baca_gelap_latar  + @color/baca_gelap_teks
--->
 <androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"

@@ -14,6 +14,7 @@ import androidx.room.TypeConverters
  */
 @Database(
     entities = [
+        UserEntity::class,
         WorkEntity::class,
         ChapterEntity::class,
         BookmarkEntity::class,
@@ -21,11 +22,14 @@ import androidx.room.TypeConverters
         UnlockedChapterEntity::class,
         TransactionEntity::class
     ],
-    version = 1,
+    // Versi 2 menambahkan tabel akun pengguna serta kolom pemilik karya.
+    version = 2,
     exportSchema = true
 )
 @TypeConverters(Converters::class)
 abstract class AppDatabase : RoomDatabase() {
+
+    abstract fun userDao(): UserDao
 
     abstract fun workDao(): WorkDao
     abstract fun libraryDao(): LibraryDao

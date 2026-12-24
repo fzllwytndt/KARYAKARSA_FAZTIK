@@ -3,36 +3,50 @@ package com.scriptsmiths.karyakarsa.ui.theme
 import androidx.compose.ui.graphics.Color
 
 /**
- * Palet warna KaryaKarsa Clone.
+ * Palet warna KaryaKarsa — "Senja Karsa".
  *
- * Nuansa kuning–amber dengan tinta gelap dipilih agar terasa dekat dengan identitas visual
- * aplikasi referensi, namun seluruh nilai warna di berkas ini ditentukan sendiri oleh kelompok.
+ * Ungu elektrik, magenta, dan koral membentuk gradien merek yang hangat dan berenergi,
+ * dipadu latar krem-lavender yang bersih supaya mata tidak lelah. Emas dipertahankan khusus
+ * untuk koin Kakoin. Seluruh nilai ditentukan sendiri oleh kelompok.
  */
 
 // Warna merek utama
-val KuningKarsa = Color(0xFFFFC928)
-val KuningKarsaTua = Color(0xFFF2A60C)
-val KuningKarsaMuda = Color(0xFFFFE9A8)
-val TintaGelap = Color(0xFF17120B)
-val TintaSedang = Color(0xFF3A3328)
+val UnguKarsa = Color(0xFF6C4DFF)
+val UnguKarsaTua = Color(0xFF4B2FD6)
+val UnguKarsaMuda = Color(0xFFE9E3FF)
+val MagentaKarsa = Color(0xFFC23FD6)
+val KoralKarsa = Color(0xFFFF6B57)
+val TealKarsa = Color(0xFF12B5A0)
+val BiruKarsa = Color(0xFF3B82F6)
+
+/** Gradien merek: dipakai di splash, kepala halaman masuk, dan tombol utama. */
+val GradienMerek: List<Color> = listOf(UnguKarsa, MagentaKarsa, KoralKarsa)
+
+// Emas koin (Kakoin) — nama lama dipertahankan agar layar Kakoin tidak perlu diubah.
+val KuningKarsa = Color(0xFFFFC83D)
+val KuningKarsaTua = Color(0xFFF5A100)
+val KuningKarsaMuda = Color(0xFFFFF0C2)
+
+val TintaGelap = Color(0xFF1D1A2B)
+val TintaSedang = Color(0xFF5E5873)
 
 // Warna pendukung
-val JinggaSenja = Color(0xFFFF7A3D)
-val BiruArunika = Color(0xFF2E6FB7)
-val HijauLulus = Color(0xFF2E9E6B)
-val MerahPeringatan = Color(0xFFD64545)
+val JinggaSenja = Color(0xFFFF7A59)
+val BiruArunika = Color(0xFF3B82F6)
+val HijauLulus = Color(0xFF16A37F)
+val MerahPeringatan = Color(0xFFE5484D)
 
 // Permukaan terang
-val LatarTerang = Color(0xFFFFFBF2)
+val LatarTerang = Color(0xFFFBF9FF)
 val PermukaanTerang = Color(0xFFFFFFFF)
-val PermukaanVarianTerang = Color(0xFFF4EEE2)
-val GarisTerang = Color(0xFFE4DCCB)
+val PermukaanVarianTerang = Color(0xFFF2EEFC)
+val GarisTerang = Color(0xFFE4DEF4)
 
 // Permukaan gelap
-val LatarGelap = Color(0xFF14110C)
-val PermukaanGelap = Color(0xFF1E1A13)
-val PermukaanVarianGelap = Color(0xFF2B251B)
-val GarisGelap = Color(0xFF3C3426)
+val LatarGelap = Color(0xFF110F1B)
+val PermukaanGelap = Color(0xFF1A1727)
+val PermukaanVarianGelap = Color(0xFF272339)
+val GarisGelap = Color(0xFF353050)
 
 // Latar area baca
 val BacaTerangLatar = Color(0xFFFFFFFF)
