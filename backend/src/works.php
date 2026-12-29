@@ -228,7 +228,8 @@ function createWork(): void
     $judul = trim($d['title']);
     if (judulSudahAda($judul, '')) fail(409, 'TITLE_TAKEN', "Sudah ada karya berjudul $judul");
 
-    $owner = ($admin && !empty($b['official'])) ? null : $user['id'];
+    // Admin tidak punya karya pribadi (akunnya terpisah dari pembaca): karya buatannya selalu katalog resmi.
+    $owner = $admin ? null : $user['id'];
     $id = 'k-' . substr(bin2hex(random_bytes(4)), 0, 8);
     $now = nowMs();
     $urutan = (int) db()->query('SELECT IFNULL(MAX(release_order), 0) FROM works')->fetchColumn() + 1;

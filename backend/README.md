@@ -13,10 +13,28 @@ Menyimpan akun dan data login di database MySQL, dapat dicek lewat Postman.
 ## Akun bawaan
 | Peran | Username | Sandi |
 |---|---|---|
-| Admin | `admin` | `admin123` |
-| User | `faztik` / `rico` / `syarif` | `faztik123` / `rico123` / `syarif123` |
+| Admin (tabel `admins`) | `admin` | `admin123` |
+| User (tabel `users`) | `faztik` / `rico` / `syarif` | `faztik123` / `rico123` / `syarif123` |
+| User | `budi.santoso` | `budi123` |
+| User | `siti.nurhaliza` | `siti123` |
+| User | `andi.pratama` | `andi123` |
+| User | `dewi.lestari` | `dewi123` |
+| User | `rizky.ramadhan` | `rizky123` |
+| User | `ayu.wulandari` | `ayu123` |
+| User | `fajar.nugroho` | `fajar123` |
+| User | `nadia.putri` | `nadia123` |
+| User | `dimas.saputra` | `dimas123` |
+| User | `intan.permata` | `intan123` |
+| User | `hendra.wijaya` | `hendra123` |
+| User **nonaktif** (uji pesan akun dinonaktifkan) | `yoga.firmansyah` | `yoga123` |
 
-Sandi disimpan sebagai hash bcrypt (kolom `users.password_hash`), tidak pernah dikirim balik oleh API.
+Nama dan nama akun user di atas fiktif tetapi berbentuk seperti pengguna sungguhan. Pola sandi akun baru: `<nama depan>123`.
+Sandi disimpan sebagai hash bcrypt (kolom `password_hash`), tidak pernah dikirim balik oleh API.
+
+**Admin dan user disimpan di tabel terpisah.** `admins` hanya berisi admin; `users` hanya berisi pembaca.
+Nama akun tetap unik lintas kedua tabel. Admin tidak punya ulasan, komentar, koleksi, saldo, atau karya pribadi
+(endpoint itu membalas 403 `ADMIN_NOT_ALLOWED`), dan peran sebuah akun tidak dapat diubah (409 `ROLE_LOCKED`):
+buat akun baru dengan peran yang diinginkan. Bentuk respons API tidak berubah, jadi aplikasi Android tidak perlu diubah.
 
 ## Endpoint
 | Metode | Path | Akses |
@@ -103,10 +121,13 @@ Folder 1 mengisi `admin_token` dan `user_token` otomatis.
   (profil Wi-Fi yang dipakai).
 
 ## Tabel
-`users` (akun), `auth_tokens` (sesi, hanya hash token), `login_logs` (setiap percobaan masuk, berhasil/gagal),
+`users` (akun pembaca), `admins` (akun admin, terpisah dari pembaca), `auth_tokens` (sesi pembaca, hanya hash token),
+`admin_tokens` (sesi admin), `login_logs` (setiap percobaan masuk, berhasil/gagal),
 `works` (karya; `rating` = tampilan, `base_rating` = dasar dari admin), `chapters` (bab), `reviews` (ulasan),
 `comments` (komentar bab), `password_resets` (kode pemulihan, hash), `user_state` (data pembaca, JSON).
-`install.php` aman diulang di database lama: tabel baru dibuat dan kolom `works.base_rating` ditambahkan otomatis. Data awal katalog dibaca dari `database/seed_catalog.json` oleh `install.php`.
+`install.php` aman diulang di database lama: tabel baru dibuat, kolom `works.base_rating` ditambahkan, dan admin lama
+(dulu di `users` dengan kolom `role`) dipindah ke `admins` beserta sesinya lalu kolom `users.role` dihapus. Backup dulu dengan
+`mysqldump -uroot karyakarsa > backup.sql` sebelum menjalankannya pada database yang berisi data penting. Data awal katalog dibaca dari `database/seed_catalog.json` oleh `install.php`.
 
 ## Cara kerja di aplikasi
 Server adalah sumber kebenaran. Room di HP hanya **cache**: katalog disalin dari `/api/catalog` saat beranda,

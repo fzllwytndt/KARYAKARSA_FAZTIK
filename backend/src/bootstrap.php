@@ -107,6 +107,13 @@ function periksaRole(string $nilai): ?string
     return in_array($nilai, ['USER', 'ADMIN'], true) ? null : 'Peran harus USER atau ADMIN';
 }
 
+// ----- Penyimpanan akun: pembaca di `users`, admin di `admins` (terpisah) -----
+
+/** Peran => tabel akun. Nama tabel hanya berasal dari konstanta ini, tidak pernah dari input. */
+const TABEL_AKUN = ['USER' => 'users', 'ADMIN' => 'admins'];
+/** Peran => tabel sesi (token). */
+const TABEL_TOKEN = ['USER' => 'auth_tokens', 'ADMIN' => 'admin_tokens'];
+
 // ----- Representasi data -----
 
 /** Bentuk akun yang dikirim ke klien. Kata sandi/hash tidak pernah ikut. */
@@ -122,23 +129,40 @@ function userJson(array $row): array
     ];
 }
 
+/** Satu akun dari tabel sesuai peran; kolom `role` ditambahkan dari nama tabelnya. */
+function akunDiTabel(string $role, string $kolom, string $nilai): ?array
+{
+    $tabel = TABEL_AKUN[$role];
+    $kolom = $kolom === 'id' ? 'id' : 'username';
+    $st = db()->prepare("SELECT *, '$role' AS role FROM $tabel WHERE $kolom = ? LIMIT 1");
+    $st->execute([$nilai]);
+    return $st->fetch() ?: null;
+}
+
+/** Mencari di tabel pembaca lebih dulu, lalu admin. Nama akun unik lintas kedua tabel. */
 function findUserByUsername(string $username): ?array
 {
-    $st = db()->prepare('SELECT * FROM users WHERE username = ? LIMIT 1');
-    $st->execute([$username]);
-    return $st->fetch() ?: null;
+    return akunDiTabel('USER', 'username', $username) ?? akunDiTabel('ADMIN', 'username', $username);
 }
 
 function findUserById(string $id): ?array
 {
-    $st = db()->prepare('SELECT * FROM users WHERE id = ? LIMIT 1');
-    $st->execute([$id]);
-    return $st->fetch() ?: null;
+    return akunDiTabel('USER', 'id', $id) ?? akunDiTabel('ADMIN', 'id', $id);
+}
+
+function tabelAkun(array $akun): string
+{
+    return TABEL_AKUN[$akun['role']];
+}
+
+function tabelToken(array $akun): string
+{
+    return TABEL_TOKEN[$akun['role']];
 }
 
 function countActiveAdmins(): int
 {
-    return (int) db()->query("SELECT COUNT(*) FROM users WHERE role = 'ADMIN'")->fetchColumn();
+    return (int) db()->query('SELECT COUNT(*) FROM admins WHERE is_active = 1')->fetchColumn();
 }
 
 // ----- Token & log masuk -----
@@ -158,13 +182,14 @@ function catatLogin(?string $userId, string $username, string $role, bool $berha
 }
 
 /** Membuat token sesi baru; yang disimpan di database hanya hash SHA-256-nya. */
-function buatToken(string $userId): string
+function buatToken(string $userId, string $role = 'USER'): string
 {
     $token = bin2hex(random_bytes(32));
     $now = nowMs();
+    $tabel = TABEL_TOKEN[$role];
     $st = db()->prepare(
-        'INSERT INTO auth_tokens (token_hash, user_id, created_at, last_used_at, expires_at, ip_address)
-         VALUES (?, ?, ?, ?, ?, ?)'
+        "INSERT INTO $tabel (token_hash, user_id, created_at, last_used_at, expires_at, ip_address)
+         VALUES (?, ?, ?, ?, ?, ?)"
     );
     $st->execute([hash('sha256', $token), $userId, $now, $now, $now + config()['token_ttl'] * 1000, clientIp()]);
     return $token;
@@ -184,6 +209,29 @@ function bearerToken(): ?string
     return null;
 }
 
+/**
+ * Sesi untuk sebuah token: baris sesi + akun pemiliknya, dari tabel token pembaca atau admin.
+ * Null bila token tidak dikenal. Kedaluwarsa dan status aktif diperiksa pemanggil.
+ */
+function sesiDariToken(string $token): ?array
+{
+    $hash = hash('sha256', $token);
+    foreach (TABEL_TOKEN as $role => $tabel) {
+        $st = db()->prepare("SELECT * FROM $tabel WHERE token_hash = ? LIMIT 1");
+        $st->execute([$hash]);
+        $row = $st->fetch();
+        if ($row) {
+            return [
+                'hash' => $hash,
+                'tabel' => $tabel,
+                'expires_at' => (int) $row['expires_at'],
+                'akun' => akunDiTabel($role, 'id', $row['user_id']),
+            ];
+        }
+    }
+    return null;
+}
+
 /** Mewajibkan token valid. Mengembalikan baris akun pemilik token. */
 function requireAuth(): array
 {
@@ -191,19 +239,27 @@ function requireAuth(): array
     if ($token === null) {
         fail(401, 'UNAUTHORIZED', 'Token belum dikirim. Gunakan header Authorization: Bearer <token>');
     }
-    $hash = hash('sha256', $token);
-    $st = db()->prepare('SELECT * FROM auth_tokens WHERE token_hash = ? LIMIT 1');
-    $st->execute([$hash]);
-    $row = $st->fetch();
-    if (!$row || (int) $row['expires_at'] < nowMs()) {
+    $sesi = sesiDariToken($token);
+    if (!$sesi || $sesi['expires_at'] < nowMs()) {
         fail(401, 'UNAUTHORIZED', 'Token tidak valid atau sudah kedaluwarsa');
     }
-    $user = findUserById($row['user_id']);
+    $user = $sesi['akun'];
     if (!$user || !(int) $user['is_active']) {
         fail(401, 'UNAUTHORIZED', 'Akun tidak ditemukan atau dinonaktifkan');
     }
-    db()->prepare('UPDATE auth_tokens SET last_used_at = ? WHERE token_hash = ?')->execute([nowMs(), $hash]);
-    $user['_token_hash'] = $hash;
+    db()->prepare('UPDATE ' . $sesi['tabel'] . ' SET last_used_at = ? WHERE token_hash = ?')
+        ->execute([nowMs(), $sesi['hash']]);
+    $user['_token_hash'] = $sesi['hash'];
+    return $user;
+}
+
+/** Seperti requireAuth, tetapi hanya akun pembaca; admin tidak punya ulasan, komentar, atau data pembaca. */
+function requirePembaca(): array
+{
+    $user = requireAuth();
+    if ($user['role'] === 'ADMIN') {
+        fail(403, 'ADMIN_NOT_ALLOWED', 'Akun admin tidak memiliki ulasan, komentar, atau data pembaca. Masuk dengan akun pembaca.');
+    }
     return $user;
 }
 
