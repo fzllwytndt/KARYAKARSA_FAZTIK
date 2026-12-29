@@ -145,5 +145,24 @@ Setelah backend memisahkan admin dari pembaca, flow 07 (login) dan 14 (admin) di
 dan screenshot kegagalan menunjukkan layar aplikasi **lain** (KirimKita, Expo Go) di emulator: aplikasi lain dipakai pada emulator yang sama saat run berlangsung.
 Kedua run itu **tidak dihitung** sebagai lulus maupun gagal fitur (`hasil/20261230_TIDAK_VALID_emulator_dipakai_aplikasi_lain/`).
 
-Yang sudah terverifikasi untuk perubahan ini adalah uji backend (`api_smoke_test.php`: 138 butir, 0 gagal) dan login langsung lewat API untuk admin dan pembaca baru.
-Flow 07 dan 14 perlu dijalankan ulang pada emulator yang tidak dipakai hal lain.
+Yang terverifikasi untuk perubahan ini pada saat itu adalah uji backend (`api_smoke_test.php`: 138 butir, 0 gagal) dan login langsung lewat API untuk admin dan pembaca baru.
+Flow 07 kemudian dijalankan ulang pada emulator yang bebas dan **lulus** (lihat bagian 11). Flow 14 belum diulang setelah admin dipisah.
+
+## 11. Run dengan identitas seperti orang sungguhan (30 Desember 2026)
+
+Sebelumnya setiap skenario mendaftarkan akun bernama `uji<angka>` dengan nama tampilan "Penguji Maestro". Itu diganti: sub-flow `_daftar_baru.yaml` kini memanggil
+`_pilih_nama.js`, yang memilih satu dari 12 nama lengkap yang wajar dan membuat nama akun `nama.belakang` + tiga angka (mis. `maya.sari418`, `bayu.aji186`).
+Judul dan isi karya di flow 10, nama yang diubah di flow 13, dan akun yang dibuat admin di flow 14 juga memakai data bernada nyata.
+Ke-32 akun `uji…`/`uatadm…` lama dihapus dari database (setelah backup), jadi dasbor admin hanya menampilkan akun bernama wajar.
+
+| Flow | Hasil | Langkah | Durasi | Catatan |
+|---|---|---|---|---|
+| `05_kakoin` | LULUS | 70 | 237 dtk | akun `maya.sari418` |
+| `07_login` | **LULUS** | 70 | 575 dtk | termasuk login admin ("Mode Admin") setelah admin dipisah ke tabel `admins` |
+| `10_karya_saya` | LULUS | 67 | 279 dtk | akun `citra.dewi680`, karya "Senja di Kota Tua …" |
+| `11_ganti_sandi`, `13_profil_tema`, `14_admin` | **belum dijalankan** dalam bentuk barunya | — | — | batch dihentikan sistem karena memori hampir habis |
+
+Bukti: `Log_Eksekusi/_run_nama_realistis_30_des/`. Dua percobaan yang bentrok dengan aplikasi lain di emulator (07 dan 10, pertama kali) tidak dihitung.
+
+**Yang masih terbuka:** flow 13 dan 14 sudah diubah ke nama realistis tetapi **belum pernah dijalankan** dalam bentuk itu; flow 11 memakai sub-flow yang sama. Bukti di `Screenshot/` dan laporan Excel untuk
+fitur Ganti Sandi, Profil & Tema, dan Admin masih berasal dari run sebelumnya (nama lama), yang tetap sah sebagai bukti fungsi. Ketiganya perlu diulang sebelum laporan Excel dibuat ulang dengan nama realistis.

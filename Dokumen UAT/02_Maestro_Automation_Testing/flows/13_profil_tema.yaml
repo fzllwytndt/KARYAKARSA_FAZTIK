@@ -24,11 +24,11 @@ name: 13 UAT Profil dan Tema
 - tapOn: "Ubah nama tampilan"
 - tapOn: "Kolom nama tampilan"
 - eraseText: 40
-- inputText: "Nama Uji UAT"
+- inputText: "Siska Amelia Putri"
 - hideKeyboard
 - tapOn: "Simpan"
 - extendedWaitUntil:
-    visible: "Nama Uji UAT"
+    visible: "Siska Amelia Putri"
     timeout: 20000
 - takeScreenshot: 13-01_nama_diubah
 

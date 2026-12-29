@@ -1,0 +1,75 @@
+Running on emulator-5554
+ > Flow 10 UAT Karya Saya
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::arrayBaseOffset has been called by com.google.protobuf.UnsafeUtil$MemoryAccessor (file:/C:/Users/asus/tools/maestro/maestro/lib/protobuf-java-3.25.9.jar)
+WARNING: Please consider reporting this to the maintainers of class com.google.protobuf.UnsafeUtil$MemoryAccessor
+WARNING: sun.misc.Unsafe::arrayBaseOffset will be removed in a future release
+Launch app "com.scriptsmiths.karyakarsa" with clear state... COMPLETED
+Run _daftar_baru.yaml...
+  Assert that "Selamat datang" is visible... COMPLETED
+  Tap on (Optional) "Allow"... WARNED
+  Run _pilih_nama.js... COMPLETED
+  Tap on "Daftar akun pembaca"... COMPLETED
+  Tap on "Kolom nama tampilan"... COMPLETED
+  Input text ${output.namaUji}... COMPLETED
+  Hide Keyboard... COMPLETED
+  Tap on "Kolom nama akun"... COMPLETED
+  Input text ${output.akunUji}... COMPLETED
+  Hide Keyboard... COMPLETED
+  Tap on "Kolom kata sandi"... COMPLETED
+  Input text sandi12345... COMPLETED
+  Hide Keyboard... COMPLETED
+  Tap on "Tombol Daftar & Masuk"... COMPLETED
+  Assert that "Jelajahi Genre" is visible... COMPLETED
+Run _daftar_baru.yaml... COMPLETED
+Run ${output.judulUji = 'Senja di Kota Tua ' + String(Date.now()).slice(-4)}... COMPLETED
+Tap on "Tab Profil"... COMPLETED
+Scrolling DOWN until "Buka halaman Karya Saya" is visible with speed 40, visibility percentage 100%, timeout 20000 ms, with centering disabled... COMPLETED
+Tap on "Buka halaman Karya Saya"... COMPLETED
+Assert that "Belum ada karya yang diunggah" is visible... COMPLETED
+Take screenshot 10-01_karya_saya_kosong... COMPLETED
+Tap on "Unggah karya baru"... COMPLETED
+Scrolling DOWN until "Tombol Unggah Karya" is visible with speed 40, visibility percentage 100%, timeout 20000 ms, with centering disabled... COMPLETED
+Tap on "Tombol Unggah Karya"... COMPLETED
+Assert that "Judul belum diisi" is visible... COMPLETED
+Take screenshot 10-02_validasi_judul_kosong... COMPLETED
+Scrolling UP until "Kolom judul karya" is visible with speed 40, visibility percentage 100%, timeout 20000 ms, with centering disabled... COMPLETED
+Tap on "Kolom judul karya"... COMPLETED
+Input text ${output.judulUji}... COMPLETED
+Hide Keyboard... COMPLETED
+Tap on "Kolom nama penulis"... COMPLETED
+Erase 60 characters... COMPLETED
+Input text ${output.namaUji}... COMPLETED
+Hide Keyboard... COMPLETED
+Scrolling DOWN until "Kolom sinopsis" is visible with speed 40, visibility percentage 100%, timeout 20000 ms, with centering disabled... COMPLETED
+Tap on "Kolom sinopsis"... COMPLETED
+Input text Seorang mahasiswi arsitektur menemukan surat lama di sebuah rumah tua dan mulai menelusuri rahasia keluarganya.... COMPLETED
+Hide Keyboard... COMPLETED
+Scrolling DOWN until "Tombol Unggah Karya" is visible with speed 40, visibility percentage 100%, timeout 20000 ms, with centering disabled... COMPLETED
+Take screenshot 10-03_formulir_terisi... COMPLETED
+Tap on "Tombol Unggah Karya"... COMPLETED
+Assert that "Belum ada bab" is visible... COMPLETED
+Assert that "${output.judulUji}" is visible... COMPLETED
+Take screenshot 10-04_karya_terunggah_menuju_kelola_bab... COMPLETED
+Tap on "Tambah bab baru"... COMPLETED
+Tap on "Kolom judul bab"... COMPLETED
+Input text Surat di Loteng... COMPLETED
+Hide Keyboard... COMPLETED
+Tap on "Kolom isi bab"... COMPLETED
+Input text Hujan turun pelan sore itu ketika Laras menaiki tangga kayu menuju loteng. Di antara tumpukan buku lama, ia menemukan sebuah surat bertinta pudar yang ditujukan kepada neneknya, dan jantungnya berdebar membaca kalimat pertama.... COMPLETED
+Hide Keyboard... COMPLETED
+Tap on "Simpan bab"... COMPLETED
+Assert that "Bab 1 Surat di Loteng" is visible... COMPLETED
+Take screenshot 10-05_bab_tersimpan... COMPLETED
+Tap on "Kembali"... COMPLETED
+Assert that "Kelola karya ${output.judulUji}" is visible... COMPLETED
+Take screenshot 10-05b_karya_di_daftar_karya_saya... COMPLETED
+Tap on "Hapus karya ${output.judulUji}"... COMPLETED
+Assert that "Hapus karya ini?" is visible... COMPLETED
+Take screenshot 10-06_dialog_hapus... COMPLETED
+Tap on "Batal"... COMPLETED
+Assert that "Kelola karya ${output.judulUji}" is visible... COMPLETED
+Tap on "Hapus karya ${output.judulUji}"... COMPLETED
+Tap on "Hapus"... COMPLETED
+Assert that "Belum ada karya yang diunggah" is visible... COMPLETED
+Take screenshot 10-07_karya_terhapus... COMPLETED

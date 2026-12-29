@@ -12,7 +12,8 @@ name: 14 UAT Admin
 - tapOn:
     text: "Allow"
     optional: true
-- evalScript: ${output.akunAdminUji = 'uatadm' + String(Date.now()).slice(-6)}
+# Akun yang dibuat admin memakai identitas orang sungguhan (lihat _pilih_nama_kedua.js).
+- runScript: _pilih_nama_kedua.js
 - tapOn: "Kolom nama akun"
 - inputText: "admin"
 - hideKeyboard
@@ -35,10 +36,10 @@ name: 14 UAT Admin
 - takeScreenshot: 14-02_kelola_pengguna
 - tapOn: "Tambah akun baru"
 - tapOn: "Kolom nama tampilan akun"
-- inputText: "Akun Uji Admin"
+- inputText: ${output.namaBaru}
 - hideKeyboard
 - tapOn: "Kolom nama akun"
-- inputText: ${output.akunAdminUji}
+- inputText: ${output.akunBaru}
 - hideKeyboard
 - tapOn: "Kolom kata sandi akun"
 - inputText: "sandi12345"
@@ -46,17 +47,17 @@ name: 14 UAT Admin
 - takeScreenshot: 14-03_form_tambah_akun
 - tapOn: "Simpan akun"
 - extendedWaitUntil:
-    visible: "Akun ${output.akunAdminUji}"
+    visible: "Akun ${output.akunBaru}"
     timeout: 20000
 - takeScreenshot: 14-04_akun_ditambahkan
 
 # Negatif: nama akun yang sama ditolak
 - tapOn: "Tambah akun baru"
 - tapOn: "Kolom nama tampilan akun"
-- inputText: "Duplikat"
+- inputText: "Orang Lain"
 - hideKeyboard
 - tapOn: "Kolom nama akun"
-- inputText: ${output.akunAdminUji}
+- inputText: ${output.akunBaru}
 - hideKeyboard
 - tapOn: "Kolom kata sandi akun"
 - inputText: "sandi12345"
@@ -69,20 +70,20 @@ name: 14 UAT Admin
 
 # Cari akun
 - tapOn: "Kolom pencarian pengguna"
-- inputText: ${output.akunAdminUji}
+- inputText: ${output.akunBaru}
 - hideKeyboard
-- assertVisible: "Akun ${output.akunAdminUji}"
+- assertVisible: "Akun ${output.akunBaru}"
 
 # Negatif: batal hapus; lalu hapus sungguhan
-- tapOn: "Hapus akun ${output.akunAdminUji}"
-- assertVisible: "Hapus akun ${output.akunAdminUji}?"
+- tapOn: "Hapus akun ${output.akunBaru}"
+- assertVisible: "Hapus akun ${output.akunBaru}?"
 - takeScreenshot: 14-06_dialog_hapus_akun
 - tapOn: "Batal"
-- assertVisible: "Akun ${output.akunAdminUji}"
-- tapOn: "Hapus akun ${output.akunAdminUji}"
+- assertVisible: "Akun ${output.akunBaru}"
+- tapOn: "Hapus akun ${output.akunBaru}"
 - tapOn: "Hapus"
 - extendedWaitUntil:
-    notVisible: "Akun ${output.akunAdminUji}"
+    notVisible: "Akun ${output.akunBaru}"
     timeout: 20000
 - takeScreenshot: 14-07_akun_terhapus
 

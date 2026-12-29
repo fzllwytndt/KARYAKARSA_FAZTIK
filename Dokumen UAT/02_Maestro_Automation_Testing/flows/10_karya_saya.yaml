@@ -8,7 +8,7 @@ name: 10 UAT Karya Saya
     clearState: true
 - runFlow: _daftar_baru.yaml
 # Judul unik per run supaya skenario bisa diulang (server menolak judul ganda)
-- evalScript: ${output.judulUji = 'Karya Uji ' + String(Date.now()).slice(-6)}
+- evalScript: ${output.judulUji = 'Senja di Kota Tua ' + String(Date.now()).slice(-4)}
 
 - tapOn: "Tab Profil"
 - scrollUntilVisible:
@@ -36,13 +36,13 @@ name: 10 UAT Karya Saya
 - hideKeyboard
 - tapOn: "Kolom nama penulis"
 - eraseText: 60
-- inputText: "Penguji UAT"
+- inputText: ${output.namaUji}
 - hideKeyboard
 - scrollUntilVisible:
     element: "Kolom sinopsis"
     direction: DOWN
 - tapOn: "Kolom sinopsis"
-- inputText: "Sinopsis karya uji yang cukup panjang untuk memenuhi batas minimal empat puluh karakter."
+- inputText: "Seorang mahasiswi arsitektur menemukan surat lama di sebuah rumah tua dan mulai menelusuri rahasia keluarganya."
 - hideKeyboard
 - scrollUntilVisible:
     element: "Tombol Unggah Karya"
@@ -59,14 +59,14 @@ name: 10 UAT Karya Saya
 # Kelola bab: tambah satu bab
 - tapOn: "Tambah bab baru"
 - tapOn: "Kolom judul bab"
-- inputText: "Bab Uji Satu"
+- inputText: "Surat di Loteng"
 - hideKeyboard
 - tapOn: "Kolom isi bab"
-- inputText: "Ini adalah isi bab uji yang ditulis untuk pengujian penerimaan pengguna. Teks ini sengaja dibuat cukup panjang agar melewati batas minimal seratus dua puluh karakter."
+- inputText: "Hujan turun pelan sore itu ketika Laras menaiki tangga kayu menuju loteng. Di antara tumpukan buku lama, ia menemukan sebuah surat bertinta pudar yang ditujukan kepada neneknya, dan jantungnya berdebar membaca kalimat pertama."
 - hideKeyboard
 - tapOn: "Simpan bab"
 - extendedWaitUntil:
-    visible: "Bab 1 Bab Uji Satu"
+    visible: "Bab 1 Surat di Loteng"
     timeout: 25000
 - takeScreenshot: 10-05_bab_tersimpan
 - tapOn: "Kembali"

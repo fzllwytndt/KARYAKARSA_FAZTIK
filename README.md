@@ -20,15 +20,31 @@ cabangnya menjelaskan isi tahapnya.
 | `tahap-4-login-tanpa-pilihan-peran` | 25 Des 2026 | Peran mengikuti akun, tanpa pilihan peran di halaman masuk; skenario Maestro 07–09 | Selesai |
 | `tahap-5-perbaikan-flow-maestro` | 25 Des 2026 | Perbaikan skenario Maestro, daftar hasil pencarian, layout masuk, status pengujian dicatat apa adanya | Selesai |
 | `tahap-6-perbaikan-temuan-uat` | 30 Des 2026 | Perbaikan dua temuan UAT: dialog Tambah Akun (TMN-02) dan snackbar yang menutupi tombol (TMN-03) | Selesai, terverifikasi Maestro |
-| `tahap-7-pisah-admin-dan-user` | 30 Des 2026 | Data admin dipisah dari user di MySQL, 12 akun user realistis, uji backend 138 butir | Selesai; uji lewat aplikasi (Maestro) menunggu emulator bebas |
+| `tahap-7-pisah-admin-dan-user` | 30 Des 2026 | Data admin dipisah dari user di MySQL, 12 akun user realistis, uji backend 138 butir | Selesai; flow 07 lulus, flow 14 belum diulang |
 | `tahap-8-uat-maestro-dan-laporan-excel` | 30 Des 2026 | Dokumen UAT: 84 test case, 14 skenario Maestro, laporan Excel 5 fitur, bukti screenshot | Selesai |
 | `tahap-9-dokumentasi-readme-dan-screenshot` | 30 Des 2026 | README ini, folder `screenshot/` | Selesai |
+| `tahap-10-akun-realistis-dan-verifikasi` | 30 Des 2026 | Akun pengujian bernama seperti orang sungguhan, 32 akun `uji…` dibersihkan, flow 05, 07, 10 diulang dan lulus | Sebagian: flow 11, 13, 14 menunggu diulang |
 
 > Semua tahap dibuat dari riwayat commit yang sama (tanpa menulis ulang riwayat), jadi `main` memuat semuanya.
 
 ---
 
 # Riwayat Pengerjaan per Tahap
+
+## Tahap 10 — branch `tahap-10-akun-realistis-dan-verifikasi`
+
+### Deskripsi
+Akun yang dibuat saat pengujian kini terlihat seperti orang sungguhan mendaftar, bukan `uji123` dengan nama "Penguji".
+
+### Yang dikerjakan
+* `_pilih_nama.js` memilih satu dari 12 nama lengkap yang wajar dan membuat nama akun `nama.belakang` + tiga angka (mis. `maya.sari418`).
+* Judul dan isi karya (flow 10), nama yang diubah (flow 13), dan akun buatan admin (flow 14) juga memakai data bernada nyata.
+* 32 akun `uji…`/`uatadm…` lama dihapus dari database (setelah backup); tersisa 15 akun bawaan bernama realistis dan akun dari run baru.
+* Run ulang setelah perubahan: **05 (Kakoin), 07 (login, termasuk admin), 10 (Karya Saya) lulus**.
+
+### Belum selesai
+Flow 11, 13, dan 14 sudah diubah tetapi **belum dijalankan** dalam bentuk barunya (batch dihentikan karena memori komputer hampir habis).
+Bukti dan laporan Excel untuk fitur itu masih dari run sebelumnya.
 
 ## Tahap 9 — branch `tahap-9-dokumentasi-readme-dan-screenshot`
 Merapikan dokumentasi GitHub: tabel cabang, ringkasan tiap tahap, dan tangkapan layar di folder [`screenshot/`](screenshot).
@@ -92,7 +108,7 @@ u-admin   admin     Admin KaryaKarsa            u-budi    budi.santoso      Budi
 ### Pengujian
 * `api_smoke_test.php`: **138 LULUS, 0 GAGAL** (125 lama + 13 butir pemisahan admin).
 * Login lewat API: pembaca baru berhasil, akun nonaktif ditolak ("Akun dinonaktifkan oleh admin"), admin berhasil dengan peran ADMIN.
-* **Belum terverifikasi lewat aplikasi:** flow Maestro 07 dan 14 yang dijalankan setelah perubahan ini tidak valid karena emulator dipakai aplikasi lain; perlu diulang.
+* **Verifikasi lewat aplikasi:** flow Maestro 07 (login pembaca dan admin) dijalankan ulang setelah perubahan ini dan **lulus**. Flow 14 (admin) belum diulang setelah pemisahan.
 
 ## Tahap 6 — branch `tahap-6-perbaikan-temuan-uat`
 
