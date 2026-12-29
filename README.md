@@ -230,7 +230,7 @@ luar: seluruh cover karya dan panel komik digambar secara prosedural memakai Com
 1. **Salin proyek** ke komputer, lalu buka foldernya:
 
    ```
-   D:\KULIAH\semester 7\PAK TRIYONO\TUGAS\KaryaKarsaClone
+   KaryaKarsaClone
    ```
 
 2. **Buka melalui Android Studio** — `File ▸ Open…` lalu pilih folder di atas.
@@ -399,7 +399,7 @@ curl -Ls "https://get.maestro.mobile.dev" | bash
 Jalankan skenario:
 
 ```bash
-cd "D:\KULIAH\semester 7\PAK TRIYONO\TUGAS\KaryaKarsaClone"
+cd "KaryaKarsaClone"
 
 maestro test .maestro/01_navigasi.yaml      # pengujian navigasi
 maestro test .maestro/02_pencarian.yaml     # pengujian pencarian
