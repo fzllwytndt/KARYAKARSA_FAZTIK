@@ -12,10 +12,11 @@ appId: com.scriptsmiths.karyakarsa
 - tapOn:
     text: "Allow"
     optional: true
-- evalScript: ${output.akunUji = 'uji' + String(Date.now()).slice(-9)}
+# Identitas dipilih seperti orang sungguhan (lihat _pilih_nama.js): nama lengkap + nama akun nama.belakang123.
+- runScript: _pilih_nama.js
 - tapOn: "Daftar akun pembaca"
 - tapOn: "Kolom nama tampilan"
-- inputText: "Penguji Maestro"
+- inputText: ${output.namaUji}
 - hideKeyboard
 - tapOn: "Kolom nama akun"
 - inputText: ${output.akunUji}

@@ -52,7 +52,7 @@ name: 07 Masuk, Daftar, dan Keluar
 # 5. Validasi pendaftaran: nama akun terlalu pendek
 - tapOn: "Daftar akun pembaca"
 - tapOn: "Kolom nama tampilan"
-- inputText: "Penguji"
+- inputText: "Dewi Anggraini"
 - hideKeyboard
 - tapOn: "Kolom nama akun"
 - eraseText: 20

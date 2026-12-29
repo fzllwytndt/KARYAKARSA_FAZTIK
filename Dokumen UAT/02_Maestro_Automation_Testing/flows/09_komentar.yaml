@@ -36,7 +36,7 @@ name: 09 Komentar Bab
 # (lihat Dokumen UAT/01_Dokumentasi_Testing_Seluruh_Fitur, kasus uji komentar negatif).
 
 # Hapus komentar sendiri (tanpa dialog konfirmasi: komentar langsung terhapus)
-- tapOn: "Hapus komentar Penguji Maestro"
+- tapOn: "Hapus komentar ${output.namaUji}"
 - extendedWaitUntil:
     visible: "Belum ada komentar di bab ini.*"
     timeout: 15000
