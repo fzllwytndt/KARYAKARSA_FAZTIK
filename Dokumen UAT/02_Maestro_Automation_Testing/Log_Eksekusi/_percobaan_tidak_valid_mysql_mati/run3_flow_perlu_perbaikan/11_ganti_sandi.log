@@ -1,0 +1,90 @@
+Running on emulator-5554
+ > Flow 11 UAT Ganti Kata Sandi
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::arrayBaseOffset has been called by com.google.protobuf.UnsafeUtil$MemoryAccessor (file:/C:/Users/asus/tools/maestro/maestro/lib/protobuf-java-3.25.9.jar)
+WARNING: Please consider reporting this to the maintainers of class com.google.protobuf.UnsafeUtil$MemoryAccessor
+WARNING: sun.misc.Unsafe::arrayBaseOffset will be removed in a future release
+Launch app "com.scriptsmiths.karyakarsa" with clear state... COMPLETED
+Run _daftar_baru.yaml...
+  Assert that "Selamat datang" is visible... COMPLETED
+  Tap on (Optional) "Allow"... WARNED
+  Run ${output.akunUji = 'uji' + String(Date.now()).slice(-9)}... COMPLETED
+  Tap on "Daftar akun pembaca"... COMPLETED
+  Tap on "Kolom nama tampilan"... COMPLETED
+  Input text Penguji Maestro... COMPLETED
+  Hide Keyboard... COMPLETED
+  Tap on "Kolom nama akun"... COMPLETED
+  Input text ${output.akunUji}... COMPLETED
+  Hide Keyboard... COMPLETED
+  Tap on "Kolom kata sandi"... COMPLETED
+  Input text sandi12345... COMPLETED
+  Hide Keyboard... COMPLETED
+  Tap on "Tombol Daftar & Masuk"... COMPLETED
+  Assert that "Jelajahi Genre" is visible... COMPLETED
+Run _daftar_baru.yaml... COMPLETED
+Tap on "Tab Profil"... COMPLETED
+Scrolling DOWN until "Ganti kata sandi" is visible with speed 40, visibility percentage 100%, timeout 20000 ms, with centering disabled... COMPLETED
+Tap on "Ganti kata sandi"... COMPLETED
+Assert that "Kata sandi lama" is visible... COMPLETED
+Tap on "Kolom Kata sandi lama"... COMPLETED
+Input text salah12345... COMPLETED
+Hide Keyboard... COMPLETED
+Tap on "Kolom Kata sandi baru"... COMPLETED
+Input text baru12345... COMPLETED
+Hide Keyboard... COMPLETED
+Tap on "Kolom Ulangi kata sandi baru"... COMPLETED
+Input text baru12345... COMPLETED
+Hide Keyboard... COMPLETED
+Tap on "Simpan kata sandi baru"... COMPLETED
+Assert that "Kata sandi lama salah" is visible... COMPLETED
+Take screenshot 11-01_sandi_lama_salah... COMPLETED
+Tap on "Kolom Kata sandi lama"... COMPLETED
+Erase 20 characters... COMPLETED
+Input text sandi12345... COMPLETED
+Hide Keyboard... COMPLETED
+Tap on "Kolom Ulangi kata sandi baru"... COMPLETED
+Erase 20 characters... COMPLETED
+Input text beda12345... COMPLETED
+Hide Keyboard... COMPLETED
+Tap on "Simpan kata sandi baru"... COMPLETED
+Assert that "Kata sandi baru dan konfirmasinya tidak sama" is visible... COMPLETED
+Take screenshot 11-02_konfirmasi_beda... COMPLETED
+Tap on "Kolom Kata sandi baru"... COMPLETED
+Erase 20 characters... COMPLETED
+Input text abc... COMPLETED
+Hide Keyboard... COMPLETED
+Tap on "Kolom Ulangi kata sandi baru"... COMPLETED
+Erase 20 characters... COMPLETED
+Input text abc... COMPLETED
+Hide Keyboard... COMPLETED
+Tap on "Simpan kata sandi baru"... COMPLETED
+Assert that "Pesan kesalahan ganti sandi" is visible... COMPLETED
+Take screenshot 11-03_sandi_pendek... COMPLETED
+Tap on "Kolom Kata sandi baru"... COMPLETED
+Erase 20 characters... COMPLETED
+Input text baru12345... COMPLETED
+Hide Keyboard... COMPLETED
+Tap on "Kolom Ulangi kata sandi baru"... COMPLETED
+Erase 20 characters... COMPLETED
+Input text baru12345... COMPLETED
+Hide Keyboard... COMPLETED
+Tap on "Simpan kata sandi baru"... COMPLETED
+Assert that "Simpan kata sandi baru" is not visible... COMPLETED
+Take screenshot 11-04_sandi_diganti... COMPLETED
+Scrolling DOWN until "Keluar dari akun" is visible with speed 40, visibility percentage 100%, timeout 20000 ms, with centering disabled... COMPLETED
+Tap on "Keluar dari akun"... COMPLETED
+Assert that "Keluar dari akun ini?" is visible... FAILED
+
+Assertion is false: "Keluar dari akun ini?" is visible
+
+Assertion '"Keluar dari akun ini?" is visible' failed. Check the UI hierarchy in debug artifacts to verify the element state and properties.
+
+Possible causes:
+- Element selector may be incorrect - check if there are similar elements with slightly different names/properties.
+- Element may be temporarily unavailable due to loading state
+- This could be a real regression that needs to be addressed
+
+==== Debug output (logs & screenshots) ====
+
+D:\KULIAH\semester 7\PAK TRIYONO\TUGAS\KaryaKarsaClone\Dokumen UAT\02_Maestro_Automation_Testing\Log_Eksekusi\11_ganti_sandi\2026-12-25_231144
+EXIT=1 DURASI=256s

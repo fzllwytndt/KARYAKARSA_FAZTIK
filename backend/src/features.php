@@ -26,11 +26,9 @@ function userOpsional(): ?array
 {
     $token = bearerToken();
     if ($token === null) return null;
-    $st = db()->prepare('SELECT * FROM auth_tokens WHERE token_hash = ? LIMIT 1');
-    $st->execute([hash('sha256', $token)]);
-    $row = $st->fetch();
-    if (!$row || (int) $row['expires_at'] < nowMs()) return null;
-    $user = findUserById($row['user_id']);
+    $sesi = sesiDariToken($token);
+    if (!$sesi || $sesi['expires_at'] < nowMs()) return null;
+    $user = $sesi['akun'];
     return ($user && (int) $user['is_active']) ? $user : null;
 }
 
@@ -147,7 +145,7 @@ function listReviews(string $workId): void
 
 function putReview(string $workId): void
 {
-    $user = requireAuth();
+    $user = requirePembaca();
     $work = karyaAtau404($workId);
     if ($work['owner_id'] !== null && $work['owner_id'] === $user['id']) {
         fail(403, 'OWN_WORK', 'Penulis tidak dapat menilai karyanya sendiri');
@@ -189,7 +187,7 @@ function putReview(string $workId): void
 
 function deleteMyReview(string $workId): void
 {
-    $user = requireAuth();
+    $user = requirePembaca();
     karyaAtau404($workId);
     $punya = ambilUlasan('v.work_id = ? AND v.user_id = ?', [$workId, $user['id']]);
     if (!$punya) fail(404, 'NOT_FOUND', 'Kamu belum menulis ulasan untuk karya ini');
@@ -271,7 +269,7 @@ function listComments(string $workId, int $nomor): void
 
 function createComment(string $workId, int $nomor): void
 {
-    $user = requireAuth();
+    $user = requirePembaca();
     $work = babAtau404($workId, $nomor);
     $isi = jsonBody()['body'] ?? '';
     if (!is_string($isi)) fail(422, 'VALIDATION', 'Isi komentar harus berupa teks');
@@ -334,10 +332,10 @@ function changePassword(): void
     if ($e = periksaSandi($baru)) fail(422, 'VALIDATION', $e);
     if ($baru === $lama) fail(422, 'VALIDATION', 'Kata sandi baru tidak boleh sama dengan yang lama');
 
-    db()->prepare('UPDATE users SET password_hash = ? WHERE id = ?')
+    db()->prepare('UPDATE ' . tabelAkun($user) . ' SET password_hash = ? WHERE id = ?')
         ->execute([password_hash($baru, PASSWORD_BCRYPT), $user['id']]);
     // Sesi di perangkat lain dicabut; sesi yang sedang dipakai tetap berlaku.
-    db()->prepare('DELETE FROM auth_tokens WHERE user_id = ? AND token_hash <> ?')
+    db()->prepare('DELETE FROM ' . tabelToken($user) . ' WHERE user_id = ? AND token_hash <> ?')
         ->execute([$user['id'], $user['_token_hash']]);
     ok('Kata sandi diganti');
 }
@@ -437,7 +435,7 @@ function resetPassword(): void
 
 function getState(): void
 {
-    $user = requireAuth();
+    $user = requirePembaca();
     $st = db()->prepare('SELECT * FROM user_state WHERE user_id = ?');
     $st->execute([$user['id']]);
     $row = $st->fetch();
@@ -479,7 +477,7 @@ function teksState(mixed $v, int $maks, bool $boleKosong = false): ?string
 
 function putState(): void
 {
-    $user = requireAuth();
+    $user = requirePembaca();
     $mentah = file_get_contents('php://input');
     if ($mentah === false || strlen($mentah) > MAKS_UKURAN_STATE) {
         fail(422, 'VALIDATION', 'Ukuran data melebihi 1 MB');

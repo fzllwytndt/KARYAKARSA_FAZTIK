@@ -227,7 +227,7 @@ try {
     $kC = $r['data']['comment']['id'] ?? 0;
     t('Komentar penulis ditandai isWorkOwner', $s === 201 && $r['data']['comment']['isWorkOwner'] === true && $r['data']['total'] === 3);
     [$s, $r] = req('POST', "/api/works/$karya/chapters/2/comments", ['body' => 'Komentar admin bab 2'], $adminToken);
-    t('Admin dapat berkomentar', $s === 201);
+    t('Admin tidak punya komentar (akun terpisah) -> 403 ADMIN_NOT_ALLOWED', $s === 403 && kode($r) === 'ADMIN_NOT_ALLOWED');
 
     [$s, $r] = req('GET', "/api/works/$karya/chapters/1/comments");
     $ids = array_column($r['data']['comments'] ?? [], 'id');
@@ -415,6 +415,42 @@ try {
     req('PUT', '/api/me/state', $panjang, $tokenState);
     [$s, $r] = req('GET', '/api/me/state', null, $tokenState);
     t('Teks description dipotong ke 200 karakter', mb_strlen($r['data']['transactions'][0]['description'] ?? '') === 200);
+
+    // ------------------------------------------------------------------ pemisahan admin dan pembaca
+    echo "== Admin terpisah dari pembaca\n";
+    [$s, $r] = req('GET', '/api/health');
+    t('Health memisahkan hitungan admin dan pembaca', $s === 200 && ($r['data']['totalAdmin'] ?? 0) >= 1
+        && ($r['data']['totalPembaca'] ?? 0) >= 1 && $r['data']['totalAkun'] === $r['data']['totalAdmin'] + $r['data']['totalPembaca']);
+    $usernameAdminBaru = 'adm' . $acak;
+    [$s, $r] = req('POST', '/api/users', ['username' => $usernameAdminBaru, 'password' => 'sandi123', 'displayName' => 'Admin Uji', 'role' => 'ADMIN'], $adminToken);
+    $adminBaruId = $r['data']['id'] ?? '';
+    if ($adminBaruId !== '') $akunUji[] = $adminBaruId;
+    t('Admin baru dibuat -> 201, peran ADMIN, id berawalan a-', $s === 201 && ($r['data']['role'] ?? '') === 'ADMIN' && str_starts_with($adminBaruId, 'a-'), "HTTP $s");
+    [$s, $r] = req('POST', '/api/auth/login', ['username' => $usernameAdminBaru, 'password' => 'sandi123']);
+    $tokenAdminBaru = $r['data']['token'] ?? '';
+    t('Admin baru bisa masuk, peran ADMIN', $s === 200 && ($r['data']['user']['role'] ?? '') === 'ADMIN', "HTTP $s");
+    [$s, $r] = req('GET', '/api/auth/me', null, $tokenAdminBaru);
+    t('Token admin valid di /auth/me', $s === 200 && ($r['data']['role'] ?? '') === 'ADMIN');
+    [$s, $r] = req('POST', '/api/auth/register', ['username' => $usernameAdminBaru, 'password' => 'sandi123', 'displayName' => 'Peniru Admin']);
+    t('Daftar pembaca dengan nama akun milik admin -> 409 USERNAME_TAKEN', $s === 409 && kode($r) === 'USERNAME_TAKEN');
+    [$s, $r] = req('GET', '/api/users?q=' . $usernameAdminBaru, null, $adminToken);
+    t('Daftar akun menampilkan admin dengan peran ADMIN', $s === 200 && count($r['data'] ?? []) === 1 && $r['data'][0]['role'] === 'ADMIN');
+    [$s, $r] = req('PUT', "/api/users/$adminBaruId", ['role' => 'USER'], $adminToken);
+    t('Mengubah peran admin -> 409 ROLE_LOCKED', $s === 409 && kode($r) === 'ROLE_LOCKED');
+    [$s, $r] = req('PUT', "/api/works/$karya/reviews", ['rating' => 5, 'body' => 'Ulasan dari admin'], $tokenAdminBaru);
+    t('Admin menulis ulasan -> 403 ADMIN_NOT_ALLOWED', $s === 403 && kode($r) === 'ADMIN_NOT_ALLOWED');
+    [$s, $r] = req('GET', '/api/me/state', null, $tokenAdminBaru);
+    t('Admin membaca data pembaca -> 403 ADMIN_NOT_ALLOWED', $s === 403 && kode($r) === 'ADMIN_NOT_ALLOWED');
+    [$s, $r] = req('GET', '/api/admin/sessions', null, $adminToken);
+    $adaSesiAdmin = false;
+    foreach ($r['data'] ?? [] as $baris) {
+        if ($baris['username'] === $usernameAdminBaru && $baris['role'] === 'ADMIN') $adaSesiAdmin = true;
+    }
+    t('Sesi aktif memuat sesi admin baru', $s === 200 && $adaSesiAdmin);
+    [$s, $r] = req('POST', '/api/auth/logout', null, $tokenAdminBaru);
+    t('Admin keluar -> 200', $s === 200);
+    [$s, $r] = req('GET', '/api/auth/me', null, $tokenAdminBaru);
+    t('Token admin setelah keluar -> 401', $s === 401);
 } finally {
     echo "== Pembersihan\n";
     bersihkan();

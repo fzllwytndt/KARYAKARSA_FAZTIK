@@ -1,0 +1,106 @@
+# Flow 14 — UAT: Admin (dasbor, kelola pengguna, kelola karya)
+# Positif : dasbor tampil, tambah akun, cari akun, hapus akun, lihat dan cari karya.
+# Negatif : batal hapus tidak menghapus akun; akun dengan nama sama ditolak.
+appId: com.scriptsmiths.karyakarsa
+name: 14 UAT Admin
+---
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible: "Selamat datang"
+    timeout: 25000
+- tapOn:
+    text: "Allow"
+    optional: true
+- evalScript: ${output.akunAdminUji = 'uatadm' + String(Date.now()).slice(-6)}
+- tapOn: "Kolom nama akun"
+- inputText: "admin"
+- hideKeyboard
+- tapOn: "Kolom kata sandi"
+- inputText: "admin123"
+- hideKeyboard
+- tapOn: "Tombol Masuk"
+- extendedWaitUntil:
+    visible: "Mode Admin"
+    timeout: 25000
+- assertVisible: "Ringkasan Data"
+- assertVisible: "Total karya.*"
+- takeScreenshot: 14-01_dasbor_admin
+
+# Kelola pengguna
+- tapOn: "Pengguna"
+- extendedWaitUntil:
+    visible: "Kelola Pengguna"
+    timeout: 20000
+- takeScreenshot: 14-02_kelola_pengguna
+- tapOn: "Tambah akun baru"
+- tapOn: "Kolom nama tampilan akun"
+- inputText: "Akun Uji Admin"
+- hideKeyboard
+- tapOn: "Kolom nama akun"
+- inputText: ${output.akunAdminUji}
+- hideKeyboard
+- tapOn: "Kolom kata sandi akun"
+- inputText: "sandi12345"
+- hideKeyboard
+- takeScreenshot: 14-03_form_tambah_akun
+- tapOn: "Simpan akun"
+- extendedWaitUntil:
+    visible: "Akun ${output.akunAdminUji}"
+    timeout: 20000
+- takeScreenshot: 14-04_akun_ditambahkan
+
+# Negatif: nama akun yang sama ditolak
+- tapOn: "Tambah akun baru"
+- tapOn: "Kolom nama tampilan akun"
+- inputText: "Duplikat"
+- hideKeyboard
+- tapOn: "Kolom nama akun"
+- inputText: ${output.akunAdminUji}
+- hideKeyboard
+- tapOn: "Kolom kata sandi akun"
+- inputText: "sandi12345"
+- hideKeyboard
+- tapOn: "Simpan akun"
+- assertVisible: "Nama akun .* sudah dipakai"
+- takeScreenshot: 14-05_nama_akun_duplikat
+# Dialog tetap terbuka dengan pesan di dalamnya (TMN-02 diperbaiki); tutup dengan Batal.
+- tapOn: "Batal"
+
+# Cari akun
+- tapOn: "Kolom pencarian pengguna"
+- inputText: ${output.akunAdminUji}
+- hideKeyboard
+- assertVisible: "Akun ${output.akunAdminUji}"
+
+# Negatif: batal hapus; lalu hapus sungguhan
+- tapOn: "Hapus akun ${output.akunAdminUji}"
+- assertVisible: "Hapus akun ${output.akunAdminUji}?"
+- takeScreenshot: 14-06_dialog_hapus_akun
+- tapOn: "Batal"
+- assertVisible: "Akun ${output.akunAdminUji}"
+- tapOn: "Hapus akun ${output.akunAdminUji}"
+- tapOn: "Hapus"
+- extendedWaitUntil:
+    notVisible: "Akun ${output.akunAdminUji}"
+    timeout: 20000
+- takeScreenshot: 14-07_akun_terhapus
+
+# Kelola karya
+- tapOn: "Karya"
+- extendedWaitUntil:
+    visible: "Kelola Karya"
+    timeout: 20000
+- tapOn: "Kolom pencarian karya admin"
+- inputText: "Naga"
+- hideKeyboard
+- assertVisible: "Naga Kecil di Atap"
+- takeScreenshot: 14-08_kelola_karya_cari
+
+# Keluar dari mode admin
+- tapOn: "Dasbor"
+- tapOn: "Keluar dari admin"
+- tapOn: "Keluar"
+- extendedWaitUntil:
+    visible: "Selamat datang"
+    timeout: 20000

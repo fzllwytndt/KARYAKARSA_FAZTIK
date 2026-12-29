@@ -1,0 +1,122 @@
+# Flow 07 — Pengujian Masuk, Daftar, dan Keluar
+# Menguji validasi form, pesan galat tiap kemungkinan gagal masuk, pemisahan peran
+# User/Admin, pendaftaran, masuk berhasil, dan keluar dari akun.
+# Prasyarat: backend menyala dan akun bawaan ada (faztik/faztik123, admin/admin123).
+appId: com.scriptsmiths.karyakarsa
+name: 07 Masuk, Daftar, dan Keluar
+---
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible: "Selamat datang"
+    timeout: 20000
+# Android 17 meminta izin "jaringan lokal" untuk menghubungi server di komputer pengembang
+- tapOn:
+    text: "Allow"
+    optional: true
+- assertVisible: "Masuk"
+- assertNotVisible: "Pilih peran.*"
+
+# 1. Validasi form kosong
+- tapOn: "Tombol Masuk"
+- assertVisible: "Nama akun belum diisi"
+
+- tapOn: "Kolom nama akun"
+- inputText: "faztik"
+- hideKeyboard
+- tapOn: "Tombol Masuk"
+- assertVisible: "Kata sandi belum diisi"
+
+# 2. Kata sandi salah
+- tapOn: "Kolom kata sandi"
+- inputText: "salahsandi"
+- hideKeyboard
+- tapOn: "Tombol Masuk"
+- extendedWaitUntil:
+    visible: "Kata sandi salah"
+    timeout: 15000
+
+# 3. Nama akun tidak terdaftar
+- tapOn: "Kolom nama akun"
+- eraseText: 20
+- inputText: "tidakada99"
+- hideKeyboard
+- tapOn: "Tombol Masuk"
+- extendedWaitUntil:
+    visible: "Nama akun tidak terdaftar"
+    timeout: 15000
+
+# 4. Pendaftaran tersedia, dan tidak ada pilihan peran di halaman masuk
+- assertVisible: "Daftar akun pembaca"
+
+# 5. Validasi pendaftaran: nama akun terlalu pendek
+- tapOn: "Daftar akun pembaca"
+- tapOn: "Kolom nama tampilan"
+- inputText: "Penguji"
+- hideKeyboard
+- tapOn: "Kolom nama akun"
+- eraseText: 20
+- inputText: "abc"
+- hideKeyboard
+- tapOn: "Kolom kata sandi"
+- eraseText: 20
+- inputText: "sandi12345"
+- hideKeyboard
+- tapOn: "Tombol Daftar & Masuk"
+- assertVisible: "Nama akun minimal 4 karakter"
+- tapOn: "Kembali ke halaman masuk"
+
+# 6. Akun pembaca masuk ke beranda pembaca
+- tapOn: "Kolom nama akun"
+- eraseText: 20
+- inputText: "faztik"
+- hideKeyboard
+- tapOn: "Kolom kata sandi"
+- eraseText: 20
+- inputText: "faztik123"
+- hideKeyboard
+- tapOn: "Tombol Masuk"
+- extendedWaitUntil:
+    visible: "Jelajahi Genre"
+    timeout: 20000
+
+# Sesi bertahan setelah aplikasi ditutup dan dibuka lagi
+- stopApp
+- launchApp:
+    clearState: false
+- extendedWaitUntil:
+    visible: "Jelajahi Genre"
+    timeout: 20000
+
+# 7. Keluar dari akun kembali ke halaman masuk
+- tapOn: "Tab Profil"
+- scrollUntilVisible:
+    element: "Keluar dari akun"
+    direction: DOWN
+- tapOn: "Keluar dari akun"
+- assertVisible: "Keluar dari akun ini?"
+- tapOn: "Keluar"
+- extendedWaitUntil:
+    visible: "Selamat datang"
+    timeout: 20000
+
+# 8. Akun admin memakai halaman masuk yang sama dan otomatis diarahkan ke dasbor admin
+- tapOn: "Kolom nama akun"
+- inputText: "admin"
+- hideKeyboard
+- tapOn: "Kolom kata sandi"
+- inputText: "admin123"
+- hideKeyboard
+- tapOn: "Tombol Masuk"
+- extendedWaitUntil:
+    visible: "Mode Admin"
+    timeout: 20000
+- assertVisible: "Ringkasan Data"
+- assertNotVisible: "Jelajahi Genre"
+
+# Keluar dari mode admin kembali ke halaman masuk
+- tapOn: "Keluar dari admin"
+- tapOn: "Keluar"
+- extendedWaitUntil:
+    visible: "Selamat datang"
+    timeout: 20000

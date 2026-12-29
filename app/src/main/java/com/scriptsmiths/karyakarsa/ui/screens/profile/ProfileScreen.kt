@@ -96,277 +96,289 @@ fun ProfileScreen(
         viewModel.messages.collect { pesan -> snackbarHostState.showSnackbar(pesan) }
     }
 
+    // Snackbar di atas layar: di bawah, ia menutupi tombol "Keluar dari akun" tepat setelah
+    // ganti kata sandi sehingga ketukan pertama mengenai snackbar, bukan tombolnya.
     Scaffold(
-        modifier = modifier,
-        snackbarHost = { SnackbarHost(snackbarHostState) }
+        modifier = modifier
     ) { padding ->
-        Column(
+        Box(
             modifier = Modifier
                 .fillMaxSize()
                 .padding(padding)
-                .verticalScroll(rememberScrollState())
-                .padding(bottom = 28.dp)
         ) {
-            // Identitas pengguna
-            Row(
+            Column(
                 modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(UkuranKaryaKarsa.jarakTepi),
-                verticalAlignment = Alignment.CenterVertically
+                    .fillMaxSize()
+                    .verticalScroll(rememberScrollState())
+                    .padding(bottom = 28.dp)
             ) {
-                Box(
+                // Identitas pengguna
+                Row(
                     modifier = Modifier
-                        .size(66.dp)
-                        .clip(RoundedCornerShape(33.dp))
-                        .background(MaterialTheme.colorScheme.primaryContainer),
-                    contentAlignment = Alignment.Center
+                        .fillMaxWidth()
+                        .padding(UkuranKaryaKarsa.jarakTepi),
+                    verticalAlignment = Alignment.CenterVertically
                 ) {
-                    Text(
-                        text = state.initial,
-                        fontSize = 24.sp,
-                        fontWeight = FontWeight.Bold,
-                        color = MaterialTheme.colorScheme.onPrimaryContainer
-                    )
-                }
-                Spacer(Modifier.width(14.dp))
-                Column(modifier = Modifier.weight(1f)) {
-                    Text(
-                        text = state.displayName,
-                        style = MaterialTheme.typography.titleLarge,
-                        modifier = Modifier.semantics { contentDescription = "Nama pengguna" }
-                    )
-                    Row(verticalAlignment = Alignment.CenterVertically) {
+                    Box(
+                        modifier = Modifier
+                            .size(66.dp)
+                            .clip(RoundedCornerShape(33.dp))
+                            .background(MaterialTheme.colorScheme.primaryContainer),
+                        contentAlignment = Alignment.Center
+                    ) {
                         Text(
-                            text = if (state.username.isEmpty()) {
-                                "Pembaca KARYAKARSA FAZTIK"
-                            } else {
-                                "@${state.username}"
-                            },
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                            text = state.initial,
+                            fontSize = 24.sp,
+                            fontWeight = FontWeight.Bold,
+                            color = MaterialTheme.colorScheme.onPrimaryContainer
                         )
-                        Spacer(Modifier.width(6.dp))
-                        GenreTag(label = state.role.label, highlight = true)
                     }
-                    Spacer(Modifier.height(8.dp))
-                    KakoinPill(balance = state.kakoinBalance, onClick = onGoToKakoin)
+                    Spacer(Modifier.width(14.dp))
+                    Column(modifier = Modifier.weight(1f)) {
+                        Text(
+                            text = state.displayName,
+                            style = MaterialTheme.typography.titleLarge,
+                            modifier = Modifier.semantics { contentDescription = "Nama pengguna" }
+                        )
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            Text(
+                                text = if (state.username.isEmpty()) {
+                                    "Pembaca KARYAKARSA FAZTIK"
+                                } else {
+                                    "@${state.username}"
+                                },
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                            Spacer(Modifier.width(6.dp))
+                            GenreTag(label = state.role.label, highlight = true)
+                        }
+                        Spacer(Modifier.height(8.dp))
+                        KakoinPill(balance = state.kakoinBalance, onClick = onGoToKakoin)
+                    }
+                    IconButton(
+                        onClick = {
+                            namaSementara = state.displayName
+                            sedangUbahNama = true
+                        },
+                        modifier = Modifier.semantics { contentDescription = "Ubah nama tampilan" }
+                    ) {
+                        Icon(imageVector = Icons.Filled.Edit, contentDescription = null)
+                    }
                 }
-                IconButton(
-                    onClick = {
-                        namaSementara = state.displayName
-                        sedangUbahNama = true
-                    },
-                    modifier = Modifier.semantics { contentDescription = "Ubah nama tampilan" }
+
+                // Statistik
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(horizontal = UkuranKaryaKarsa.jarakTepi),
+                    horizontalArrangement = Arrangement.spacedBy(10.dp)
                 ) {
-                    Icon(imageVector = Icons.Filled.Edit, contentDescription = null)
-                }
-            }
-
-            // Statistik
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(horizontal = UkuranKaryaKarsa.jarakTepi),
-                horizontalArrangement = Arrangement.spacedBy(10.dp)
-            ) {
-                KotakStatistik(
-                    label = "Tersimpan",
-                    nilai = state.savedCount.toString(),
-                    icon = Icons.Filled.Bookmark,
-                    modifier = Modifier.weight(1f)
-                )
-                KotakStatistik(
-                    label = "Dibaca",
-                    nilai = state.readCount.toString(),
-                    icon = Icons.AutoMirrored.Filled.MenuBook,
-                    modifier = Modifier.weight(1f)
-                )
-                KotakStatistik(
-                    label = "Bab terbuka",
-                    nilai = state.unlockedCount.toString(),
-                    icon = Icons.Filled.LockOpen,
-                    modifier = Modifier.weight(1f)
-                )
-            }
-
-            Spacer(Modifier.height(14.dp))
-
-            // Pintasan ke halaman karya unggahan sendiri
-            KartuKaryaSaya(
-                jumlah = state.uploadedCount,
-                onClick = onKaryaSaya,
-                modifier = Modifier.padding(horizontal = UkuranKaryaKarsa.jarakTepi)
-            )
-
-            Spacer(Modifier.height(14.dp))
-
-            // Status sinkronisasi data akun ke server
-            if (state.sinkron.aktif) {
-                KartuSinkronisasi(
-                    status = state.sinkron,
-                    onSinkronkan = viewModel::sinkronkanSekarang,
-                    modifier = Modifier.padding(horizontal = UkuranKaryaKarsa.jarakTepi)
-                )
-                Spacer(Modifier.height(14.dp))
-            }
-
-            // Mode tampilan (terang / gelap / ikuti sistem)
-            BagianTampilan(
-                mode = state.themeMode,
-                onPilih = viewModel::setThemeMode,
-                modifier = Modifier.padding(horizontal = UkuranKaryaKarsa.jarakTepi)
-            )
-
-            Spacer(Modifier.height(20.dp))
-
-            // Pengaturan baca
-            Column(modifier = Modifier.padding(horizontal = UkuranKaryaKarsa.jarakTepi)) {
-                Text(text = "Pengaturan Baca", style = MaterialTheme.typography.titleMedium)
-                Spacer(Modifier.height(8.dp))
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Text(
-                        text = "Ukuran teks",
-                        style = MaterialTheme.typography.bodyMedium,
+                    KotakStatistik(
+                        label = "Tersimpan",
+                        nilai = state.savedCount.toString(),
+                        icon = Icons.Filled.Bookmark,
                         modifier = Modifier.weight(1f)
                     )
-                    Text(
-                        text = "${state.fontSize.toInt()} sp",
-                        style = MaterialTheme.typography.labelLarge,
-                        color = MaterialTheme.colorScheme.primary
+                    KotakStatistik(
+                        label = "Dibaca",
+                        nilai = state.readCount.toString(),
+                        icon = Icons.AutoMirrored.Filled.MenuBook,
+                        modifier = Modifier.weight(1f)
+                    )
+                    KotakStatistik(
+                        label = "Bab terbuka",
+                        nilai = state.unlockedCount.toString(),
+                        icon = Icons.Filled.LockOpen,
+                        modifier = Modifier.weight(1f)
                     )
                 }
-                Slider(
-                    value = state.fontSize,
-                    onValueChange = viewModel::setFontSize,
-                    valueRange = UserPreferencesRepository.MIN_FONT_SIZE..
-                        UserPreferencesRepository.MAX_FONT_SIZE,
-                    steps = 11
+
+                Spacer(Modifier.height(14.dp))
+
+                // Pintasan ke halaman karya unggahan sendiri
+                KartuKaryaSaya(
+                    jumlah = state.uploadedCount,
+                    onClick = onKaryaSaya,
+                    modifier = Modifier.padding(horizontal = UkuranKaryaKarsa.jarakTepi)
                 )
-                Spacer(Modifier.height(6.dp))
-                Text(text = "Tema baca", style = MaterialTheme.typography.bodyMedium)
-                Spacer(Modifier.height(8.dp))
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    ReaderTheme.entries.forEach { pilihan ->
-                        FilterChip(
-                            selected = state.readerTheme == pilihan,
-                            onClick = { viewModel.setReaderTheme(pilihan) },
-                            label = { Text(pilihan.label) }
+
+                Spacer(Modifier.height(14.dp))
+
+                // Status sinkronisasi data akun ke server
+                if (state.sinkron.aktif) {
+                    KartuSinkronisasi(
+                        status = state.sinkron,
+                        onSinkronkan = viewModel::sinkronkanSekarang,
+                        modifier = Modifier.padding(horizontal = UkuranKaryaKarsa.jarakTepi)
+                    )
+                    Spacer(Modifier.height(14.dp))
+                }
+
+                // Mode tampilan (terang / gelap / ikuti sistem)
+                BagianTampilan(
+                    mode = state.themeMode,
+                    onPilih = viewModel::setThemeMode,
+                    modifier = Modifier.padding(horizontal = UkuranKaryaKarsa.jarakTepi)
+                )
+
+                Spacer(Modifier.height(20.dp))
+
+                // Pengaturan baca
+                Column(modifier = Modifier.padding(horizontal = UkuranKaryaKarsa.jarakTepi)) {
+                    Text(text = "Pengaturan Baca", style = MaterialTheme.typography.titleMedium)
+                    Spacer(Modifier.height(8.dp))
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Text(
+                            text = "Ukuran teks",
+                            style = MaterialTheme.typography.bodyMedium,
+                            modifier = Modifier.weight(1f)
+                        )
+                        Text(
+                            text = "${state.fontSize.toInt()} sp",
+                            style = MaterialTheme.typography.labelLarge,
+                            color = MaterialTheme.colorScheme.primary
+                        )
+                    }
+                    Slider(
+                        value = state.fontSize,
+                        onValueChange = viewModel::setFontSize,
+                        valueRange = UserPreferencesRepository.MIN_FONT_SIZE..
+                            UserPreferencesRepository.MAX_FONT_SIZE,
+                        steps = 11
+                    )
+                    Spacer(Modifier.height(6.dp))
+                    Text(text = "Tema baca", style = MaterialTheme.typography.bodyMedium)
+                    Spacer(Modifier.height(8.dp))
+                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        ReaderTheme.entries.forEach { pilihan ->
+                            FilterChip(
+                                selected = state.readerTheme == pilihan,
+                                onClick = { viewModel.setReaderTheme(pilihan) },
+                                label = { Text(pilihan.label) }
+                            )
+                        }
+                    }
+                }
+
+                Spacer(Modifier.height(22.dp))
+
+                // Identitas kelompok
+                Surface(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(horizontal = UkuranKaryaKarsa.jarakTepi),
+                    shape = RoundedCornerShape(UkuranKaryaKarsa.sudutKartu),
+                    color = MaterialTheme.colorScheme.surfaceVariant
+                ) {
+                    Column(modifier = Modifier.padding(16.dp)) {
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            Icon(
+                                imageVector = Icons.Filled.Groups,
+                                contentDescription = null,
+                                tint = MaterialTheme.colorScheme.primary,
+                                modifier = Modifier.size(18.dp)
+                            )
+                            Spacer(Modifier.width(8.dp))
+                            Text(
+                                text = "Kelompok 10 — ScriptSmiths",
+                                style = MaterialTheme.typography.titleSmall
+                            )
+                        }
+                        Spacer(Modifier.height(10.dp))
+                        listOf(
+                            "Rico Adicahyo Nirwikoro",
+                            "Muhammad Syarif",
+                            "Faizal Wiyatnodito"
+                        ).forEach { anggota ->
+                            Text(
+                                text = "• $anggota",
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                        }
+                        Spacer(Modifier.height(10.dp))
+                        Text(
+                            text = "KARYAKARSA FAZTIK v1.0 — replika pembelajaran untuk tugas mata " +
+                                "kuliah pengujian aplikasi mobile. Seluruh karya, cover, dan " +
+                                "transaksi di dalamnya adalah data contoh buatan kelompok.",
+                            style = MaterialTheme.typography.labelSmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
                     }
                 }
-            }
 
-            Spacer(Modifier.height(22.dp))
+                Spacer(Modifier.height(20.dp))
 
-            // Identitas kelompok
-            Surface(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(horizontal = UkuranKaryaKarsa.jarakTepi),
-                shape = RoundedCornerShape(UkuranKaryaKarsa.sudutKartu),
-                color = MaterialTheme.colorScheme.surfaceVariant
-            ) {
-                Column(modifier = Modifier.padding(16.dp)) {
-                    Row(verticalAlignment = Alignment.CenterVertically) {
+                // Reset data simulasi
+                Column(modifier = Modifier.padding(horizontal = UkuranKaryaKarsa.jarakTepi)) {
+                    Text(text = "Data Simulasi", style = MaterialTheme.typography.titleMedium)
+                    Spacer(Modifier.height(6.dp))
+                    Text(
+                        text = "Mengembalikan saldo, koleksi, progres baca, dan riwayat transaksi " +
+                            "ke kondisi awal. Berguna sebelum menjalankan ulang skenario pengujian.",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                    Spacer(Modifier.height(10.dp))
+                    Button(
+                        onClick = { konfirmasiReset = true },
+                        modifier = Modifier.semantics {
+                            contentDescription = "Reset data simulasi"
+                        }
+                    ) {
                         Icon(
-                            imageVector = Icons.Filled.Groups,
+                            imageVector = Icons.Filled.RestartAlt,
                             contentDescription = null,
-                            tint = MaterialTheme.colorScheme.primary,
                             modifier = Modifier.size(18.dp)
                         )
                         Spacer(Modifier.width(8.dp))
-                        Text(
-                            text = "Kelompok 10 — ScriptSmiths",
-                            style = MaterialTheme.typography.titleSmall
-                        )
+                        Text("Reset data simulasi")
                     }
-                    Spacer(Modifier.height(10.dp))
-                    listOf(
-                        "Rico Adicahyo Nirwikoro",
-                        "Muhammad Syarif",
-                        "Faizal Wiyatnodito"
-                    ).forEach { anggota ->
-                        Text(
-                            text = "• $anggota",
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant
-                        )
-                    }
-                    Spacer(Modifier.height(10.dp))
+
+                    Spacer(Modifier.height(18.dp))
+
+                    Text(text = "Akun", style = MaterialTheme.typography.titleMedium)
+                    Spacer(Modifier.height(6.dp))
                     Text(
-                        text = "KARYAKARSA FAZTIK v1.0 — replika pembelajaran untuk tugas mata " +
-                            "kuliah pengujian aplikasi mobile. Seluruh karya, cover, dan " +
-                            "transaksi di dalamnya adalah data contoh buatan kelompok.",
-                        style = MaterialTheme.typography.labelSmall,
+                        text = "Ganti kata sandi secara berkala. Keluar untuk berpindah akun atau masuk sebagai admin.",
+                        style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
-                }
-            }
-
-            Spacer(Modifier.height(20.dp))
-
-            // Reset data simulasi
-            Column(modifier = Modifier.padding(horizontal = UkuranKaryaKarsa.jarakTepi)) {
-                Text(text = "Data Simulasi", style = MaterialTheme.typography.titleMedium)
-                Spacer(Modifier.height(6.dp))
-                Text(
-                    text = "Mengembalikan saldo, koleksi, progres baca, dan riwayat transaksi " +
-                        "ke kondisi awal. Berguna sebelum menjalankan ulang skenario pengujian.",
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                )
-                Spacer(Modifier.height(10.dp))
-                Button(
-                    onClick = { konfirmasiReset = true },
-                    modifier = Modifier.semantics {
-                        contentDescription = "Reset data simulasi"
+                    Spacer(Modifier.height(10.dp))
+                    OutlinedButton(
+                        onClick = { dialogGantiSandi = true },
+                        modifier = Modifier.semantics { contentDescription = "Ganti kata sandi" }
+                    ) {
+                        Icon(
+                            imageVector = Icons.Filled.Lock,
+                            contentDescription = null,
+                            modifier = Modifier.size(18.dp)
+                        )
+                        Spacer(Modifier.width(8.dp))
+                        Text("Ganti kata sandi")
                     }
-                ) {
-                    Icon(
-                        imageVector = Icons.Filled.RestartAlt,
-                        contentDescription = null,
-                        modifier = Modifier.size(18.dp)
-                    )
-                    Spacer(Modifier.width(8.dp))
-                    Text("Reset data simulasi")
-                }
-
-                Spacer(Modifier.height(18.dp))
-
-                Text(text = "Akun", style = MaterialTheme.typography.titleMedium)
-                Spacer(Modifier.height(6.dp))
-                Text(
-                    text = "Ganti kata sandi secara berkala. Keluar untuk berpindah akun atau masuk sebagai admin.",
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                )
-                Spacer(Modifier.height(10.dp))
-                OutlinedButton(
-                    onClick = { dialogGantiSandi = true },
-                    modifier = Modifier.semantics { contentDescription = "Ganti kata sandi" }
-                ) {
-                    Icon(
-                        imageVector = Icons.Filled.Lock,
-                        contentDescription = null,
-                        modifier = Modifier.size(18.dp)
-                    )
-                    Spacer(Modifier.width(8.dp))
-                    Text("Ganti kata sandi")
-                }
-                Spacer(Modifier.height(8.dp))
-                OutlinedButton(
-                    onClick = { konfirmasiKeluar = true },
-                    modifier = Modifier.semantics { contentDescription = "Keluar dari akun" }
-                ) {
-                    Icon(
-                        imageVector = Icons.AutoMirrored.Filled.Logout,
-                        contentDescription = null,
-                        modifier = Modifier.size(18.dp)
-                    )
-                    Spacer(Modifier.width(8.dp))
-                    Text("Keluar dari akun")
+                    Spacer(Modifier.height(8.dp))
+                    OutlinedButton(
+                        onClick = { konfirmasiKeluar = true },
+                        modifier = Modifier.semantics { contentDescription = "Keluar dari akun" }
+                    ) {
+                        Icon(
+                            imageVector = Icons.AutoMirrored.Filled.Logout,
+                            contentDescription = null,
+                            modifier = Modifier.size(18.dp)
+                        )
+                        Spacer(Modifier.width(8.dp))
+                        Text("Keluar dari akun")
+                    }
                 }
             }
+            SnackbarHost(
+                hostState = snackbarHostState,
+                modifier = Modifier
+                    .align(Alignment.TopCenter)
+                    .padding(top = 8.dp)
+            )
         }
     }
 

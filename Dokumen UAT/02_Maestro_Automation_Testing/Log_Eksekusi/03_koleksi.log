@@ -1,0 +1,55 @@
+Running on emulator-5554
+ > Flow 03 Koleksi Karya Tersimpan
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::arrayBaseOffset has been called by com.google.protobuf.UnsafeUtil$MemoryAccessor (file:/C:/Users/asus/tools/maestro/maestro/lib/protobuf-java-3.25.9.jar)
+WARNING: Please consider reporting this to the maintainers of class com.google.protobuf.UnsafeUtil$MemoryAccessor
+WARNING: sun.misc.Unsafe::arrayBaseOffset will be removed in a future release
+Launch app "com.scriptsmiths.karyakarsa" with clear state... COMPLETED
+Run _daftar_baru.yaml...
+  Assert that "Selamat datang" is visible... COMPLETED
+  Tap on (Optional) "Allow"... WARNED
+  Run ${output.akunUji = 'uji' + String(Date.now()).slice(-9)}... COMPLETED
+  Tap on "Daftar akun pembaca"... COMPLETED
+  Tap on "Kolom nama tampilan"... COMPLETED
+  Input text Penguji Maestro... COMPLETED
+  Hide Keyboard... COMPLETED
+  Tap on "Kolom nama akun"... COMPLETED
+  Input text ${output.akunUji}... COMPLETED
+  Hide Keyboard... COMPLETED
+  Tap on "Kolom kata sandi"... COMPLETED
+  Input text sandi12345... COMPLETED
+  Hide Keyboard... COMPLETED
+  Tap on "Tombol Daftar & Masuk"... COMPLETED
+  Assert that "Jelajahi Genre" is visible... COMPLETED
+Run _daftar_baru.yaml... COMPLETED
+Tap on "Tab Koleksi"... COMPLETED
+Assert that "Koleksi masih kosong" is visible... COMPLETED
+Tap on "Tab Jelajah"... COMPLETED
+Tap on "Kolom pencarian karya"... COMPLETED
+Input text Naga... COMPLETED
+Hide Keyboard... COMPLETED
+Tap on "Karya Naga Kecil di Atap"... COMPLETED
+Assert that "Studio Rimba" is visible... COMPLETED
+Tap on "Tombol simpan koleksi"... COMPLETED
+Assert that "Disimpan ke koleksi" is visible... COMPLETED
+Tap on "Kembali"... COMPLETED
+Tap on "Tab Koleksi"... COMPLETED
+Assert that "Naga Kecil di Atap" is visible... COMPLETED
+Assert that "1 karya tersimpan" is visible... COMPLETED
+Stop com.scriptsmiths.karyakarsa... COMPLETED
+Launch app "com.scriptsmiths.karyakarsa"... COMPLETED
+Assert that "Jelajahi Genre" is visible... COMPLETED
+Tap on "Tab Koleksi"... COMPLETED
+Assert that "Naga Kecil di Atap" is visible... COMPLETED
+Assert that "1 karya tersimpan" is visible... COMPLETED
+Tap on "Karya Naga Kecil di Atap"... COMPLETED
+Assert that "Daftar Bab (4)" is visible... COMPLETED
+Tap on "Kembali"... COMPLETED
+Tap on "Hapus Naga Kecil di Atap dari koleksi"... COMPLETED
+Assert that "Hapus dari koleksi?" is visible... COMPLETED
+Tap on "Batal"... COMPLETED
+Assert that "Naga Kecil di Atap" is visible... COMPLETED
+Tap on "Hapus Naga Kecil di Atap dari koleksi"... COMPLETED
+Tap on "Hapus"... COMPLETED
+Assert that "Koleksi masih kosong" is visible... COMPLETED
+EXIT=0 DURASI=142s

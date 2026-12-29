@@ -1,0 +1,60 @@
+# Flow 02 — Pengujian Pencarian Lintas Genre
+# Menguji pencarian berdasarkan judul, berdasarkan nama penulis, filter kategori,
+# filter genre, serta pesan ketika karya tidak ditemukan.
+appId: com.scriptsmiths.karyakarsa
+name: 02 Pencarian Lintas Genre
+---
+- launchApp:
+    clearState: true
+- runFlow: _daftar_baru.yaml
+
+- tapOn: "Tab Jelajah"
+- assertVisible: "Kolom pencarian karya"
+
+# 1. Pencarian berdasarkan JUDUL
+- tapOn: "Kolom pencarian karya"
+- inputText: "Senja di Ujung"
+- hideKeyboard
+- assertVisible: "Senja di Ujung Tangga"
+- assertVisible: "1 karya ditemukan"
+
+# 2. Pencarian berdasarkan NAMA PENULIS
+- tapOn: "Hapus kata kunci"
+- tapOn: "Kolom pencarian karya"
+- inputText: "Rasendriya"
+- hideKeyboard
+- assertVisible: "Detektif Kampus"
+- assertVisible: "Hanif Rasendriya"
+
+# 3. Karya tidak ditemukan
+- tapOn: "Hapus kata kunci"
+- tapOn: "Kolom pencarian karya"
+- inputText: "qwerty tidak ada"
+- hideKeyboard
+- assertVisible: "Karya tidak ditemukan"
+- tapOn: "Hapus semua filter"
+
+# 4. Filter kategori Novel
+- tapOn: "Novel"
+- assertVisible: "Senja di Ujung Tangga"
+- assertNotVisible: "Garuda Senja"
+
+# 5. Filter kategori Komik
+- tapOn: "Komik"
+- assertVisible: "Garuda Senja"
+
+# 6. Filter genre (Horror) digabung dengan kategori Komik
+- tapOn: "Filter genre Horror"
+- assertVisible: "Lorong Belakang Sekolah"
+- assertNotVisible: "Garuda Senja"
+
+# 7. Melepas filter genre dengan menekan chip yang sama
+- tapOn: "Filter genre Horror"
+- assertVisible: "Garuda Senja"
+
+# 8. Membuka hasil pencarian menuju halaman detail
+- tapOn: "Karya Garuda Senja"
+- assertVisible: "Studio Lintang"
+- assertVisible: "Daftar Bab (4)"
+- tapOn: "Kembali"
+- assertVisible: "Kolom pencarian karya"

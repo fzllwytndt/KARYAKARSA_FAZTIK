@@ -1,14 +1,27 @@
 -- Skema database KaryaKarsa (MySQL / MariaDB). Dibaca oleh install.php.
 
+-- Akun PEMBACA saja. Akun admin disimpan terpisah di tabel `admins`.
 CREATE TABLE IF NOT EXISTS users (
     id            VARCHAR(40)  NOT NULL PRIMARY KEY,
     username      VARCHAR(16)  NOT NULL,
     password_hash VARCHAR(255) NOT NULL,              -- bcrypt, bukan kata sandi asli
     display_name  VARCHAR(100) NOT NULL,
-    role          ENUM('USER','ADMIN') NOT NULL DEFAULT 'USER',
     is_active     TINYINT(1)   NOT NULL DEFAULT 1,
     created_at    BIGINT       NOT NULL,              -- epoch milidetik, sama seperti di Android
     UNIQUE KEY uq_users_username (username)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- Akun ADMIN saja, sengaja dipisah dari pembaca. Admin tidak punya ulasan, komentar, koleksi,
+-- saldo, atau karya pribadi; ia hanya mengelola akun dan katalog. Nama akun unik lintas
+-- `users` dan `admins` (dijaga oleh kode, karena MySQL tidak bisa UNIQUE lintas tabel).
+CREATE TABLE IF NOT EXISTS admins (
+    id            VARCHAR(40)  NOT NULL PRIMARY KEY,
+    username      VARCHAR(16)  NOT NULL,
+    password_hash VARCHAR(255) NOT NULL,
+    display_name  VARCHAR(100) NOT NULL,
+    is_active     TINYINT(1)   NOT NULL DEFAULT 1,
+    created_at    BIGINT       NOT NULL,
+    UNIQUE KEY uq_admins_username (username)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 -- Sesi masuk: satu baris per token. Yang disimpan hanya hash SHA-256 token.
@@ -21,6 +34,18 @@ CREATE TABLE IF NOT EXISTS auth_tokens (
     ip_address   VARCHAR(45) NULL,
     KEY idx_tokens_user (user_id),
     CONSTRAINT fk_tokens_user FOREIGN KEY (user_id) REFERENCES users (id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- Sesi masuk akun admin (bentuk sama dengan auth_tokens, tetapi mengacu ke tabel admins).
+CREATE TABLE IF NOT EXISTS admin_tokens (
+    token_hash   CHAR(64)    NOT NULL PRIMARY KEY,
+    user_id      VARCHAR(40) NOT NULL,                -- id baris di tabel admins
+    created_at   BIGINT      NOT NULL,
+    last_used_at BIGINT      NOT NULL,
+    expires_at   BIGINT      NOT NULL,
+    ip_address   VARCHAR(45) NULL,
+    KEY idx_admin_tokens_user (user_id),
+    CONSTRAINT fk_admin_tokens_admin FOREIGN KEY (user_id) REFERENCES admins (id) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 -- Riwayat setiap percobaan masuk (berhasil maupun gagal).

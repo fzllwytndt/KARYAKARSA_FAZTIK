@@ -30,8 +30,14 @@ function route(string $method, string $path)
 {
     // ----- Umum -----
     if ($path === '/' || $path === '/api' || $path === '/api/health') {
-        $jumlah = (int) db()->query('SELECT COUNT(*) FROM users')->fetchColumn();
-        ok('KaryaKarsa API aktif', ['database' => 'terhubung', 'totalAkun' => $jumlah]);
+        $pembaca = (int) db()->query('SELECT COUNT(*) FROM users')->fetchColumn();
+        $admin = (int) db()->query('SELECT COUNT(*) FROM admins')->fetchColumn();
+        ok('KaryaKarsa API aktif', [
+            'database' => 'terhubung',
+            'totalAkun' => $pembaca + $admin,
+            'totalPembaca' => $pembaca,
+            'totalAdmin' => $admin,
+        ]);
     }
 
     // ----- Autentikasi -----
@@ -141,20 +147,20 @@ function login(): void
     }
 
     catatLogin($akun['id'], $username, $role, true, 'OK');
-    ok('Berhasil masuk', ['token' => buatToken($akun['id']), 'user' => userJson($akun)]);
+    ok('Berhasil masuk', ['token' => buatToken($akun['id'], $akun['role']), 'user' => userJson($akun)]);
 }
 
 function register(): void
 {
     $b = jsonBody();
     $user = buatAkun(str($b, 'username'), str($b, 'password'), str($b, 'displayName'), 'USER');
-    ok('Akun dibuat', ['token' => buatToken($user['id']), 'user' => userJson($user)], 201);
+    ok('Akun dibuat', ['token' => buatToken($user['id'], 'USER'), 'user' => userJson($user)], 201);
 }
 
 function logout(): void
 {
     $user = requireAuth();
-    db()->prepare('DELETE FROM auth_tokens WHERE token_hash = ?')->execute([$user['_token_hash']]);
+    db()->prepare('DELETE FROM ' . tabelToken($user) . ' WHERE token_hash = ?')->execute([$user['_token_hash']]);
     ok('Berhasil keluar');
 }
 
@@ -168,7 +174,7 @@ function updateMe(): void
     $user = requireAuth();
     $nama = trim(str(jsonBody(), 'displayName'));
     if ($e = periksaNama($nama)) fail(422, 'VALIDATION', $e);
-    db()->prepare('UPDATE users SET display_name = ? WHERE id = ?')->execute([$nama, $user['id']]);
+    db()->prepare('UPDATE ' . tabelAkun($user) . ' SET display_name = ? WHERE id = ?')->execute([$nama, $user['id']]);
     ok('Nama tampilan diperbarui', userJson(findUserById($user['id'])));
 }
 
@@ -188,28 +194,36 @@ function buatAkun(string $username, string $password, string $displayName, strin
         fail(409, 'USERNAME_TAKEN', "Nama akun $username sudah dipakai");
     }
 
-    $id = 'u-' . substr(bin2hex(random_bytes(4)), 0, 8);
+    // Admin disimpan di tabel `admins`, pembaca di `users` (terpisah). Awalan id membedakan keduanya.
+    $id = ($role === 'ADMIN' ? 'a-' : 'u-') . substr(bin2hex(random_bytes(4)), 0, 8);
+    $tabel = TABEL_AKUN[$role];
     db()->prepare(
-        'INSERT INTO users (id, username, password_hash, display_name, role, is_active, created_at)
-         VALUES (?, ?, ?, ?, ?, 1, ?)'
-    )->execute([$id, $username, password_hash($password, PASSWORD_BCRYPT), trim($displayName), $role, nowMs()]);
-    return findUserById($id);
+        "INSERT INTO $tabel (id, username, password_hash, display_name, is_active, created_at)
+         VALUES (?, ?, ?, ?, 1, ?)"
+    )->execute([$id, $username, password_hash($password, PASSWORD_BCRYPT), trim($displayName), nowMs()]);
+    return akunDiTabel($role, 'id', $id);
 }
 
 function listUsers(): void
 {
     requireAdmin();
     $q = trim((string) ($_GET['q'] ?? ''));
-    if ($q === '') {
-        $st = db()->query('SELECT * FROM users ORDER BY role ASC, display_name ASC');
-    } else {
-        $st = db()->prepare(
-            'SELECT * FROM users WHERE username LIKE ? OR display_name LIKE ? ORDER BY role ASC, display_name ASC'
-        );
-        $like = '%' . $q . '%';
-        $st->execute([$like, $like]);
+    $like = '%' . $q . '%';
+    $semua = [];
+    // Dua tabel terpisah digabung hanya untuk tampilan admin: admin dulu, lalu pembaca.
+    foreach (['ADMIN', 'USER'] as $role) {
+        $tabel = TABEL_AKUN[$role];
+        if ($q === '') {
+            $st = db()->query("SELECT *, '$role' AS role FROM $tabel ORDER BY display_name ASC");
+        } else {
+            $st = db()->prepare(
+                "SELECT *, '$role' AS role FROM $tabel WHERE username LIKE ? OR display_name LIKE ? ORDER BY display_name ASC"
+            );
+            $st->execute([$like, $like]);
+        }
+        foreach ($st->fetchAll() as $baris) $semua[] = $baris;
     }
-    ok('Daftar akun', array_map('userJson', $st->fetchAll()));
+    ok('Daftar akun', array_map('userJson', $semua));
 }
 
 function showUser(string $id): void
@@ -249,25 +263,30 @@ function updateUser(string $id): void
     if ($e = periksaRole($role)) fail(422, 'VALIDATION', $e);
     if ($password !== '' && ($e = periksaSandi($password))) fail(422, 'VALIDATION', $e);
 
+    // Admin dan pembaca disimpan di tabel berbeda, jadi peran tidak dapat dipindah lewat ubah akun.
+    if ($role !== $asal['role']) {
+        fail(409, 'ROLE_LOCKED', 'Peran akun tidak dapat diubah. Buat akun baru dengan peran yang diinginkan.');
+    }
+
     $lain = findUserByUsername($username);
     if ($lain && $lain['id'] !== $id) {
         fail(409, 'USERNAME_TAKEN', "Nama akun $username sudah dipakai");
     }
 
     // Jangan sampai aplikasi kehilangan seluruh akun admin yang aktif.
-    $melepasAdmin = $asal['role'] === 'ADMIN' && ($role !== 'ADMIN' || !$aktif);
+    $melepasAdmin = $asal['role'] === 'ADMIN' && !$aktif;
     if ($melepasAdmin && adminAktif() <= 1) {
         fail(409, 'LAST_ADMIN', 'Ini satu-satunya akun admin. Buat akun admin lain lebih dahulu.');
     }
 
     $hash = $password !== '' ? password_hash($password, PASSWORD_BCRYPT) : $asal['password_hash'];
     db()->prepare(
-        'UPDATE users SET username = ?, password_hash = ?, display_name = ?, role = ?, is_active = ? WHERE id = ?'
-    )->execute([$username, $hash, trim($nama), $role, $aktif ? 1 : 0, $id]);
+        'UPDATE ' . tabelAkun($asal) . ' SET username = ?, password_hash = ?, display_name = ?, is_active = ? WHERE id = ?'
+    )->execute([$username, $hash, trim($nama), $aktif ? 1 : 0, $id]);
 
     // Akun yang dinonaktifkan langsung kehilangan semua sesinya.
     if (!$aktif) {
-        db()->prepare('DELETE FROM auth_tokens WHERE user_id = ?')->execute([$id]);
+        db()->prepare('DELETE FROM ' . tabelToken($asal) . ' WHERE user_id = ?')->execute([$id]);
     }
     ok("Akun $username diperbarui", userJson(findUserById($id)));
 }
@@ -282,13 +301,13 @@ function deleteUser(string $id): void
     if ($target['role'] === 'ADMIN' && adminAktif() <= 1) {
         fail(409, 'LAST_ADMIN', 'Ini satu-satunya akun admin. Buat akun admin lain lebih dahulu.');
     }
-    db()->prepare('DELETE FROM users WHERE id = ?')->execute([$id]); // token ikut terhapus (CASCADE)
+    db()->prepare('DELETE FROM ' . tabelAkun($target) . ' WHERE id = ?')->execute([$id]); // token ikut terhapus (CASCADE)
     ok('Akun ' . $target['username'] . ' dihapus');
 }
 
 function adminAktif(): int
 {
-    return (int) db()->query("SELECT COUNT(*) FROM users WHERE role = 'ADMIN' AND is_active = 1")->fetchColumn();
+    return countActiveAdmins();
 }
 
 // =====================================================================================
@@ -325,11 +344,14 @@ function loginLogs(): void
 function sessions(): void
 {
     requireAdmin();
+    $sekarang = nowMs();
     $st = db()->query(
-        'SELECT t.user_id, u.username, u.role, t.created_at, t.last_used_at, t.expires_at, t.ip_address
-         FROM auth_tokens t JOIN users u ON u.id = t.user_id
-         WHERE t.expires_at > ' . nowMs() . '
-         ORDER BY t.last_used_at DESC'
+        "SELECT t.user_id, u.username, 'USER' AS role, t.created_at, t.last_used_at, t.expires_at, t.ip_address
+         FROM auth_tokens t JOIN users u ON u.id = t.user_id WHERE t.expires_at > $sekarang
+         UNION ALL
+         SELECT t.user_id, a.username, 'ADMIN' AS role, t.created_at, t.last_used_at, t.expires_at, t.ip_address
+         FROM admin_tokens t JOIN admins a ON a.id = t.user_id WHERE t.expires_at > $sekarang
+         ORDER BY last_used_at DESC"
     );
     $rows = array_map(static fn ($r) => [
         'userId' => $r['user_id'],

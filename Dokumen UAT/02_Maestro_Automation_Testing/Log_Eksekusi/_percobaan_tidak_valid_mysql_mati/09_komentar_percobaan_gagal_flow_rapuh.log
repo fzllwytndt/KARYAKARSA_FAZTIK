@@ -1,0 +1,55 @@
+Running on emulator-5554
+ > Flow 09 Komentar Bab
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::arrayBaseOffset has been called by com.google.protobuf.UnsafeUtil$MemoryAccessor (file:/C:/Users/asus/tools/maestro/maestro/lib/protobuf-java-3.25.9.jar)
+WARNING: Please consider reporting this to the maintainers of class com.google.protobuf.UnsafeUtil$MemoryAccessor
+WARNING: sun.misc.Unsafe::arrayBaseOffset will be removed in a future release
+Launch app "com.scriptsmiths.karyakarsa" with clear state... COMPLETED
+Run _daftar_baru.yaml...
+  Assert that "Selamat datang" is visible... COMPLETED
+  Tap on (Optional) "Allow"... WARNED
+  Run ${output.akunUji = 'uji' + String(Date.now()).slice(-9)}... COMPLETED
+  Tap on "Daftar akun pembaca"... COMPLETED
+  Tap on "Kolom nama tampilan"... COMPLETED
+  Input text Penguji Maestro... COMPLETED
+  Hide Keyboard... COMPLETED
+  Tap on "Kolom nama akun"... COMPLETED
+  Input text ${output.akunUji}... COMPLETED
+  Hide Keyboard... COMPLETED
+  Tap on "Kolom kata sandi"... COMPLETED
+  Input text sandi12345... COMPLETED
+  Hide Keyboard... COMPLETED
+  Tap on "Tombol Daftar & Masuk"... COMPLETED
+  Assert that "Jelajahi Genre" is visible... COMPLETED
+Run _daftar_baru.yaml... COMPLETED
+Tap on "Tab Jelajah"... COMPLETED
+Tap on "Kolom pencarian karya"... COMPLETED
+Input text Senja di Ujung... COMPLETED
+Hide Keyboard... COMPLETED
+Tap on "Karya Senja di Ujung Tangga"... COMPLETED
+Tap on "Mulai Baca"... COMPLETED
+Scrolling DOWN until "Komentar bab ini.*" is visible with speed 40, visibility percentage 100%, timeout 20000 ms, with centering disabled... COMPLETED
+Tap on "Komentar bab ini.*"... COMPLETED
+Assert that "Komentar · Bab 1" is visible... COMPLETED
+Tap on "Kolom tulis komentar"... COMPLETED
+Input text Pembukaan yang menegangkan... COMPLETED
+Hide Keyboard... COMPLETED
+Tap on "Kirim komentar"... COMPLETED
+Assert that "Pembukaan yang menegangkan" is visible... COMPLETED
+Assert that "Komentar · Bab 1 \(1\)" is visible... COMPLETED
+Tap on "Hapus komentar Penguji Maestro"... COMPLETED
+Tap on "Hapus"... FAILED
+
+Element not found: Text matching regex: Hapus
+
+Element with Text matching regex: Hapus not found. Check the UI hierarchy in debug artifacts to verify if the element exists.
+
+Possible causes:
+- Element selector may be incorrect - check if there are similar elements with slightly different names/properties.
+- Element may be temporarily unavailable due to loading state.
+- This could be a real regression that needs to be addressed.
+
+==== Debug output (logs & screenshots) ====
+
+D:\KULIAH\semester 7\PAK TRIYONO\TUGAS\KaryaKarsaClone\Dokumen UAT\02_Maestro_Automation_Testing\Log_Eksekusi\09_komentar\2026-12-25_223055
+EXIT=1 DURASI=182s

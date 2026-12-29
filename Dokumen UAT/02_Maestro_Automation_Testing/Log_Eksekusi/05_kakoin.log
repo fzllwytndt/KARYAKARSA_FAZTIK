@@ -1,0 +1,79 @@
+Running on emulator-5554
+ > Flow 05 Alur Kakoin
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::arrayBaseOffset has been called by com.google.protobuf.UnsafeUtil$MemoryAccessor (file:/C:/Users/asus/tools/maestro/maestro/lib/protobuf-java-3.25.9.jar)
+WARNING: Please consider reporting this to the maintainers of class com.google.protobuf.UnsafeUtil$MemoryAccessor
+WARNING: sun.misc.Unsafe::arrayBaseOffset will be removed in a future release
+Launch app "com.scriptsmiths.karyakarsa" with clear state... COMPLETED
+Run _daftar_baru.yaml...
+  Assert that "Selamat datang" is visible... COMPLETED
+  Tap on (Optional) "Allow"... WARNED
+  Run ${output.akunUji = 'uji' + String(Date.now()).slice(-9)}... COMPLETED
+  Tap on "Daftar akun pembaca"... COMPLETED
+  Tap on "Kolom nama tampilan"... COMPLETED
+  Input text Penguji Maestro... COMPLETED
+  Hide Keyboard... COMPLETED
+  Tap on "Kolom nama akun"... COMPLETED
+  Input text ${output.akunUji}... COMPLETED
+  Hide Keyboard... COMPLETED
+  Tap on "Kolom kata sandi"... COMPLETED
+  Input text sandi12345... COMPLETED
+  Hide Keyboard... COMPLETED
+  Tap on "Tombol Daftar & Masuk"... COMPLETED
+  Assert that "Jelajahi Genre" is visible... COMPLETED
+Run _daftar_baru.yaml... COMPLETED
+Assert that "1.000.000 Kakoin" is visible... COMPLETED
+Tap on "Tab Kakoin"... COMPLETED
+Assert that "Saldo Kakoin kamu" is visible... COMPLETED
+Take screenshot 05-01_saldo_awal... COMPLETED
+Assert that "1.000.000" is visible... COMPLETED
+Scrolling DOWN until "Paket Coba Dulu" is visible with speed 40, visibility percentage 100%, timeout 20000 ms, with centering disabled... COMPLETED
+Tap on "Paket Coba Dulu"... COMPLETED
+Assert that "Konfirmasi pembelian" is visible... COMPLETED
+Assert that "Saldo setelah transaksi" is visible... COMPLETED
+Take screenshot 05-02_dialog_konfirmasi_pembelian... COMPLETED
+Tap on "Batal"... COMPLETED
+Assert that "1.000.000" is visible... COMPLETED
+Tap on "Paket Coba Dulu"... COMPLETED
+Tap on "Beli sekarang"... COMPLETED
+Assert that "1.000.020" is visible... COMPLETED
+Take screenshot 05-03_saldo_setelah_beli_paket... COMPLETED
+Scrolling DOWN until "Riwayat Transaksi" is visible with speed 40, visibility percentage 100%, timeout 20000 ms, with centering disabled... COMPLETED
+Assert that "Pembelian paket Coba Dulu (simulasi)" is visible... COMPLETED
+Take screenshot 05-04_riwayat_pembelian_paket... COMPLETED
+Tap on "Tab Jelajah"... COMPLETED
+Tap on "Kolom pencarian karya"... COMPLETED
+Input text Rumah Nomor... COMPLETED
+Hide Keyboard... COMPLETED
+Tap on "Karya Rumah Nomor Tiga Belas"... COMPLETED
+Scrolling DOWN until "Bab 3 Tiga Puluh Sentimeter di Bawah Tanah" is visible with speed 40, visibility percentage 100%, timeout 20000 ms, with centering disabled... COMPLETED
+Tap on "Bab 3 Tiga Puluh Sentimeter di Bawah Tanah"... COMPLETED
+Assert that "Buka bab premium?" is visible... COMPLETED
+Assert that "Buka dengan 20 Kakoin" is visible... COMPLETED
+Take screenshot 05-05_dialog_buka_bab_premium... COMPLETED
+Tap on "Batal"... COMPLETED
+Tap on "Kembali"... COMPLETED
+Tap on "Tab Kakoin"... COMPLETED
+Assert that "1.000.020" is visible... COMPLETED
+Tap on "Tab Jelajah"... COMPLETED
+Tap on "Kolom pencarian karya"... COMPLETED
+Input text Rumah Nomor... COMPLETED
+Hide Keyboard... COMPLETED
+Tap on "Karya Rumah Nomor Tiga Belas"... COMPLETED
+Scrolling DOWN until "Bab 3 Tiga Puluh Sentimeter di Bawah Tanah" is visible with speed 40, visibility percentage 100%, timeout 20000 ms, with centering disabled... COMPLETED
+Tap on "Bab 3 Tiga Puluh Sentimeter di Bawah Tanah"... COMPLETED
+Tap on "Buka dengan 20 Kakoin"... COMPLETED
+Assert that "Bab 3 dari 4 · Rumah Nomor Tiga Belas" is visible... COMPLETED
+Tap on "Kembali"... COMPLETED
+Scrolling DOWN until "Bab 3 Tiga Puluh Sentimeter di Bawah Tanah" is visible with speed 40, visibility percentage 100%, timeout 20000 ms, with centering disabled... COMPLETED
+Tap on "Bab 3 Tiga Puluh Sentimeter di Bawah Tanah"... COMPLETED
+Assert that "Bab 3 dari 4 · Rumah Nomor Tiga Belas" is visible... COMPLETED
+Tap on "Kembali"... COMPLETED
+Tap on "Kembali"... COMPLETED
+Tap on "Tab Kakoin"... COMPLETED
+Assert that "1.000.000" is visible... COMPLETED
+Assert that "Bab terbuka" is visible... COMPLETED
+Scrolling DOWN until "Riwayat Transaksi" is visible with speed 40, visibility percentage 100%, timeout 20000 ms, with centering disabled... COMPLETED
+Assert that "Buka bab premium: Rumah Nomor Tiga Belas — Bab 3" is visible... COMPLETED
+Take screenshot 05-06_riwayat_buka_bab... COMPLETED
+EXIT=0 DURASI=249s

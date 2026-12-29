@@ -1,0 +1,107 @@
+# Flow 11 — UAT: Ganti kata sandi (Profil)
+# Negatif : sandi lama salah; sandi baru dan ulangan berbeda; sandi baru terlalu pendek.
+# Positif : ganti berhasil; sandi lama ditolak dan sandi baru diterima saat masuk ulang.
+appId: com.scriptsmiths.karyakarsa
+name: 11 UAT Ganti Kata Sandi
+---
+- launchApp:
+    clearState: true
+- runFlow: _daftar_baru.yaml
+
+- tapOn: "Tab Profil"
+- scrollUntilVisible:
+    element: "Ganti kata sandi"
+    direction: DOWN
+- tapOn: "Ganti kata sandi"
+- assertVisible: "Kata sandi lama"
+
+# Negatif 1: sandi lama salah
+- tapOn: "Kolom Kata sandi lama"
+- inputText: "salah12345"
+- hideKeyboard
+- tapOn: "Kolom Kata sandi baru"
+- inputText: "baru12345"
+- hideKeyboard
+- tapOn: "Kolom Ulangi kata sandi baru"
+- inputText: "baru12345"
+- hideKeyboard
+- tapOn: "Simpan kata sandi baru"
+- extendedWaitUntil:
+    visible: "Kata sandi lama salah"
+    timeout: 20000
+- takeScreenshot: 11-01_sandi_lama_salah
+
+# Negatif 2: ulangan tidak sama
+- tapOn: "Kolom Kata sandi lama"
+- eraseText: 20
+- inputText: "sandi12345"
+- hideKeyboard
+- tapOn: "Kolom Ulangi kata sandi baru"
+- eraseText: 20
+- inputText: "beda12345"
+- hideKeyboard
+- tapOn: "Simpan kata sandi baru"
+- assertVisible: "Kata sandi baru dan konfirmasinya tidak sama"
+- takeScreenshot: 11-02_konfirmasi_beda
+
+# Negatif 3: terlalu pendek
+- tapOn: "Kolom Kata sandi baru"
+- eraseText: 20
+- inputText: "abc"
+- hideKeyboard
+- tapOn: "Kolom Ulangi kata sandi baru"
+- eraseText: 20
+- inputText: "abc"
+- hideKeyboard
+- tapOn: "Simpan kata sandi baru"
+- assertVisible: "Pesan kesalahan ganti sandi"
+- takeScreenshot: 11-03_sandi_pendek
+
+# Positif
+- tapOn: "Kolom Kata sandi baru"
+- eraseText: 20
+- inputText: "baru12345"
+- hideKeyboard
+- tapOn: "Kolom Ulangi kata sandi baru"
+- eraseText: 20
+- inputText: "baru12345"
+- hideKeyboard
+- tapOn: "Simpan kata sandi baru"
+- extendedWaitUntil:
+    notVisible: "Simpan kata sandi baru"
+    timeout: 20000
+- takeScreenshot: 11-04_sandi_diganti
+
+# Keluar, masuk dengan sandi lama (ditolak) dan sandi baru (diterima)
+- scrollUntilVisible:
+    element: "Keluar dari akun"
+    direction: DOWN
+- tapOn: "Keluar dari akun"
+# Satu ketukan harus cukup (TMN-03 sudah diperbaiki: snackbar tidak lagi menutupi tombol).
+- extendedWaitUntil:
+    visible: "Keluar dari akun ini?"
+    timeout: 15000
+- tapOn: "Keluar"
+- extendedWaitUntil:
+    visible: "Selamat datang"
+    timeout: 20000
+- tapOn: "Kolom nama akun"
+- inputText: ${output.akunUji}
+- hideKeyboard
+- tapOn: "Kolom kata sandi"
+- inputText: "sandi12345"
+- hideKeyboard
+- tapOn: "Tombol Masuk"
+- extendedWaitUntil:
+    visible: "Kata sandi salah"
+    timeout: 20000
+- takeScreenshot: 11-05_sandi_lama_ditolak
+- tapOn: "Kolom kata sandi"
+- eraseText: 20
+- inputText: "baru12345"
+- hideKeyboard
+- tapOn: "Tombol Masuk"
+- extendedWaitUntil:
+    visible: "Jelajahi Genre"
+    timeout: 20000
+- takeScreenshot: 11-06_sandi_baru_diterima

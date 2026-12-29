@@ -1,0 +1,95 @@
+# Flow 05 — Pengujian Alur Penggunaan Kakoin
+# Menguji saldo awal, pembelian paket (simulasi) beserta dialog konfirmasi,
+# pembukaan bab premium yang memotong saldo, pencatatan riwayat transaksi,
+# dan jaminan bahwa bab yang sudah dibuka tidak dipungut dua kali.
+appId: com.scriptsmiths.karyakarsa
+name: 05 Alur Kakoin
+---
+- launchApp:
+    clearState: true
+- runFlow: _daftar_baru.yaml
+
+# Saldo awal pengguna baru = 1.000.000 Kakoin
+- assertVisible: "1.000.000 Kakoin"
+- tapOn: "Tab Kakoin"
+- assertVisible: "Saldo Kakoin kamu"
+- takeScreenshot: 05-01_saldo_awal
+- assertVisible: "1.000.000"
+
+# ---------- A. PEMBELIAN PAKET (SIMULASI) ----------
+# Dialog konfirmasi wajib muncul; menekan Batal tidak mengubah saldo
+- scrollUntilVisible:
+    element: "Paket Coba Dulu"
+    direction: DOWN
+- tapOn: "Paket Coba Dulu"
+- assertVisible: "Konfirmasi pembelian"
+- assertVisible: "Saldo setelah transaksi"
+- takeScreenshot: 05-02_dialog_konfirmasi_pembelian
+- tapOn: "Batal"
+- assertVisible: "1.000.000"
+
+# Menyetujui pembelian menambah saldo: 1.000.000 + 20 = 1.000.020
+- tapOn: "Paket Coba Dulu"
+- tapOn: "Beli sekarang"
+- assertVisible: "1.000.020"
+- takeScreenshot: 05-03_saldo_setelah_beli_paket
+
+# Riwayat transaksi bertambah
+- scrollUntilVisible:
+    element: "Riwayat Transaksi"
+    direction: DOWN
+- assertVisible: "Pembelian paket Coba Dulu (simulasi)"
+- takeScreenshot: 05-04_riwayat_pembelian_paket
+
+# ---------- B. MEMBUKA BAB PREMIUM ----------
+- tapOn: "Tab Jelajah"
+- tapOn: "Kolom pencarian karya"
+- inputText: "Rumah Nomor"
+- hideKeyboard
+- tapOn: "Karya Rumah Nomor Tiga Belas"
+- scrollUntilVisible:
+    element: "Bab 3 Tiga Puluh Sentimeter di Bawah Tanah"
+    direction: DOWN
+- tapOn: "Bab 3 Tiga Puluh Sentimeter di Bawah Tanah"
+- assertVisible: "Buka bab premium?"
+- assertVisible: "Buka dengan 20 Kakoin"
+- takeScreenshot: 05-05_dialog_buka_bab_premium
+
+# Batal tidak memotong saldo
+- tapOn: "Batal"
+- tapOn: "Kembali"
+- tapOn: "Tab Kakoin"
+- assertVisible: "1.000.020"
+
+# Menyetujui pembelian bab: 1.000.020 - 20 = 1.000.000
+- tapOn: "Tab Jelajah"
+- tapOn: "Kolom pencarian karya"
+- inputText: "Rumah Nomor"
+- hideKeyboard
+- tapOn: "Karya Rumah Nomor Tiga Belas"
+- scrollUntilVisible:
+    element: "Bab 3 Tiga Puluh Sentimeter di Bawah Tanah"
+    direction: DOWN
+- tapOn: "Bab 3 Tiga Puluh Sentimeter di Bawah Tanah"
+- tapOn: "Buka dengan 20 Kakoin"
+- assertVisible: "Bab 3 dari 4 · Rumah Nomor Tiga Belas"
+- tapOn: "Kembali"
+
+# Bab yang sudah dibuka tidak dipungut lagi (tanpa dialog, langsung masuk reader)
+- scrollUntilVisible:
+    element: "Bab 3 Tiga Puluh Sentimeter di Bawah Tanah"
+    direction: DOWN
+- tapOn: "Bab 3 Tiga Puluh Sentimeter di Bawah Tanah"
+- assertVisible: "Bab 3 dari 4 · Rumah Nomor Tiga Belas"
+- tapOn: "Kembali"
+- tapOn: "Kembali"
+
+# Saldo akhir dan riwayat transaksi
+- tapOn: "Tab Kakoin"
+- assertVisible: "1.000.000"
+- assertVisible: "Bab terbuka"
+- scrollUntilVisible:
+    element: "Riwayat Transaksi"
+    direction: DOWN
+- assertVisible: "Buka bab premium: Rumah Nomor Tiga Belas — Bab 3"
+- takeScreenshot: 05-06_riwayat_buka_bab

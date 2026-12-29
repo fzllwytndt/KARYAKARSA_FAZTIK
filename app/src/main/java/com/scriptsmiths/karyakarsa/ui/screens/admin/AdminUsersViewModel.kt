@@ -70,45 +70,47 @@ class AdminUsersViewModel(
     /** True untuk akun admin yang sedang masuk; tampilan memakainya sebagai penanda. */
     fun akunSendiri(userId: String): Boolean = userId == currentUserId
 
-    fun tambahAkun(
+    /**
+     * Menambah akun. Keberhasilan dilaporkan lewat snackbar; penolakan dikembalikan ke pemanggil
+     * (dialog formulir) agar dialog tetap terbuka dan isiannya tidak hilang.
+     */
+    suspend fun tambahAkun(
         username: String,
         password: String,
         displayName: String,
         role: UserRole
-    ) {
-        viewModelScope.launch {
-            laporkan(
-                authRepository.createUser(
-                    username = username,
-                    password = password,
-                    displayName = displayName,
-                    role = role,
-                    now = System.currentTimeMillis()
-                )
-            )
-        }
-    }
+    ): AccountResult = laporkanBerhasil(
+        authRepository.createUser(
+            username = username,
+            password = password,
+            displayName = displayName,
+            role = role,
+            now = System.currentTimeMillis()
+        )
+    )
 
-    fun ubahAkun(
+    /** Mengubah akun; perilaku pelaporan hasil sama seperti [tambahAkun]. */
+    suspend fun ubahAkun(
         asal: UserEntity,
         username: String,
         password: String,
         displayName: String,
         role: UserRole,
         isActive: Boolean
-    ) {
-        viewModelScope.launch {
-            laporkan(
-                authRepository.updateUser(
-                    asal = asal,
-                    username = username,
-                    password = password,
-                    displayName = displayName,
-                    role = role,
-                    isActive = isActive
-                )
-            )
-        }
+    ): AccountResult = laporkanBerhasil(
+        authRepository.updateUser(
+            asal = asal,
+            username = username,
+            password = password,
+            displayName = displayName,
+            role = role,
+            isActive = isActive
+        )
+    )
+
+    private fun laporkanBerhasil(hasil: AccountResult): AccountResult {
+        if (hasil is AccountResult.Success) laporkan(hasil)
+        return hasil
     }
 
     fun hapusAkun(target: UserEntity) {

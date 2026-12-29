@@ -1,0 +1,79 @@
+Running on emulator-5554
+ > Flow 14 UAT Admin
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::arrayBaseOffset has been called by com.google.protobuf.UnsafeUtil$MemoryAccessor (file:/C:/Users/asus/tools/maestro/maestro/lib/protobuf-java-3.25.9.jar)
+WARNING: Please consider reporting this to the maintainers of class com.google.protobuf.UnsafeUtil$MemoryAccessor
+WARNING: sun.misc.Unsafe::arrayBaseOffset will be removed in a future release
+Launch app "com.scriptsmiths.karyakarsa" with clear state... COMPLETED
+Assert that "Selamat datang" is visible... COMPLETED
+Tap on (Optional) "Allow"... WARNED
+
+
+ Warning: Element not found: Text matching regex: Allow
+Run ${output.akunAdminUji = 'uatadm' + String(Date.now()).slice(-6)}... COMPLETED
+Tap on "Kolom nama akun"... COMPLETED
+Input text admin... COMPLETED
+Hide Keyboard... COMPLETED
+Tap on "Kolom kata sandi"... COMPLETED
+Input text admin123... COMPLETED
+Hide Keyboard... COMPLETED
+Tap on "Tombol Masuk"... COMPLETED
+Assert that "Mode Admin" is visible... COMPLETED
+Assert that "Ringkasan Data" is visible... COMPLETED
+Assert that "Total karya.*" is visible... COMPLETED
+Take screenshot 14-01_dasbor_admin... COMPLETED
+Tap on "Pengguna"... COMPLETED
+Assert that "Kelola Pengguna" is visible... COMPLETED
+Take screenshot 14-02_kelola_pengguna... COMPLETED
+Tap on "Tambah akun baru"... COMPLETED
+Tap on "Kolom nama tampilan akun"... COMPLETED
+Input text Akun Uji Admin... COMPLETED
+Hide Keyboard... COMPLETED
+Tap on "Kolom nama akun"... COMPLETED
+Input text ${output.akunAdminUji}... COMPLETED
+Hide Keyboard... COMPLETED
+Tap on "Kolom kata sandi akun"... COMPLETED
+Input text sandi12345... COMPLETED
+Hide Keyboard... COMPLETED
+Take screenshot 14-03_form_tambah_akun... COMPLETED
+Tap on "Simpan akun"... COMPLETED
+Assert that "Akun ${output.akunAdminUji}" is visible... COMPLETED
+Take screenshot 14-04_akun_ditambahkan... COMPLETED
+Tap on "Tambah akun baru"... COMPLETED
+Tap on "Kolom nama tampilan akun"... COMPLETED
+Input text Duplikat... COMPLETED
+Hide Keyboard... COMPLETED
+Tap on "Kolom nama akun"... COMPLETED
+Input text ${output.akunAdminUji}... COMPLETED
+Hide Keyboard... COMPLETED
+Tap on "Kolom kata sandi akun"... COMPLETED
+Input text sandi12345... COMPLETED
+Hide Keyboard... COMPLETED
+Tap on "Simpan akun"... COMPLETED
+Assert that "Nama akun .* sudah dipakai" is visible... COMPLETED
+Take screenshot 14-05_nama_akun_duplikat... COMPLETED
+Tap on "Kolom pencarian pengguna"... COMPLETED
+Input text ${output.akunAdminUji}... COMPLETED
+Hide Keyboard... COMPLETED
+Assert that "Akun ${output.akunAdminUji}" is visible... COMPLETED
+Tap on "Hapus akun ${output.akunAdminUji}"... COMPLETED
+Assert that "Hapus akun ${output.akunAdminUji}?" is visible... COMPLETED
+Take screenshot 14-06_dialog_hapus_akun... COMPLETED
+Tap on "Batal"... COMPLETED
+Assert that "Akun ${output.akunAdminUji}" is visible... COMPLETED
+Tap on "Hapus akun ${output.akunAdminUji}"... COMPLETED
+Tap on "Hapus"... COMPLETED
+Assert that "Akun ${output.akunAdminUji}" is not visible... COMPLETED
+Take screenshot 14-07_akun_terhapus... COMPLETED
+Tap on "Karya"... COMPLETED
+Assert that "Kelola Karya" is visible... COMPLETED
+Tap on "Kolom pencarian karya admin"... COMPLETED
+Input text Naga... COMPLETED
+Hide Keyboard... COMPLETED
+Assert that "Naga Kecil di Atap" is visible... COMPLETED
+Take screenshot 14-08_kelola_karya_cari... COMPLETED
+Tap on "Dasbor"... COMPLETED
+Tap on "Keluar dari admin"... COMPLETED
+Tap on "Keluar"... COMPLETED
+Assert that "Selamat datang" is visible... COMPLETED
+EXIT=0 DURASI=225s

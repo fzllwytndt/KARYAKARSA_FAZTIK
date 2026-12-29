@@ -51,6 +51,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -65,6 +66,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import com.scriptsmiths.karyakarsa.data.local.UserEntity
 import com.scriptsmiths.karyakarsa.data.local.UserWithWorkCount
 import com.scriptsmiths.karyakarsa.data.model.UserRole
+import com.scriptsmiths.karyakarsa.data.repository.AccountResult
 import com.scriptsmiths.karyakarsa.data.repository.ValidasiAkun
 import com.scriptsmiths.karyakarsa.ui.AppViewModelProvider
 import com.scriptsmiths.karyakarsa.ui.components.EmptyState
@@ -72,6 +74,7 @@ import com.scriptsmiths.karyakarsa.ui.components.GenreTag
 import com.scriptsmiths.karyakarsa.ui.components.KonfirmasiDialog
 import com.scriptsmiths.karyakarsa.ui.components.LoadingBox
 import com.scriptsmiths.karyakarsa.ui.theme.UkuranKaryaKarsa
+import kotlinx.coroutines.launch
 
 /**
  * Halaman kelola pengguna (Admin).
@@ -209,7 +212,7 @@ fun AdminUsersScreen(
             awal = formAkun,
             onSimpan = { username, sandi, nama, peran, aktif ->
                 val asal = formAkun
-                if (asal == null) {
+                val hasil = if (asal == null) {
                     viewModel.tambahAkun(
                         username = username,
                         password = sandi,
@@ -226,7 +229,14 @@ fun AdminUsersScreen(
                         isActive = aktif
                     )
                 }
-                formTerbuka = false
+                // Berhasil: tutup dialog. Ditolak: dialog tetap terbuka dan pesannya tampil di dalamnya.
+                when (hasil) {
+                    is AccountResult.Success -> {
+                        formTerbuka = false
+                        null
+                    }
+                    is AccountResult.Failure -> hasil.message
+                }
             },
             onBatal = { formTerbuka = false }
         )
@@ -371,11 +381,14 @@ private fun BarisPengguna(
  *
  * [awal] null berarti menambah akun baru. Saat menyunting, kolom kata sandi dibiarkan kosong
  * dan hanya diisi bila admin memang ingin menggantinya.
+ *
+ * [onSimpan] mengembalikan null bila berhasil (pemanggil menutup dialog) atau pesan penolakan
+ * dari server/repositori. Pesan itu ditampilkan di dalam dialog sehingga isian tidak hilang.
  */
 @Composable
 private fun DialogFormAkun(
     awal: UserEntity?,
-    onSimpan: (String, String, String, UserRole, Boolean) -> Unit,
+    onSimpan: suspend (String, String, String, UserRole, Boolean) -> String?,
     onBatal: () -> Unit
 ) {
     var nama by remember { mutableStateOf(awal?.displayName.orEmpty()) }
@@ -383,15 +396,18 @@ private fun DialogFormAkun(
     var sandi by remember { mutableStateOf("") }
     var peran by remember { mutableStateOf(awal?.role ?: UserRole.USER) }
     var aktif by remember { mutableStateOf(awal?.isActive ?: true) }
+    var galat by remember { mutableStateOf<String?>(null) }
+    var memproses by remember { mutableStateOf(false) }
+    val scope = rememberCoroutineScope()
 
     AlertDialog(
-        onDismissRequest = onBatal,
+        onDismissRequest = { if (!memproses) onBatal() },
         title = { Text(if (awal == null) "Tambah akun" else "Ubah akun") },
         text = {
             Column(modifier = Modifier.verticalScroll(rememberScrollState())) {
                 OutlinedTextField(
                     value = nama,
-                    onValueChange = { nama = it },
+                    onValueChange = { nama = it; galat = null },
                     label = { Text("Nama tampilan") },
                     singleLine = true,
                     modifier = Modifier
@@ -401,7 +417,7 @@ private fun DialogFormAkun(
                 Spacer(Modifier.height(10.dp))
                 OutlinedTextField(
                     value = username,
-                    onValueChange = { username = it.trim().lowercase() },
+                    onValueChange = { username = it.trim().lowercase(); galat = null },
                     label = { Text("Nama akun") },
                     singleLine = true,
                     modifier = Modifier
@@ -411,7 +427,7 @@ private fun DialogFormAkun(
                 Spacer(Modifier.height(10.dp))
                 OutlinedTextField(
                     value = sandi,
-                    onValueChange = { sandi = it },
+                    onValueChange = { sandi = it; galat = null },
                     label = {
                         Text(
                             if (awal == null) {
@@ -450,6 +466,15 @@ private fun DialogFormAkun(
                         )
                     }
                 }
+                galat?.let {
+                    Spacer(Modifier.height(10.dp))
+                    Text(
+                        text = it,
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.error,
+                        modifier = Modifier.semantics { contentDescription = "Pesan kesalahan form akun" }
+                    )
+                }
                 if (awal != null) {
                     Spacer(Modifier.height(12.dp))
                     Row(verticalAlignment = Alignment.CenterVertically) {
@@ -474,14 +499,21 @@ private fun DialogFormAkun(
         },
         confirmButton = {
             Button(
-                onClick = { onSimpan(username, sandi, nama, peran, aktif) },
+                onClick = {
+                    memproses = true
+                    scope.launch {
+                        galat = onSimpan(username, sandi, nama, peran, aktif)
+                        memproses = false
+                    }
+                },
+                enabled = !memproses,
                 modifier = Modifier.semantics { contentDescription = "Simpan akun" }
             ) {
                 Text("Simpan")
             }
         },
         dismissButton = {
-            TextButton(onClick = onBatal) { Text("Batal") }
+            TextButton(onClick = onBatal, enabled = !memproses) { Text("Batal") }
         }
     )
 }

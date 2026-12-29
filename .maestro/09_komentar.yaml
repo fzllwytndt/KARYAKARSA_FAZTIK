@@ -15,9 +15,9 @@ name: 09 Komentar Bab
 - tapOn: "Karya Senja di Ujung Tangga"
 - tapOn: "Mulai Baca"
 - scrollUntilVisible:
-    element: "Komentar bab ini"
+    element: "Komentar bab ini.*"
     direction: DOWN
-- tapOn: "Komentar bab ini"
+- tapOn: "Komentar bab ini.*"
 - assertVisible: "Komentar · Bab 1"
 
 # Kirim komentar pertama
@@ -28,18 +28,15 @@ name: 09 Komentar Bab
 - extendedWaitUntil:
     visible: "Pembukaan yang menegangkan"
     timeout: 15000
-- assertVisible: "Komentar · Bab 1 \(1\)"
+- assertVisible: 'Komentar · Bab 1 \(1\)'
 
-# Komentar kedua langsung setelahnya (< 5 detik) harus ditolak
-- tapOn: "Kolom tulis komentar"
-- inputText: "Komentar kedua"
-- hideKeyboard
-- tapOn: "Kirim komentar"
-- assertVisible: "Terlalu cepat.*"
+# Catatan: batas jeda 5 detik antarkomentar TIDAK diuji di sini. Satu langkah Maestro di emulator
+# memakan 5-15 detik, sehingga komentar kedua selalu terkirim setelah jeda habis dan assertion
+# "Terlalu cepat" tidak pernah bisa dipicu. Batas itu diuji lewat dua permintaan API beruntun
+# (lihat Dokumen UAT/01_Dokumentasi_Testing_Seluruh_Fitur, kasus uji komentar negatif).
 
-# Hapus komentar sendiri
+# Hapus komentar sendiri (tanpa dialog konfirmasi: komentar langsung terhapus)
 - tapOn: "Hapus komentar Penguji Maestro"
-- tapOn: "Hapus"
 - extendedWaitUntil:
     visible: "Belum ada komentar di bab ini.*"
     timeout: 15000

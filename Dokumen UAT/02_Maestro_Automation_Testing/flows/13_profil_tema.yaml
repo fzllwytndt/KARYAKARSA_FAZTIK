@@ -1,0 +1,77 @@
+# Flow 13 — UAT: Profil, mode gelap, dan reset data simulasi
+# Positif : ubah nama tampilan; mode gelap bertahan setelah aplikasi ditutup; kembali ke terang;
+#           reset data simulasi mengosongkan koleksi.
+# Negatif : batal reset tidak mengubah data.
+appId: com.scriptsmiths.karyakarsa
+name: 13 UAT Profil dan Tema
+---
+- launchApp:
+    clearState: true
+- runFlow: _daftar_baru.yaml
+
+# Simpan satu karya ke koleksi (untuk diuji saat reset)
+- tapOn: "Tab Jelajah"
+- tapOn: "Kolom pencarian karya"
+- inputText: "Naga"
+- hideKeyboard
+- tapOn: "Karya Naga Kecil di Atap"
+- tapOn: "Tombol simpan koleksi"
+- assertVisible: "Disimpan ke koleksi"
+- tapOn: "Kembali"
+
+# Ubah nama tampilan
+- tapOn: "Tab Profil"
+- tapOn: "Ubah nama tampilan"
+- tapOn: "Kolom nama tampilan"
+- eraseText: 40
+- inputText: "Nama Uji UAT"
+- hideKeyboard
+- tapOn: "Simpan"
+- extendedWaitUntil:
+    visible: "Nama Uji UAT"
+    timeout: 20000
+- takeScreenshot: 13-01_nama_diubah
+
+# Mode gelap
+- scrollUntilVisible:
+    element: "Mode tampilan Gelap"
+    direction: DOWN
+- tapOn: "Mode tampilan Gelap"
+- takeScreenshot: 13-02_mode_gelap
+- stopApp
+- launchApp:
+    clearState: false
+- extendedWaitUntil:
+    visible: "Jelajahi Genre"
+    timeout: 25000
+- takeScreenshot: 13-03_gelap_bertahan_setelah_tutup
+- tapOn: "Tab Profil"
+- scrollUntilVisible:
+    element: "Mode tampilan Terang"
+    direction: DOWN
+- tapOn: "Mode tampilan Terang"
+- takeScreenshot: 13-04_kembali_terang
+
+# Negatif: batal reset, koleksi tetap ada
+- scrollUntilVisible:
+    element: "Reset data simulasi"
+    direction: DOWN
+- tapOn: "Reset data simulasi"
+- assertVisible: "Reset data simulasi?"
+- takeScreenshot: 13-05_dialog_reset
+- tapOn: "Batal"
+- tapOn: "Tab Koleksi"
+- assertVisible: "Naga Kecil di Atap"
+
+# Positif: reset sungguhan, koleksi menjadi kosong
+- tapOn: "Tab Profil"
+- scrollUntilVisible:
+    element: "Reset data simulasi"
+    direction: DOWN
+- tapOn: "Reset data simulasi"
+- tapOn: "Reset"
+- tapOn: "Tab Koleksi"
+- extendedWaitUntil:
+    visible: "Koleksi masih kosong"
+    timeout: 20000
+- takeScreenshot: 13-06_koleksi_kosong_setelah_reset
