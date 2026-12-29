@@ -1,0 +1,101 @@
+# Flow 12 — UAT: Lupa kata sandi
+# Negatif : akun tidak terdaftar; akun admin ditolak; kode pemulihan salah.
+# Positif : minta kode (mode simulasi menampilkan kode), atur ulang sandi, masuk dengan sandi baru.
+appId: com.scriptsmiths.karyakarsa
+name: 12 UAT Lupa Kata Sandi
+---
+- launchApp:
+    clearState: true
+- runFlow: _daftar_baru.yaml
+# Keluar agar berada di halaman masuk
+- tapOn: "Tab Profil"
+- scrollUntilVisible:
+    element: "Keluar dari akun"
+    direction: DOWN
+- tapOn: "Keluar dari akun"
+- extendedWaitUntil:
+    visible: "Keluar dari akun ini?"
+    timeout: 15000
+- tapOn: "Keluar"
+- extendedWaitUntil:
+    visible: "Selamat datang"
+    timeout: 20000
+
+- tapOn: "Lupa kata sandi"
+- assertVisible: "Masukkan nama akunmu"
+
+# Negatif 1: akun tidak terdaftar
+- tapOn: "Kolom nama akun lupa sandi"
+- inputText: "tidakada99"
+- hideKeyboard
+- tapOn: "Tombol minta kode"
+- extendedWaitUntil:
+    visible: ".*tidak terdaftar.*"
+    timeout: 20000
+- takeScreenshot: 12-01_akun_tidak_terdaftar
+
+# Negatif 2: akun admin ditolak
+- tapOn: "Kolom nama akun lupa sandi"
+- eraseText: 20
+- inputText: "admin"
+- hideKeyboard
+- tapOn: "Tombol minta kode"
+- extendedWaitUntil:
+    visible: ".*Akun admin tidak dapat memakai fitur ini.*"
+    timeout: 20000
+- takeScreenshot: 12-02_admin_ditolak
+
+# Positif: akun uji meminta kode
+- tapOn: "Kolom nama akun lupa sandi"
+- eraseText: 20
+- inputText: ${output.akunUji}
+- hideKeyboard
+- tapOn: "Tombol minta kode"
+- extendedWaitUntil:
+    visible: "Langkah 2 dari 2"
+    timeout: 20000
+- assertVisible: "Mode simulasi"
+- takeScreenshot: 12-03_kode_simulasi
+- copyTextFrom:
+    text: "[0-9]{6}"
+
+# Negatif 3: kode salah
+- tapOn: "Kolom kode pemulihan"
+- inputText: "000000"
+- hideKeyboard
+- tapOn: "Kolom Kata sandi baru"
+- inputText: "pulih12345"
+- hideKeyboard
+- tapOn: "Kolom Ulangi kata sandi baru"
+- inputText: "pulih12345"
+- hideKeyboard
+- tapOn: "Tombol simpan kata sandi baru"
+- extendedWaitUntil:
+    visible: "Kode salah.*"
+    timeout: 20000
+- takeScreenshot: 12-04_kode_salah
+
+# Positif: kode benar
+- tapOn: "Kolom kode pemulihan"
+- eraseText: 10
+- pasteText
+- hideKeyboard
+- tapOn: "Tombol simpan kata sandi baru"
+- extendedWaitUntil:
+    visible: "Kata sandi berhasil diganti"
+    timeout: 20000
+- takeScreenshot: 12-05_sandi_berhasil_diganti
+- tapOn: "Kembali ke halaman masuk"
+
+# Masuk dengan sandi baru
+- tapOn: "Kolom nama akun"
+- inputText: ${output.akunUji}
+- hideKeyboard
+- tapOn: "Kolom kata sandi"
+- inputText: "pulih12345"
+- hideKeyboard
+- tapOn: "Tombol Masuk"
+- extendedWaitUntil:
+    visible: "Jelajahi Genre"
+    timeout: 20000
+- takeScreenshot: 12-06_masuk_sandi_baru

@@ -1,0 +1,89 @@
+# Flow 10 — UAT: Karya Saya (unggah, kelola bab, hapus)
+# Positif : unggah karya, tambah bab, karya tampil di daftar, hapus karya.
+# Negatif : formulir kosong ditolak dengan pesan validasi; batal hapus tidak menghapus.
+appId: com.scriptsmiths.karyakarsa
+name: 10 UAT Karya Saya
+---
+- launchApp:
+    clearState: true
+- runFlow: _daftar_baru.yaml
+# Judul unik per run supaya skenario bisa diulang (server menolak judul ganda)
+- evalScript: ${output.judulUji = 'Karya Uji ' + String(Date.now()).slice(-6)}
+
+- tapOn: "Tab Profil"
+- scrollUntilVisible:
+    element: "Buka halaman Karya Saya"
+    direction: DOWN
+- tapOn: "Buka halaman Karya Saya"
+- assertVisible: "Belum ada karya yang diunggah"
+- takeScreenshot: 10-01_karya_saya_kosong
+
+# Negatif: kirim formulir tanpa mengisi apa pun
+- tapOn: "Unggah karya baru"
+- scrollUntilVisible:
+    element: "Tombol Unggah Karya"
+    direction: DOWN
+- tapOn: "Tombol Unggah Karya"
+- assertVisible: "Judul belum diisi"
+- takeScreenshot: 10-02_validasi_judul_kosong
+
+# Positif: isi formulir lengkap
+- scrollUntilVisible:
+    element: "Kolom judul karya"
+    direction: UP
+- tapOn: "Kolom judul karya"
+- inputText: ${output.judulUji}
+- hideKeyboard
+- tapOn: "Kolom nama penulis"
+- eraseText: 60
+- inputText: "Penguji UAT"
+- hideKeyboard
+- scrollUntilVisible:
+    element: "Kolom sinopsis"
+    direction: DOWN
+- tapOn: "Kolom sinopsis"
+- inputText: "Sinopsis karya uji yang cukup panjang untuk memenuhi batas minimal empat puluh karakter."
+- hideKeyboard
+- scrollUntilVisible:
+    element: "Tombol Unggah Karya"
+    direction: DOWN
+- takeScreenshot: 10-03_formulir_terisi
+- tapOn: "Tombol Unggah Karya"
+# Setelah unggah, aplikasi langsung membuka layar kelola bab untuk karya baru itu
+- extendedWaitUntil:
+    visible: "Belum ada bab"
+    timeout: 25000
+- assertVisible: ${output.judulUji}
+- takeScreenshot: 10-04_karya_terunggah_menuju_kelola_bab
+
+# Kelola bab: tambah satu bab
+- tapOn: "Tambah bab baru"
+- tapOn: "Kolom judul bab"
+- inputText: "Bab Uji Satu"
+- hideKeyboard
+- tapOn: "Kolom isi bab"
+- inputText: "Ini adalah isi bab uji yang ditulis untuk pengujian penerimaan pengguna. Teks ini sengaja dibuat cukup panjang agar melewati batas minimal seratus dua puluh karakter."
+- hideKeyboard
+- tapOn: "Simpan bab"
+- extendedWaitUntil:
+    visible: "Bab 1 Bab Uji Satu"
+    timeout: 25000
+- takeScreenshot: 10-05_bab_tersimpan
+- tapOn: "Kembali"
+- extendedWaitUntil:
+    visible: "Kelola karya ${output.judulUji}"
+    timeout: 20000
+- takeScreenshot: 10-05b_karya_di_daftar_karya_saya
+
+# Negatif: batal hapus; lalu hapus sungguhan
+- tapOn: "Hapus karya ${output.judulUji}"
+- assertVisible: "Hapus karya ini?"
+- takeScreenshot: 10-06_dialog_hapus
+- tapOn: "Batal"
+- assertVisible: "Kelola karya ${output.judulUji}"
+- tapOn: "Hapus karya ${output.judulUji}"
+- tapOn: "Hapus"
+- extendedWaitUntil:
+    visible: "Belum ada karya yang diunggah"
+    timeout: 25000
+- takeScreenshot: 10-07_karya_terhapus

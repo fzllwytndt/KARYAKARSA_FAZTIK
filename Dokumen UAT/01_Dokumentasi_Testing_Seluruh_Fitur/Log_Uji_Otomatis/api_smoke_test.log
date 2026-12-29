@@ -1,0 +1,150 @@
+== Persiapan (http://localhost:3001)
+== Login: peran mengikuti akun
+  LULUS  Login admin tanpa kolom role -> 200, peran ADMIN
+  LULUS  Login pembaca tanpa kolom role -> 200, peran USER
+  LULUS  Login tanpa role, sandi salah -> 401
+  LULUS  Login tanpa role, akun tidak ada -> 404
+  LULUS  Kolom role yang diisi dan tidak cocok tetap ditolak -> 403
+  LULUS  Pemilik dapat membuat karya uji
+== Ulasan & rating
+  LULUS  GET ulasan karya kosong
+  LULUS  Ringkasan memuat sebaran 1..5
+  LULUS  Ulasan karya tidak ada -> 404
+  LULUS  PUT ulasan tanpa token -> 401
+  LULUS  Ulasan baru -> 201 & rating 5.0
+  LULUS  Review memuat username & displayName
+  LULUS  Ulasan kedua -> rating campuran 4.0
+  LULUS  Ubah ulasan sendiri -> 200 & rating bergeser ke 3.5
+  LULUS  Penulis menilai karya sendiri -> 403 OWN_WORK
+  LULUS  Rating 0 ditolak -> 422
+  LULUS  Rating 6 ditolak -> 422
+  LULUS  Rating "abc" ditolak -> 422
+  LULUS  Rating null ditolak -> 422
+  LULUS  Isi ulasan 501 karakter -> 422
+  LULUS  Isi ulasan 500 karakter diterima
+  LULUS  GET ulasan dengan token memuat "mine"
+  LULUS  Token salah pada GET ulasan -> tetap 200 (tamu)
+  LULUS  Paginasi ulasan: limit=1 -> hasMore true
+  LULUS  Paginasi ulasan: offset=1 -> ulasan lain & hasMore false
+  LULUS  Urutan ulasan: yang terakhir diubah paling atas
+  LULUS  Hapus ulasan orang lain -> 403 FORBIDDEN
+  LULUS  Admin menghapus ulasan -> 200 & rating kembali 4.0
+  LULUS  Hapus ulasan sendiri -> 200 & rating 0
+  LULUS  Hapus ulasan sendiri yang tidak ada -> 404
+  LULUS  Hapus ulasan tak dikenal -> 404
+  LULUS  Admin membuat karya resmi dengan rating dasar 4.0
+  LULUS  Rating campuran (4.0*5+5)/6 = 4.2
+  LULUS  GET /api/works/{id} mengirim rating campuran
+  LULUS  Admin mengubah rating dasar -> dicampur ulang (3.0*5+5)/6 = 3.3
+  LULUS  Ubah karya tanpa kirim rating -> rating dasar dipertahankan
+  LULUS  Pengguna biasa tidak bisa mengubah karya resmi -> 403
+== Komentar bab
+  LULUS  GET komentar bab kosong
+  LULUS  Komentar bab tidak ada -> 404
+  LULUS  Kirim komentar tanpa token -> 401
+  LULUS  Komentar kosong -> 422
+  LULUS  Komentar 501 karakter -> 422
+  LULUS  Komentar ke bab tidak ada -> 404
+  LULUS  Kirim komentar -> 201 & total 1
+  LULUS  Komentar kedua < 5 detik -> 429 TOO_FAST
+  LULUS  Komentar penulis ditandai isWorkOwner
+  LULUS  Admin tidak punya komentar (akun terpisah) -> 403 ADMIN_NOT_ALLOWED
+  LULUS  GET komentar: total 3, terbaru dulu
+  LULUS  Comment memuat displayName & chapterIndex
+  LULUS  Paginasi komentar: limit=2 -> hasMore true
+  LULUS  Paginasi komentar: before -> sisa 1 & hasMore false
+   (menunggu 5,5 detik untuk jeda komentar...)
+  LULUS  Setelah jeda, komentar kedua diterima
+  LULUS  Komentar bab 3 diterima
+  LULUS  Hapus komentar orang lain (bukan pemilik/admin) -> 403
+  LULUS  Penulis komentar menghapus sendiri -> total 2
+  LULUS  Pemilik karya menghapus komentar orang -> total 1
+  LULUS  Admin menghapus komentar -> total 0
+  LULUS  Hapus komentar yang sudah hilang -> 404
+  LULUS  Hapus komentar tanpa token -> 401
+  LULUS  Hapus bab 2 -> 200
+  LULUS  Komentar bab 2 lama hilang, komentar bab 3 bergeser jadi bab 2
+  LULUS  Bab 3 tidak ada lagi -> 404
+== Ganti kata sandi
+  LULUS  Ganti sandi tanpa token -> 401
+  LULUS  Sandi lama salah -> 403 WRONG_PASSWORD (bukan 401)
+  LULUS  Sandi baru terlalu pendek -> 422
+  LULUS  Sandi baru memakai spasi -> 422
+  LULUS  Sandi baru sama dengan lama -> 422
+  LULUS  Ganti sandi benar -> 200
+  LULUS  Token yang dipakai tetap berlaku
+  LULUS  Token sesi lain dicabut -> 401
+  LULUS  Login dengan sandi lama ditolak
+  LULUS  Login dengan sandi baru berhasil
+== Lupa & atur ulang kata sandi
+  LULUS  Lupa sandi akun tak terdaftar -> 404
+  LULUS  Lupa sandi akun admin -> 403 ADMIN_NOT_ALLOWED
+  LULUS  Reset sandi akun admin -> 403 ADMIN_NOT_ALLOWED
+  LULUS  Lupa sandi akun nonaktif -> 403 INACTIVE
+  LULUS  Lupa sandi -> 200, kode 6 digit, channel simulasi, 600 detik
+  LULUS  Kode tercatat di storage/outbox.log
+  LULUS  Permintaan kode < 60 detik -> 429 TOO_FAST
+  LULUS  Kode salah ke-1 -> 400 CODE_INVALID (sisa 4)
+  LULUS  Kode salah ke-2 -> 400 CODE_INVALID (sisa 3)
+  LULUS  Kode salah ke-3 -> 400 CODE_INVALID (sisa 2)
+  LULUS  Kode salah ke-4 -> 400 CODE_INVALID (sisa 1)
+  LULUS  Kode salah ke-5 -> 429 TOO_MANY_ATTEMPTS
+  LULUS  Kode benar sesudah dikunci -> 400 CODE_INVALID
+  LULUS  Setelah terkunci, kode baru dapat diminta
+  LULUS  Reset dengan sandi terlalu pendek -> 422
+  LULUS  Reset sandi dengan kode benar -> 200
+  LULUS  Semua token lama dicabut setelah reset -> 401
+  LULUS  Login dengan sandi hasil reset berhasil
+  LULUS  Kode yang sudah dipakai tidak berlaku lagi -> 400
+  LULUS  Reset sandi tercatat di login_logs (PASSWORD_RESET)
+== Sinkron data pembaca
+  LULUS  GET state tanpa token -> 401
+  LULUS  GET state sebelum pernah disimpan -> data null
+  LULUS  PUT state valid -> 200, revision 1
+  LULUS  GET state mengembalikan data yang sama persis
+  LULUS  PUT state lagi -> revision 2
+  LULUS  State kosong dapat disimpan (saldo 0)
+  LULUS  State terpisah per akun (akun lain masih null)
+  LULUS  PUT state ditolak: saldo negatif -> 422
+  LULUS  PUT state ditolak: saldo bukan angka -> 422
+  LULUS  PUT state ditolak: saldo desimal -> 422
+  LULUS  PUT state ditolak: saldo melebihi batas -> 422
+  LULUS  PUT state ditolak: bookmarks bukan daftar -> 422
+  LULUS  PUT state ditolak: bookmarks tanpa workId -> 422
+  LULUS  PUT state ditolak: bookmarks savedAt bertipe string -> 422
+  LULUS  PUT state ditolak: progress tanpa lastChapterIndex -> 422
+  LULUS  PUT state ditolak: unlocked chapterIndex 0 -> 422
+  LULUS  PUT state ditolak: transaksi bertipe asing -> 422
+  LULUS  PUT state ditolak: transaksi amount string -> 422
+  LULUS  PUT state ditolak: transaksi tanpa description -> 422
+  LULUS  PUT state ditolak: field wajib hilang -> 422
+  LULUS  PUT state ditolak: 1001 bookmark -> 422
+  LULUS  PUT state ditolak: 301 transaksi -> 422
+  LULUS  PUT state ditolak: elemen bukan objek -> 422
+  LULUS  PUT state > 1 MB ditolak -> 422
+  LULUS  PUT state JSON rusak -> 400
+  LULUS  Data lama utuh setelah semua PUT yang ditolak
+  LULUS  Teks description dipotong ke 200 karakter
+== Admin terpisah dari pembaca
+  LULUS  Health memisahkan hitungan admin dan pembaca
+  LULUS  Admin baru dibuat -> 201, peran ADMIN, id berawalan a-
+  LULUS  Admin baru bisa masuk, peran ADMIN
+  LULUS  Token admin valid di /auth/me
+  LULUS  Daftar pembaca dengan nama akun milik admin -> 409 USERNAME_TAKEN
+  LULUS  Daftar akun menampilkan admin dengan peran ADMIN
+  LULUS  Mengubah peran admin -> 409 ROLE_LOCKED
+  LULUS  Admin menulis ulasan -> 403 ADMIN_NOT_ALLOWED
+  LULUS  Admin membaca data pembaca -> 403 ADMIN_NOT_ALLOWED
+  LULUS  Sesi aktif memuat sesi admin baru
+  LULUS  Admin keluar -> 200
+  LULUS  Token admin setelah keluar -> 401
+== Pembersihan
+  LULUS  Akun uji u-a99d4835 terhapus
+  LULUS  Akun uji u-2f35d738 terhapus
+  LULUS  Akun uji u-fd5437a7 terhapus
+  LULUS  Akun uji u-9e28d73b terhapus
+  LULUS  Akun uji a-be4d87db terhapus
+  LULUS  Karya uji k-d8c17e8e terhapus
+  LULUS  Karya uji k-f31591ed terhapus
+
+Ringkasan: 138 LULUS, 0 GAGAL

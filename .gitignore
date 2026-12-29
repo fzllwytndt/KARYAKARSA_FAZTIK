@@ -26,3 +26,7 @@ backend/storage/
 ~$*
 docs/*.BACKUP.pptx
 docs/*.SEBELUM-*.pptx
+
+# Keluaran mentah Maestro yang berat. Ringkasannya ada di Log_Eksekusi/ dan Screenshot/.
+Dokumen UAT/02_Maestro_Automation_Testing/hasil/
+**/device-logcat.txt

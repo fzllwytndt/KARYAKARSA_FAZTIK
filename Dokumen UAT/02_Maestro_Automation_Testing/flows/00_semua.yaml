@@ -1,0 +1,12 @@
+# Flow 00 — Regresi MVP
+# Menjalankan seluruh skenario pengujian secara berurutan.
+# Jalankan dengan: maestro test .maestro/00_semua.yaml
+appId: com.scriptsmiths.karyakarsa
+name: 00 Regresi Seluruh MVP
+---
+- runFlow: 01_navigasi.yaml
+- runFlow: 02_pencarian.yaml
+- runFlow: 03_koleksi.yaml
+- runFlow: 04_reader.yaml
+- runFlow: 05_kakoin.yaml
+- runFlow: 06_premium_beruntun.yaml
