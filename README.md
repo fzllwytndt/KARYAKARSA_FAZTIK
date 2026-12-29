@@ -1,18 +1,163 @@
 # KARYAKARSA FAZTIK (KaryaKarsa Clone)
 
-Aplikasi Android untuk membaca novel dan komik — replika pembelajaran dari aplikasi
-**KaryaKarsa: Read Write Stories**, dibangun dengan Kotlin + Jetpack Compose + MVVM.
+Aplikasi Android untuk membaca novel dan komik, replika pembelajaran dari **KaryaKarsa: Read Write Stories**.
+Dibangun dengan Kotlin + Jetpack Compose + MVVM, dengan backend **PHP + MySQL**, dan dijadikan objek
+pengujian aplikasi mobile (manual, unit, backend, dan otomatis dengan **Maestro**).
 
-* **Nama aplikasi di peluncur:** KARYAKARSA FAZTIK
-* **Berkas APK:** `KARYAKARSA-FAZTIK-debug.apk`
-* **Nama paket:** `com.scriptsmiths.karyakarsa`
-* **Folder proyek:** `D:\KULIAH\semester 7\PAK TRIYONO\TUGAS\KaryaKarsaClone`
+> **Kelompok 10 — ScriptSmiths**: Rico Adicahyo Nirwikoro · Muhammad Syarif · Faizal Wiyatnodito
+> Mata kuliah Pengujian Aplikasi Mobile (Pak Triyono) · Nama paket `com.scriptsmiths.karyakarsa`
 
-> **Kelompok 10 — ScriptSmiths**
-> Rico Adicahyo Nirwikoro · Muhammad Syarif · Faizal Wiyatnodito
-> Mata kuliah Pengujian Aplikasi Mobile (Pak Triyono)
+Repositori ini dikerjakan **bertahap**. Tiap tahap punya **branch sendiri** supaya terlihat apa yang dikerjakan sejak awal
+sampai sekarang; hasil akhirnya digabung ke `main`. Cabang bisa dibuka lewat menu *Branch* di GitHub, dan tiap commit di
+cabangnya menjelaskan isi tahapnya.
+
+| Branch | Tanggal | Yang dikerjakan | Status |
+|---|---|---|---|
+| `main` | — | Gabungan seluruh tahap + dokumentasi ini | — |
+| `tahap-1-aplikasi-dasar` | 20 Nov 2026 | Aplikasi Compose: katalog 14 karya, reader novel/komik, pencarian, koleksi, Kakoin, skenario Maestro 01–06 | Selesai |
+| `tahap-2-backend-dan-fitur-akun` | 25 Des 2026 | Backend PHP + MySQL, login/daftar, ulasan, komentar, Karya Saya, dasbor admin, sinkronisasi, mode gelap | Selesai |
+| `tahap-3-unit-test-dan-prd` | 25 Des 2026 | Unit test (JVM), instrumented test DAO, pembaruan PRD | Selesai |
+| `tahap-4-login-tanpa-pilihan-peran` | 25 Des 2026 | Peran mengikuti akun, tanpa pilihan peran di halaman masuk; skenario Maestro 07–09 | Selesai |
+| `tahap-5-perbaikan-flow-maestro` | 25 Des 2026 | Perbaikan skenario Maestro, daftar hasil pencarian, layout masuk, status pengujian dicatat apa adanya | Selesai |
+| `tahap-6-perbaikan-temuan-uat` | 30 Des 2026 | Perbaikan dua temuan UAT: dialog Tambah Akun (TMN-02) dan snackbar yang menutupi tombol (TMN-03) | Selesai, terverifikasi Maestro |
+| `tahap-7-pisah-admin-dan-user` | 30 Des 2026 | Data admin dipisah dari user di MySQL, 12 akun user realistis, uji backend 138 butir | Selesai; uji lewat aplikasi (Maestro) menunggu emulator bebas |
+| `tahap-8-uat-maestro-dan-laporan-excel` | 30 Des 2026 | Dokumen UAT: 84 test case, 14 skenario Maestro, laporan Excel 5 fitur, bukti screenshot | Selesai |
+| `tahap-9-dokumentasi-readme-dan-screenshot` | 30 Des 2026 | README ini, folder `screenshot/` | Selesai |
+
+> Semua tahap dibuat dari riwayat commit yang sama (tanpa menulis ulang riwayat), jadi `main` memuat semuanya.
 
 ---
+
+# Riwayat Pengerjaan per Tahap
+
+## Tahap 9 — branch `tahap-9-dokumentasi-readme-dan-screenshot`
+Merapikan dokumentasi GitHub: tabel cabang, ringkasan tiap tahap, dan tangkapan layar di folder [`screenshot/`](screenshot).
+Folder `docs/screenshots` dipindah ke `screenshot/` dan rujukan di `docs/MVP.md` disesuaikan.
+
+## Tahap 8 — branch `tahap-8-uat-maestro-dan-laporan-excel`
+
+### Deskripsi
+Pengujian penerimaan pengguna (UAT) seluruh fitur. Semua berkas ada di folder [`Dokumen UAT/`](Dokumen%20UAT).
+
+| Hal | Hasil |
+|---|---|
+| Test case | 84 (54 positif, 30 negatif): 83 PASS, 1 FAIL (TC-REL-03) |
+| Skenario Maestro | 14 dari 14 lulus |
+| Uji unit (JVM) | 42 test, 0 gagal |
+| Uji backend (API) | 138 butir, 0 gagal |
+| Crash selama pengujian | 0 |
+| Cacat aplikasi ditemukan | 1 (BUG-01: pesan galat SQL tampil di layar saat database mati) |
+
+### Isi folder
+| Berkas | Isi |
+|---|---|
+| [`UAT_KaryaKarsa_Maestro.xlsx`](Dokumen%20UAT/UAT_KaryaKarsa_Maestro.xlsx) | Laporan Excel 5 fitur (Kakoin, Karya Saya, Ganti Sandi, Profil & Tema, Admin), 30 test case dengan screenshot, rekap otomatis, lembar pengujian manual |
+| [`01_Dokumentasi_Testing_Seluruh_Fitur/`](Dokumen%20UAT/01_Dokumentasi_Testing_Seluruh_Fitur) | `Test_Case.md`, `Hasil_Testing.md`, `Bug_Report.md`, log uji otomatis |
+| [`02_Maestro_Automation_Testing/`](Dokumen%20UAT/02_Maestro_Automation_Testing) | 14 skenario (`flows/`), hasil, log tiap run, 40 screenshot, panduan dan skrip `.bat` |
+| [`03_Laporan_Akhir_UAT.md`](Dokumen%20UAT/03_Laporan_Akhir_UAT.md) | Ringkasan, temuan, kendala, dan kesimpulan |
+
+Keluaran mentah Maestro (folder `hasil/` dan `device-logcat.txt`, ±260 MB) **tidak** ikut Git; yang resmi ada di `Log_Eksekusi/` dan `Screenshot/`.
+
+### Catatan kejujuran
+* Langkah antarmuka dijalankan oleh skrip Maestro di emulator, **bukan diketuk tangan**. Lembar *Pengujian Manual* di Excel sengaja dikosongkan untuk diisi penguji.
+* Satu percobaan flow 14 berhenti mendadak karena gangguan Maestro, dan dua run (flow 07 dan 14 setelah admin dipisah) gagal karena emulator dipakai aplikasi lain. Semuanya dicatat sebagai **tidak valid** dan tidak dihitung.
+
+### Tangkapan Layar
+| Dialog konfirmasi pembelian (Kakoin) | Saldo setelah beli paket | Karya terunggah (Karya Saya) | Mode gelap | Dasbor admin |
+|:-:|:-:|:-:|:-:|:-:|
+| <img src="screenshot/uat-05-02_dialog_konfirmasi_pembelian.png" width="170"> | <img src="screenshot/uat-05-03_saldo_setelah_beli_paket.png" width="170"> | <img src="screenshot/uat-10-04_karya_terunggah.png" width="170"> | <img src="screenshot/uat-13-02_mode_gelap.png" width="170"> | <img src="screenshot/uat-14-01_dasbor_admin.png" width="170"> |
+
+## Tahap 7 — branch `tahap-7-pisah-admin-dan-user`
+
+### Deskripsi
+Akun **admin disimpan di tabel `admins`**, terpisah dari pembaca di tabel `users`. Bentuk respons API tidak berubah, jadi aplikasi Android tidak perlu diubah.
+
+### Yang dikerjakan
+* Tabel baru `admins` dan `admin_tokens`; kolom `users.role` dihapus.
+* `install.php` memigrasi data lama (admin dipindah beserta sesinya) dan aman diulang.
+* Nama akun tetap unik lintas kedua tabel. Admin tidak punya ulasan, komentar, koleksi, saldo, atau karya pribadi (403 `ADMIN_NOT_ALLOWED`), dan peran akun tidak dapat diubah (409 `ROLE_LOCKED`).
+* 12 akun user baru bernama realistis (mis. `budi.santoso`, `siti.nurhaliza`) untuk uji masuk, termasuk satu akun nonaktif (`yoga.firmansyah`). Daftar sandi ada di [`backend/README.md`](backend/README.md).
+* Backup database dibuat sebelum migrasi.
+
+### Hasil di MySQL
+```
+admins                                          users (cuplikan)
+id        username  display_name                id        username          display_name        is_active
+u-admin   admin     Admin KaryaKarsa            u-budi    budi.santoso      Budi Santoso        1
+                                                u-siti    siti.nurhaliza    Siti Nurhaliza      1
+                                                u-andi    andi.pratama      Andi Pratama        1
+                                                u-yoga    yoga.firmansyah   Yoga Firmansyah     0
+```
+
+### Pengujian
+* `api_smoke_test.php`: **138 LULUS, 0 GAGAL** (125 lama + 13 butir pemisahan admin).
+* Login lewat API: pembaca baru berhasil, akun nonaktif ditolak ("Akun dinonaktifkan oleh admin"), admin berhasil dengan peran ADMIN.
+* **Belum terverifikasi lewat aplikasi:** flow Maestro 07 dan 14 yang dijalankan setelah perubahan ini tidak valid karena emulator dipakai aplikasi lain; perlu diulang.
+
+## Tahap 6 — branch `tahap-6-perbaikan-temuan-uat`
+
+### Deskripsi
+Dua temuan kecil dari UAT diperbaiki dan **dibuktikan dengan run ulang Maestro** (flow 11 dan 14 lulus).
+
+| Temuan | Penyebab | Perbaikan |
+|---|---|---|
+| **TMN-03** Ketukan pertama "Keluar dari akun" setelah ganti sandi tidak merespons | Snackbar "Kata sandi diganti…" menutupi tombol di dasar halaman, sehingga ketukan mengenai snackbar | Snackbar Profil dipindah ke atas layar (`ProfileScreen.kt`) |
+| **TMN-02** Dialog Tambah Akun tertutup saat nama akun ditolak, isian hilang | Dialog ditutup tanpa menunggu hasil dari server | Dialog tetap terbuka dan menampilkan pesan di dalamnya (`AdminUsersScreen.kt`, `AdminUsersViewModel.kt`) |
+
+### Tangkapan Layar (sebelum dan sesudah)
+| TMN-03 sebelum | TMN-03 sesudah | TMN-02 sebelum | TMN-02 sesudah |
+|:-:|:-:|:-:|:-:|
+| <img src="screenshot/uat-11-04_SEBELUM_snackbar_menutupi_tombol.png" width="200"> | <img src="screenshot/uat-11-04_SESUDAH_snackbar_di_atas.png" width="200"> | <img src="screenshot/uat-14-05_SEBELUM_dialog_tertutup.png" width="200"> | <img src="screenshot/uat-14-05_SESUDAH_dialog_tetap_terbuka.png" width="200"> |
+| Snackbar menutupi "Keluar dari akun" | Snackbar di atas, tombol bebas | Dialog tertutup, pesan hanya snackbar | Dialog terbuka, pesan di dalamnya |
+
+## Tahap 5 — branch `tahap-5-perbaikan-flow-maestro`
+Skenario Maestro diperbaiki (selector, jeda tunggu), tampilan daftar hasil pencarian diperbaiki (`SearchScreen.kt`), layout XML halaman masuk ditambahkan,
+dan status pengujian dicatat **apa adanya** (saat itu 06 perlu diulang, 08 dan 09 belum dijalankan).
+
+## Tahap 4 — branch `tahap-4-login-tanpa-pilihan-peran`
+
+### Deskripsi
+Halaman masuk tidak lagi meminta memilih peran: **peran mengikuti akun**. Admin otomatis ke dasbor admin, pembaca ke beranda.
+Backend menjadikan `role` opsional agar klien lama tetap berjalan. Skenario Maestro 07 (login), 08 (ulasan), dan 09 (komentar) ditulis.
+
+### Tangkapan Layar
+| Masuk | Daftar | Dasbor admin |
+|:-:|:-:|:-:|
+| <img src="screenshot/17_masuk.png" width="200"> | <img src="screenshot/18_daftar.png" width="200"> | <img src="screenshot/19_admin_dasbor.png" width="200"> |
+
+## Tahap 3 — branch `tahap-3-unit-test-dan-prd`
+Unit test JVM (`KakoinRepositoryTest`, `ValidasiAkunTest`, `SeedCatalogTest`), instrumented test Room
+(`DaoInstrumentedTest`, 14 test), dan PRD/README diperbarui. Total unit test pada akhir proyek: 42, 0 gagal.
+
+## Tahap 2 — branch `tahap-2-backend-dan-fitur-akun`
+
+### Deskripsi
+Aplikasi mulai terhubung ke server: backend **PHP + MySQL** (XAMPP), akun, ulasan, komentar, unggah karya, dasbor admin, sinkronisasi data akun, dan mode gelap.
+Cara menjalankan backend ada di [`backend/README.md`](backend/README.md).
+
+### Tangkapan Layar
+| Karya Saya | Ulasan dan rating | Dasbor admin |
+|:-:|:-:|:-:|
+| <img src="screenshot/20_karya_saya.png" width="200"> | <img src="screenshot/21_ulasan.png" width="200"> | <img src="screenshot/19_admin_dasbor.png" width="200"> |
+
+## Tahap 1 — branch `tahap-1-aplikasi-dasar`
+
+### Deskripsi
+Aplikasi baca novel dan komik dengan empat fokus fitur: **Reader Mode**, **pencarian lintas genre**, **koleksi karya tersimpan**, dan **alur Kakoin** (simulasi).
+Katalog 14 karya (7 novel + 7 komik, 56 bab, 8 genre). Skenario Maestro 01–06 serta dokumen PRD, MVP, dan pengujian ditulis di tahap ini.
+
+### Tangkapan Layar
+| Splash | Beranda | Pencarian | Detail karya |
+|:-:|:-:|:-:|:-:|
+| <img src="screenshot/00_splash.png" width="170"> | <img src="screenshot/01_beranda.png" width="170"> | <img src="screenshot/02_pencarian.png" width="170"> | <img src="screenshot/03_detail_karya.png" width="170"> |
+
+| Reader novel | Reader komik | Kakoin | Koleksi |
+|:-:|:-:|:-:|:-:|
+| <img src="screenshot/05_reader_novel.png" width="170"> | <img src="screenshot/07_reader_komik.png" width="170"> | <img src="screenshot/10_kakoin.png" width="170"> | <img src="screenshot/14_koleksi.png" width="170"> |
+
+---
+
+# Panduan Teknis
 
 ## 1. Deskripsi Aplikasi
 
@@ -168,8 +313,11 @@ KaryaKarsaClone/
 │           ├── mipmap/                  Ikon peluncur
 │           └── values/                  colors, dimens, styles, strings
 ├── gradle/libs.versions.toml            Katalog versi dependensi
-├── .maestro/                            Skenario pengujian Maestro
-├── docs/                                MVP.md, TESTING.md, screenshots/
+├── backend/                             API PHP + MySQL (database/, src/, public/, tests/, postman/)
+├── .maestro/                            Skenario pengujian Maestro 01–09
+├── Dokumen UAT/                         Dokumen UAT, skenario Maestro 01–14, hasil, laporan Excel
+├── docs/                                MVP.md, TESTING.md, presentasi
+├── screenshot/                          Tangkapan layar aplikasi dan bukti UAT
 ├── PRD.md                               Product Requirements Document
 └── README.md
 ```
@@ -274,9 +422,14 @@ pembaca baru bernama `uji<angka>` lewat sub-flow `_daftar_baru.yaml`, supaya dat
 akun-akun uji itu tertinggal di database server dan dapat dihapus lewat dasbor Admin.
 Pada Android 17 muncul dialog izin "jaringan lokal"; flow menekannya otomatis bila tampil.
 
-**Hasil eksekusi terakhir (25 Des 2026, emulator Android 17, Maestro 2.14.0):** 01–05 dan 07
-lulus. Skenario 06 belum lulus penuh (assertion sudah diperbaiki, belum diulang), sedangkan 08 dan 09
-sudah ditulis tetapi belum dijalankan. Rinciannya ada di [`docs/TESTING.md`](docs/TESTING.md) bagian 5.1.
+Skenario 10–14 (Karya Saya, ganti sandi, lupa sandi, profil/tema, admin) ada di
+[`Dokumen UAT/02_Maestro_Automation_Testing/flows/`](Dokumen%20UAT/02_Maestro_Automation_Testing/flows), bersama skrip `.bat` untuk menjalankannya.
+
+**Hasil eksekusi UAT (25 Des 2026, emulator Android 17, Maestro 2.14.0):** 14 dari 14 skenario lulus (835 langkah).
+Flow 11 dan 14 dijalankan ulang pada 30 Des 2026 setelah perbaikan dan lulus. Flow 07 dan 14 setelah admin dipisah ke tabel `admins`
+**belum terverifikasi lewat Maestro** (run tidak valid karena emulator dipakai aplikasi lain). Rincian:
+[`Hasil_Testing_Maestro.md`](Dokumen%20UAT/02_Maestro_Automation_Testing/Hasil_Testing_Maestro.md). Catatan lama di [`docs/TESTING.md`](docs/TESTING.md) bagian 5.1
+mencerminkan keadaan sebelum UAT.
 
 ### 8.2 Pengujian manual
 Langkah per fitur beserta kriteria lulusnya ada pada [`docs/TESTING.md`](docs/TESTING.md).
@@ -296,7 +449,7 @@ C:\xampp\php\php.exe backend\tests\api_smoke_test.php   # uji backend (perlu XAM
 | Unit (JVM) | `ValidasiSosialTest` | 6 | Aturan ulasan dan komentar |
 | Unit (JVM) | `SeedCatalogTest` | 13 | 14 karya, 56 bab, 8 genre, harga bab premium |
 | Instrumented | `DaoInstrumentedTest` | 14 | Kueri Room sungguhan: pencarian (judul, penulis, kategori, genre), koleksi, bab terbuka |
-| Backend | `api_smoke_test.php` | 125 | Seluruh endpoint: akun, karya, ulasan, komentar, sandi, sinkronisasi |
+| Backend | `api_smoke_test.php` | 138 | Seluruh endpoint: akun, karya, ulasan, komentar, sandi, sinkronisasi |
 
 ---
 
@@ -380,7 +533,8 @@ menghasilkan APK, sehingga tampilannya sama dengan tangkapan layar aplikasi.
 | [`docs/MVP.md`](docs/MVP.md) | Cakupan MVP, status tiap fitur, dan hasil verifikasi di emulator |
 | [`docs/TESTING.md`](docs/TESTING.md) | Skenario pengujian manual & otomatis beserta kriteria lulus |
 | [`docs/PRESENTASI KARYAKARSA FAZTIK.pptx`](docs/) | Slide presentasi (12 halaman, berisi tangkapan layar aplikasi) |
-| [`docs/screenshots/`](docs/screenshots) | 16 tangkapan layar dari emulator |
+| [`screenshot/`](screenshot) | Tangkapan layar aplikasi dan bukti UAT |
+| [`Dokumen UAT/`](Dokumen%20UAT) | Dokumen UAT, laporan Excel, hasil Maestro |
 
 ---
 
@@ -394,7 +548,6 @@ menghasilkan APK, sehingga tampilannya sama dengan tangkapan layar aplikasi.
 | Ukuran APK debug | ±23 MB (`KARYAKARSA-FAZTIK-debug.apk`) |
 | `./gradlew testDebugUnitTest` | ✅ 42 test, 0 gagal |
 | `./gradlew connectedDebugAndroidTest` | ✅ 14 test, 0 gagal (emulator API 37) |
-| Uji backend | ✅ 125 LULUS, 0 GAGAL |
-| Maestro | 01–05 dan 07 ✅ lulus; 06 belum lulus penuh; 08 dan 09 belum dijalankan (`docs/TESTING.md` bagian 5.1) |
-
-# KARYAKARSA_FAZTIK
+| Uji backend | ✅ 138 LULUS, 0 GAGAL |
+| Maestro (UAT, 25 Des) | ✅ 14 dari 14 skenario lulus; flow 11 dan 14 diulang 30 Des dan lulus |
+| Maestro setelah admin dipisah | ⚠️ belum terverifikasi (run tidak valid, emulator dipakai aplikasi lain) |

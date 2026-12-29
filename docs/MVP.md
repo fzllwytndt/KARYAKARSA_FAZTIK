@@ -37,24 +37,24 @@ Seluruh poin di bawah ini diuji langsung pada emulator, bukan sekadar hasil buil
 
 | # | Yang diuji | Hasil | Tangkapan layar |
 |---|---|---|---|
-| 1 | Aplikasi dibuka tanpa *crash* | ✅ Tidak ada `FATAL EXCEPTION` di logcat | `screenshots/01_beranda.png` |
+| 1 | Aplikasi dibuka tanpa *crash* | ✅ Tidak ada `FATAL EXCEPTION` di logcat | `../screenshot/01_beranda.png` |
 | 2 | Splash → beranda otomatis | ✅ Berpindah sendiri < 2 detik | — |
-| 3 | Beranda tampil lengkap | ✅ Banner, genre, baris kurasi tampil | `screenshots/01_beranda.png` |
+| 3 | Beranda tampil lengkap | ✅ Banner, genre, baris kurasi tampil | `../screenshot/01_beranda.png` |
 | 4 | Navigasi lima tab | ✅ Semua tab berpindah dengan benar | — |
-| 5 | Pencarian berdasarkan penulis | ✅ Kata kunci "ase" menemukan "Detektif Kampus" (penulis Hanif Ras**ase**ndriya) | `screenshots/02_pencarian.png` |
-| 6 | Hasil pencarian kosong | ✅ Tampil "Karya tidak ditemukan" + tombol hapus filter | `screenshots/12_hasil_kosong.png` |
-| 7 | Detail karya | ✅ Metadata, sinopsis, tombol aksi tampil benar | `screenshots/03_detail_karya.png` |
-| 8 | Daftar bab & status premium | ✅ Bab 1–3 gratis, bab 4 "Premium · 15 Kakoin" berikon gembok | `screenshots/04_daftar_bab.png` |
-| 9 | Reader novel | ✅ Teks bab tampil dan dapat digulir | `screenshots/05_reader_novel.png` |
-| 10 | Pengaturan baca | ✅ Slider ukuran teks + 3 tema baca | `screenshots/06_pengaturan_baca.png` |
-| 11 | Reader komik | ✅ Panel prosedural vertikal + keterangan panel | `screenshots/07_reader_komik.png` |
-| 12 | Dialog konfirmasi bab premium | ✅ Menampilkan saldo sebelum dan sesudah transaksi | `screenshots/08_dialog_premium.png` |
-| 13 | Saldo berkurang setelah transaksi | ✅ Saldo terpotong sesuai harga bab, "Bab terbuka: 1" | `screenshots/10_kakoin.png` |
-| 14 | Riwayat transaksi tercatat | ✅ "Buka bab premium: Detektif Kampus — Bab 4, −15" | `screenshots/11_paket_riwayat.png` |
+| 5 | Pencarian berdasarkan penulis | ✅ Kata kunci "ase" menemukan "Detektif Kampus" (penulis Hanif Ras**ase**ndriya) | `../screenshot/02_pencarian.png` |
+| 6 | Hasil pencarian kosong | ✅ Tampil "Karya tidak ditemukan" + tombol hapus filter | `../screenshot/12_hasil_kosong.png` |
+| 7 | Detail karya | ✅ Metadata, sinopsis, tombol aksi tampil benar | `../screenshot/03_detail_karya.png` |
+| 8 | Daftar bab & status premium | ✅ Bab 1–3 gratis, bab 4 "Premium · 15 Kakoin" berikon gembok | `../screenshot/04_daftar_bab.png` |
+| 9 | Reader novel | ✅ Teks bab tampil dan dapat digulir | `../screenshot/05_reader_novel.png` |
+| 10 | Pengaturan baca | ✅ Slider ukuran teks + 3 tema baca | `../screenshot/06_pengaturan_baca.png` |
+| 11 | Reader komik | ✅ Panel prosedural vertikal + keterangan panel | `../screenshot/07_reader_komik.png` |
+| 12 | Dialog konfirmasi bab premium | ✅ Menampilkan saldo sebelum dan sesudah transaksi | `../screenshot/08_dialog_premium.png` |
+| 13 | Saldo berkurang setelah transaksi | ✅ Saldo terpotong sesuai harga bab, "Bab terbuka: 1" | `../screenshot/10_kakoin.png` |
+| 14 | Riwayat transaksi tercatat | ✅ "Buka bab premium: Detektif Kampus — Bab 4, −15" | `../screenshot/11_paket_riwayat.png` |
 | 15 | Bookmark | ✅ Ikon terisi + Snackbar "Disimpan ke koleksi" | — |
-| 16 | **Persistensi data** | ✅ Setelah `am force-stop` lalu dibuka lagi: saldo, koleksi, dan "Lanjut Baca" tetap sama | `screenshots/01_beranda.png` |
-| 17 | Profil | ✅ Nama, inisial avatar, statistik (0 tersimpan / 1 dibaca / 1 bab terbuka) | `screenshots/09_profil.png` |
-| 18 | Paket Kakoin | ✅ 4 paket dengan bonus dan label harga | `screenshots/11_paket_riwayat.png` |
+| 16 | **Persistensi data** | ✅ Setelah `am force-stop` lalu dibuka lagi: saldo, koleksi, dan "Lanjut Baca" tetap sama | `../screenshot/01_beranda.png` |
+| 17 | Profil | ✅ Nama, inisial avatar, statistik (0 tersimpan / 1 dibaca / 1 bab terbuka) | `../screenshot/09_profil.png` |
+| 18 | Paket Kakoin | ✅ 4 paket dengan bonus dan label harga | `../screenshot/11_paket_riwayat.png` |
 | 19 | Reset data simulasi | ✅ Setelah reset: koleksi 0, progres 0, bab terbuka 0, transaksi kembali 4 baris contoh, katalog tetap 14 karya / 56 bab | — |
 | 20 | Perbaikan dari sesi pengujian | ✅ Tiga cacat ditemukan & diperbaiki: teks pencarian teracak saat diketik cepat, keadaan kosong terpotong di layar pendek, label paket menimpa harga | — |
 | 21 | Nama aplikasi & saldo baru | ✅ Peluncur menampilkan "KARYAKARSA FAZTIK"; saldo awal 1.000.000 Kakoin tampil berformat ribuan | — |
