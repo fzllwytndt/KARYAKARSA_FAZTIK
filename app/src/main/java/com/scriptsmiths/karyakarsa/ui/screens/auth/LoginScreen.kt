@@ -341,11 +341,6 @@ fun LoginScreen(
                         }
                     }
                 }
-
-                Spacer(Modifier.height(10.dp))
-                Box(modifier = Modifier.munculHalus(6)) {
-                    KartuAkunContoh(onIsiContoh = viewModel::isiContoh)
-                }
             }
         }
     }
@@ -397,65 +392,5 @@ private fun KepalaMasuk() {
                 textAlign = TextAlign.Center
             )
         }
-    }
-}
-
-/** Satu pilihan peran berbentuk kartu; yang terpilih diberi garis tepi warna merek. */
-/**
- * Kartu kredensial contoh.
- *
- * Seluruh akun pada aplikasi ini adalah data simulasi, sehingga kredensialnya memang
- * ditampilkan supaya dosen maupun penguji dapat mencoba kedua peran tanpa menebak.
- */
-@Composable
-private fun KartuAkunContoh(onIsiContoh: (akun: String, sandi: String) -> Unit) {
-    Surface(
-        shape = RoundedCornerShape(12.dp),
-        color = MaterialTheme.colorScheme.surfaceVariant,
-        modifier = Modifier.fillMaxWidth()
-    ) {
-        Column(modifier = Modifier.padding(14.dp)) {
-            Text(text = "Akun contoh (data simulasi)", style = MaterialTheme.typography.titleSmall)
-            Spacer(Modifier.height(8.dp))
-            Text(
-                text = "Ketuk satu baris untuk mengisinya otomatis.",
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant
-            )
-            Spacer(Modifier.height(6.dp))
-            BarisAkunContoh("Pengguna", "faztik", "faztik123", onIsiContoh)
-            BarisAkunContoh("Pengguna", "rico", "rico123", onIsiContoh)
-            BarisAkunContoh("Admin", "admin", "admin123", onIsiContoh)
-        }
-    }
-}
-
-@Composable
-private fun BarisAkunContoh(
-    peran: String,
-    akun: String,
-    sandi: String,
-    onIsi: (akun: String, sandi: String) -> Unit
-) {
-    Row(
-        verticalAlignment = Alignment.CenterVertically,
-        modifier = Modifier
-            .fillMaxWidth()
-            .clickable { onIsi(akun, sandi) }
-            .padding(vertical = 8.dp)
-            .semantics { contentDescription = "Isi akun contoh $akun" }
-    ) {
-        Text(
-            text = peran,
-            style = MaterialTheme.typography.labelSmall,
-            fontWeight = FontWeight.SemiBold,
-            color = MaterialTheme.colorScheme.primary,
-            modifier = Modifier.width(72.dp)
-        )
-        Text(
-            text = "$akun / $sandi",
-            style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant
-        )
     }
 }

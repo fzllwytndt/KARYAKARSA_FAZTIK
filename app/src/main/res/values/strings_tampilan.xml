@@ -138,8 +138,6 @@
     <string name="masuk_tombol">Masuk</string>
     <string name="masuk_belum_punya">Belum punya akun?</string>
     <string name="masuk_daftar">Daftar akun pembaca</string>
-    <string name="masuk_akun_contoh">Akun contoh (data simulasi)</string>
-    <string name="masuk_akun_contoh_petunjuk">Ketuk satu baris untuk mengisinya otomatis.</string>
     <string name="masuk_merek">KaryaKarsa</string>
     <string name="desk_tampilkan_sandi">Tampilkan kata sandi</string>
     <string name="masuk_tagline">Baca, unggah, dan kelola karya</string>

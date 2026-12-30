@@ -8,7 +8,7 @@
     beranda. Pendaftaran selalu menghasilkan akun pembaca.
 
     Susunan: kepala berlengkung gradien merek · judul sambutan · kolom nama akun ·
-    kolom kata sandi · tautan lupa sandi · tombol Masuk · tautan daftar · kartu akun contoh.
+    kolom kata sandi · tautan lupa sandi · tombol Masuk · tautan daftar.
 -->
 <androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
@@ -205,79 +205,4 @@
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toEndOf="@id/teks_belum_punya"
         app:layout_constraintTop_toBottomOf="@id/tombol_masuk" />
-
-    <!-- ==================== Kartu akun contoh ==================== -->
-    <androidx.constraintlayout.widget.ConstraintLayout
-        android:id="@+id/kartu_akun_contoh"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="10dp"
-        android:background="@drawable/bg_kartu_varian_12"
-        android:padding="14dp"
-        app:layout_constraintEnd_toEndOf="@id/judul_masuk"
-        app:layout_constraintStart_toStartOf="@id/judul_masuk"
-        app:layout_constraintTop_toBottomOf="@id/teks_belum_punya">
-
-        <TextView
-            android:id="@+id/judul_akun_contoh"
-            style="@style/Teks.TitleSmall"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:text="@string/masuk_akun_contoh"
-            android:textColor="@color/tinta_gelap"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent" />
-
-        <TextView
-            android:id="@+id/petunjuk_akun_contoh"
-            style="@style/Teks.BodySmall"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="4dp"
-            android:text="@string/masuk_akun_contoh_petunjuk"
-            android:textColor="@color/tinta_sedang"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/judul_akun_contoh" />
-
-        <TextView
-            android:id="@+id/akun_contoh_pengguna"
-            style="@style/Teks.BodySmall"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
-            android:text="Pengguna     faztik / faztik123"
-            android:textColor="@color/tinta_sedang"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/petunjuk_akun_contoh"
-            tools:ignore="HardcodedText" />
-
-        <TextView
-            android:id="@+id/akun_contoh_pengguna_dua"
-            style="@style/Teks.BodySmall"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
-            android:text="Pengguna     rico / rico123"
-            android:textColor="@color/tinta_sedang"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/akun_contoh_pengguna"
-            tools:ignore="HardcodedText" />
-
-        <TextView
-            android:id="@+id/akun_contoh_admin"
-            style="@style/Teks.BodySmall"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
-            android:text="Admin          admin / admin123"
-            android:textColor="@color/tinta_sedang"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/akun_contoh_pengguna_dua"
-            tools:ignore="HardcodedText" />
-    </androidx.constraintlayout.widget.ConstraintLayout>
 </androidx.constraintlayout.widget.ConstraintLayout>

@@ -138,7 +138,7 @@ terbuka, saldo Kakoin, dan riwayat transaksi disimpan di HP dan disalin ke serve
 ## Sebelum rilis ke Play Store (belum dikerjakan)
 - Deploy backend ke hosting publik dengan **HTTPS**, isi `api.url` dengan alamat itu, lalu hapus
   `usesCleartextTraffic` dan izin `ACCESS_LOCAL_NETWORK` dari manifest.
-- Ganti kredensial database (`KK_DB_*`) dan hapus/ganti akun contoh (`admin123` dst.); sembunyikan kartu "Akun contoh" di halaman masuk.
+- Ganti kredensial database (`KK_DB_*`) dan hapus/ganti akun contoh (`admin123` dst.). Halaman masuk aplikasi sudah tidak menampilkan kartu "Akun contoh".
 - Isi bab premium saat ini dikirim ke semua pengguna (paywall Kakoin hanya simulasi di aplikasi).
 - Set `demo_reset_code` ke `false` di `src/config.php` dan sambungkan `forgot-password` ke layanan email sungguhan
   (sekarang kode hanya ditulis ke `storage/outbox.log`).
