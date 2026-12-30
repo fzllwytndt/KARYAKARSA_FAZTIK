@@ -25,12 +25,21 @@ cabangnya menjelaskan isi tahapnya.
 | `tahap-9-dokumentasi-readme-dan-screenshot` | 30 Des 2026 | README ini, folder `screenshot/` | Selesai |
 | `tahap-10-akun-realistis-dan-verifikasi` | 30 Des 2026 | Akun pengujian bernama seperti orang sungguhan, 32 akun `uji…` dibersihkan, flow 05, 07, 10, 11, 13, 14 diulang dan lulus | Selesai, terverifikasi Maestro |
 | `tahap-11-verifikasi-lima-fitur-dan-excel-final` | 30 Des 2026 | Flow 11, 13, 14 diulang dan lulus; Excel UAT dan screenshot dibuat ulang dari run dengan nama realistis | Selesai |
+| `tahap-12-hapus-akun-contoh` | 30 Des 2026 | Kartu "Akun contoh (data simulasi)" dihapus dari halaman masuk | Selesai |
 
 > Semua tahap dibuat dari riwayat commit yang sama (tanpa menulis ulang riwayat), jadi `main` memuat semuanya.
 
 ---
 
 # Riwayat Pengerjaan per Tahap
+
+## Tahap 12 — branch `tahap-12-hapus-akun-contoh`
+Kartu **"Akun contoh (data simulasi)"** yang menampilkan nama akun dan kata sandi contoh dihapus dari halaman masuk (kode Compose, layout XML, teks, dan fungsi pengisi otomatis).
+Akun contoh tetap ada di database untuk pengujian dan daftarnya hanya di [`backend/README.md`](backend/README.md). Build berhasil dan 42 unit test lulus.
+
+| Halaman masuk sekarang |
+|:-:|
+| <img src="screenshot/22_masuk_tanpa_akun_contoh.png" width="220"> |
 
 ## Tahap 11 — branch `tahap-11-verifikasi-lima-fitur-dan-excel-final`
 Flow 11 (Ganti Sandi), 13 (Profil & Tema), dan 14 (Admin) dijalankan ulang dengan akun bernama realistis dan **lulus** (86, 58, dan 69 langkah). Flow dijalankan satu per satu

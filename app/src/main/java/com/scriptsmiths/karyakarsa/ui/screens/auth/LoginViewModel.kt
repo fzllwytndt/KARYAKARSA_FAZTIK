@@ -76,13 +76,6 @@ class LoginViewModel(private val authRepository: AuthRepository) : ViewModel() {
         _uiState.update { it.copy(sandiTerlihat = !it.sandiTerlihat) }
     }
 
-    /** Mengisi kredensial contoh agar pengujian tidak perlu menghafal. */
-    fun isiContoh(akun: String, sandi: String) {
-        _uiState.update {
-            it.copy(mode = ModeMasuk.MASUK, username = akun, password = sandi, pesanGalat = null)
-        }
-    }
-
     fun kirim() {
         val keadaan = _uiState.value
         if (keadaan.sedangProses) return
