@@ -33,7 +33,7 @@ Assert that "Nama akun tidak terdaftar" is visible... COMPLETED
 Assert that "Daftar akun pembaca" is visible... COMPLETED
 Tap on "Daftar akun pembaca"... COMPLETED
 Tap on "Kolom nama tampilan"... COMPLETED
-Input text Penguji... COMPLETED
+Input text Dewi Anggraini... COMPLETED
 Hide Keyboard... COMPLETED
 Tap on "Kolom nama akun"... COMPLETED
 Erase 20 characters... COMPLETED
@@ -78,4 +78,3 @@ Assert that "Jelajahi Genre" is not visible... COMPLETED
 Tap on "Keluar dari admin"... COMPLETED
 Tap on "Keluar"... COMPLETED
 Assert that "Selamat datang" is visible... COMPLETED
-EXIT=0 DURASI=324s

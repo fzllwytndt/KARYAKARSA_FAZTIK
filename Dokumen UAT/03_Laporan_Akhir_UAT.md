@@ -5,7 +5,7 @@
 | Aplikasi | KARYAKARSA FAZTIK v1.0 (`com.scriptsmiths.karyakarsa`) — aplikasi baca novel dan komik |
 | Teknologi | Kotlin, Jetpack Compose, MVVM, Room, DataStore; backend PHP + MySQL |
 | Kelompok | 10 — ScriptSmiths |
-| Tanggal uji | 25 Desember 2026 (flow 11 dan 14 diuji ulang 30 Desember 2026 setelah perbaikan) |
+| Tanggal uji | 25 Desember 2026; flow 05, 07, 10, 11, 13, 14 diuji ulang 30 Desember 2026 (setelah perbaikan dan dengan akun bernama realistis) |
 | Lingkungan | Emulator Android 17 (API 37, 1080×2400); Apache + MariaDB lokal; Maestro 2.14.0 |
 
 ## 1. Ringkasan
@@ -68,7 +68,7 @@ Sumbernya `backend/public/index.php` baris 24 dan 26, yang meneruskan `$e->getMe
 Rincian, langkah reproduksi, dan bukti ada di `Bug_Report.md`.
 
 Kode aplikasi dan backend **tidak diubah selama eksekusi UAT**; satu-satunya berkas proyek yang berubah saat itu adalah skenario Maestro `.maestro/09_komentar.yaml` (perbaikan skrip).
-Setelah UAT, TMN-02 dan TMN-03 diperbaiki di `AdminUsersScreen.kt`, `AdminUsersViewModel.kt`, dan `ProfileScreen.kt` (build dan 42 unit test lulus; flow Maestro 11 dan 14 diuji ulang di emulator dan lulus, lihat `Hasil_Testing_Maestro.md` bagian 9).
+Setelah UAT, TMN-02 dan TMN-03 diperbaiki di `AdminUsersScreen.kt`, `AdminUsersViewModel.kt`, dan `ProfileScreen.kt` (build dan 42 unit test lulus; flow Maestro 05, 07, 10, 11, 13, dan 14 diuji ulang di emulator dan lulus, lihat `Hasil_Testing_Maestro.md` bagian 9).
 
 ## 5. Kendala selama pengujian
 

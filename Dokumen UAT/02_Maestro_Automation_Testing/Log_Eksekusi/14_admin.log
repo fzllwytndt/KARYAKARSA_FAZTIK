@@ -10,7 +10,7 @@ Tap on (Optional) "Allow"... WARNED
 
 
  Warning: Element not found: Text matching regex: Allow
-Run ${output.akunAdminUji = 'uatadm' + String(Date.now()).slice(-6)}... COMPLETED
+Run _pilih_nama_kedua.js... COMPLETED
 Tap on "Kolom nama akun"... COMPLETED
 Input text admin... COMPLETED
 Hide Keyboard... COMPLETED
@@ -27,24 +27,24 @@ Assert that "Kelola Pengguna" is visible... COMPLETED
 Take screenshot 14-02_kelola_pengguna... COMPLETED
 Tap on "Tambah akun baru"... COMPLETED
 Tap on "Kolom nama tampilan akun"... COMPLETED
-Input text Akun Uji Admin... COMPLETED
+Input text ${output.namaBaru}... COMPLETED
 Hide Keyboard... COMPLETED
 Tap on "Kolom nama akun"... COMPLETED
-Input text ${output.akunAdminUji}... COMPLETED
+Input text ${output.akunBaru}... COMPLETED
 Hide Keyboard... COMPLETED
 Tap on "Kolom kata sandi akun"... COMPLETED
 Input text sandi12345... COMPLETED
 Hide Keyboard... COMPLETED
 Take screenshot 14-03_form_tambah_akun... COMPLETED
 Tap on "Simpan akun"... COMPLETED
-Assert that "Akun ${output.akunAdminUji}" is visible... COMPLETED
+Assert that "Akun ${output.akunBaru}" is visible... COMPLETED
 Take screenshot 14-04_akun_ditambahkan... COMPLETED
 Tap on "Tambah akun baru"... COMPLETED
 Tap on "Kolom nama tampilan akun"... COMPLETED
-Input text Duplikat... COMPLETED
+Input text Orang Lain... COMPLETED
 Hide Keyboard... COMPLETED
 Tap on "Kolom nama akun"... COMPLETED
-Input text ${output.akunAdminUji}... COMPLETED
+Input text ${output.akunBaru}... COMPLETED
 Hide Keyboard... COMPLETED
 Tap on "Kolom kata sandi akun"... COMPLETED
 Input text sandi12345... COMPLETED
@@ -54,17 +54,17 @@ Assert that "Nama akun .* sudah dipakai" is visible... COMPLETED
 Take screenshot 14-05_nama_akun_duplikat... COMPLETED
 Tap on "Batal"... COMPLETED
 Tap on "Kolom pencarian pengguna"... COMPLETED
-Input text ${output.akunAdminUji}... COMPLETED
+Input text ${output.akunBaru}... COMPLETED
 Hide Keyboard... COMPLETED
-Assert that "Akun ${output.akunAdminUji}" is visible... COMPLETED
-Tap on "Hapus akun ${output.akunAdminUji}"... COMPLETED
-Assert that "Hapus akun ${output.akunAdminUji}?" is visible... COMPLETED
+Assert that "Akun ${output.akunBaru}" is visible... COMPLETED
+Tap on "Hapus akun ${output.akunBaru}"... COMPLETED
+Assert that "Hapus akun ${output.akunBaru}?" is visible... COMPLETED
 Take screenshot 14-06_dialog_hapus_akun... COMPLETED
 Tap on "Batal"... COMPLETED
-Assert that "Akun ${output.akunAdminUji}" is visible... COMPLETED
-Tap on "Hapus akun ${output.akunAdminUji}"... COMPLETED
+Assert that "Akun ${output.akunBaru}" is visible... COMPLETED
+Tap on "Hapus akun ${output.akunBaru}"... COMPLETED
 Tap on "Hapus"... COMPLETED
-Assert that "Akun ${output.akunAdminUji}" is not visible... COMPLETED
+Assert that "Akun ${output.akunBaru}" is not visible... COMPLETED
 Take screenshot 14-07_akun_terhapus... COMPLETED
 Tap on "Karya"... COMPLETED
 Assert that "Kelola Karya" is visible... COMPLETED
@@ -77,4 +77,3 @@ Tap on "Dasbor"... COMPLETED
 Tap on "Keluar dari admin"... COMPLETED
 Tap on "Keluar"... COMPLETED
 Assert that "Selamat datang" is visible... COMPLETED
-EXIT=0 DURASI=171s
