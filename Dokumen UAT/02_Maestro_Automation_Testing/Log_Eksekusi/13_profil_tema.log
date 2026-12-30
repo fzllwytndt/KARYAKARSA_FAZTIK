@@ -8,10 +8,10 @@ Launch app "com.scriptsmiths.karyakarsa" with clear state... COMPLETED
 Run _daftar_baru.yaml...
   Assert that "Selamat datang" is visible... COMPLETED
   Tap on (Optional) "Allow"... WARNED
-  Run ${output.akunUji = 'uji' + String(Date.now()).slice(-9)}... COMPLETED
+  Run _pilih_nama.js... COMPLETED
   Tap on "Daftar akun pembaca"... COMPLETED
   Tap on "Kolom nama tampilan"... COMPLETED
-  Input text Penguji Maestro... COMPLETED
+  Input text ${output.namaUji}... COMPLETED
   Hide Keyboard... COMPLETED
   Tap on "Kolom nama akun"... COMPLETED
   Input text ${output.akunUji}... COMPLETED
@@ -34,10 +34,10 @@ Tap on "Tab Profil"... COMPLETED
 Tap on "Ubah nama tampilan"... COMPLETED
 Tap on "Kolom nama tampilan"... COMPLETED
 Erase 40 characters... COMPLETED
-Input text Nama Uji UAT... COMPLETED
+Input text Siska Amelia Putri... COMPLETED
 Hide Keyboard... COMPLETED
 Tap on "Simpan"... COMPLETED
-Assert that "Nama Uji UAT" is visible... COMPLETED
+Assert that "Siska Amelia Putri" is visible... COMPLETED
 Take screenshot 13-01_nama_diubah... COMPLETED
 Scrolling DOWN until "Mode tampilan Gelap" is visible with speed 40, visibility percentage 100%, timeout 20000 ms, with centering disabled... COMPLETED
 Tap on "Mode tampilan Gelap"... COMPLETED
@@ -64,4 +64,3 @@ Tap on "Reset"... COMPLETED
 Tap on "Tab Koleksi"... COMPLETED
 Assert that "Koleksi masih kosong" is visible... COMPLETED
 Take screenshot 13-06_koleksi_kosong_setelah_reset... COMPLETED
-EXIT=0 DURASI=233s

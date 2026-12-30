@@ -8,10 +8,10 @@ Launch app "com.scriptsmiths.karyakarsa" with clear state... COMPLETED
 Run _daftar_baru.yaml...
   Assert that "Selamat datang" is visible... COMPLETED
   Tap on (Optional) "Allow"... WARNED
-  Run _pilih_nama.js... COMPLETED
+  Run ${output.akunUji = 'uji' + String(Date.now()).slice(-9)}... COMPLETED
   Tap on "Daftar akun pembaca"... COMPLETED
   Tap on "Kolom nama tampilan"... COMPLETED
-  Input text ${output.namaUji}... COMPLETED
+  Input text Penguji Maestro... COMPLETED
   Hide Keyboard... COMPLETED
   Tap on "Kolom nama akun"... COMPLETED
   Input text ${output.akunUji}... COMPLETED
@@ -22,7 +22,7 @@ Run _daftar_baru.yaml...
   Tap on "Tombol Daftar & Masuk"... COMPLETED
   Assert that "Jelajahi Genre" is visible... COMPLETED
 Run _daftar_baru.yaml... COMPLETED
-Run ${output.judulUji = 'Senja di Kota Tua ' + String(Date.now()).slice(-4)}... COMPLETED
+Run ${output.judulUji = 'Karya Uji ' + String(Date.now()).slice(-6)}... COMPLETED
 Tap on "Tab Profil"... COMPLETED
 Scrolling DOWN until "Buka halaman Karya Saya" is visible with speed 40, visibility percentage 100%, timeout 20000 ms, with centering disabled... COMPLETED
 Tap on "Buka halaman Karya Saya"... COMPLETED
@@ -39,11 +39,11 @@ Input text ${output.judulUji}... COMPLETED
 Hide Keyboard... COMPLETED
 Tap on "Kolom nama penulis"... COMPLETED
 Erase 60 characters... COMPLETED
-Input text ${output.namaUji}... COMPLETED
+Input text Penguji UAT... COMPLETED
 Hide Keyboard... COMPLETED
 Scrolling DOWN until "Kolom sinopsis" is visible with speed 40, visibility percentage 100%, timeout 20000 ms, with centering disabled... COMPLETED
 Tap on "Kolom sinopsis"... COMPLETED
-Input text Seorang mahasiswi arsitektur menemukan surat lama di sebuah rumah tua dan mulai menelusuri rahasia keluarganya.... COMPLETED
+Input text Sinopsis karya uji yang cukup panjang untuk memenuhi batas minimal empat puluh karakter.... COMPLETED
 Hide Keyboard... COMPLETED
 Scrolling DOWN until "Tombol Unggah Karya" is visible with speed 40, visibility percentage 100%, timeout 20000 ms, with centering disabled... COMPLETED
 Take screenshot 10-03_formulir_terisi... COMPLETED
@@ -53,13 +53,13 @@ Assert that "${output.judulUji}" is visible... COMPLETED
 Take screenshot 10-04_karya_terunggah_menuju_kelola_bab... COMPLETED
 Tap on "Tambah bab baru"... COMPLETED
 Tap on "Kolom judul bab"... COMPLETED
-Input text Surat di Loteng... COMPLETED
+Input text Bab Uji Satu... COMPLETED
 Hide Keyboard... COMPLETED
 Tap on "Kolom isi bab"... COMPLETED
-Input text Hujan turun pelan sore itu ketika Laras menaiki tangga kayu menuju loteng. Di antara tumpukan buku lama, ia menemukan sebuah surat bertinta pudar yang ditujukan kepada neneknya, dan jantungnya berdebar membaca kalimat pertama.... COMPLETED
+Input text Ini adalah isi bab uji yang ditulis untuk pengujian penerimaan pengguna. Teks ini sengaja dibuat cukup panjang agar melewati batas minimal seratus dua puluh karakter.... COMPLETED
 Hide Keyboard... COMPLETED
 Tap on "Simpan bab"... COMPLETED
-Assert that "Bab 1 Surat di Loteng" is visible... COMPLETED
+Assert that "Bab 1 Bab Uji Satu" is visible... COMPLETED
 Take screenshot 10-05_bab_tersimpan... COMPLETED
 Tap on "Kembali"... COMPLETED
 Assert that "Kelola karya ${output.judulUji}" is visible... COMPLETED
@@ -73,3 +73,4 @@ Tap on "Hapus karya ${output.judulUji}"... COMPLETED
 Tap on "Hapus"... COMPLETED
 Assert that "Belum ada karya yang diunggah" is visible... COMPLETED
 Take screenshot 10-07_karya_terhapus... COMPLETED
+EXIT=0 DURASI=317s

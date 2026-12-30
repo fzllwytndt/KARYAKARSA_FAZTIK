@@ -8,10 +8,10 @@ Launch app "com.scriptsmiths.karyakarsa" with clear state... COMPLETED
 Run _daftar_baru.yaml...
   Assert that "Selamat datang" is visible... COMPLETED
   Tap on (Optional) "Allow"... WARNED
-  Run _pilih_nama.js... COMPLETED
+  Run ${output.akunUji = 'uji' + String(Date.now()).slice(-9)}... COMPLETED
   Tap on "Daftar akun pembaca"... COMPLETED
   Tap on "Kolom nama tampilan"... COMPLETED
-  Input text ${output.namaUji}... COMPLETED
+  Input text Penguji Maestro... COMPLETED
   Hide Keyboard... COMPLETED
   Tap on "Kolom nama akun"... COMPLETED
   Input text ${output.akunUji}... COMPLETED
@@ -76,3 +76,4 @@ Assert that "Bab terbuka" is visible... COMPLETED
 Scrolling DOWN until "Riwayat Transaksi" is visible with speed 40, visibility percentage 100%, timeout 20000 ms, with centering disabled... COMPLETED
 Assert that "Buka bab premium: Rumah Nomor Tiga Belas — Bab 3" is visible... COMPLETED
 Take screenshot 05-06_riwayat_buka_bab... COMPLETED
+EXIT=0 DURASI=249s

@@ -1,6 +1,6 @@
 # Hasil Testing Maestro — KARYAKARSA FAZTIK
 
-Tanggal eksekusi : 25 Desember 2026; flow 11 dan 14 dijalankan ulang 30 Desember 2026 setelah perbaikan TMN-02 dan TMN-03
+Tanggal eksekusi : 25 Desember 2026; flow 05, 07, 10, 11, 13, 14 dijalankan ulang 30 Desember 2026 (setelah perbaikan TMN-02/TMN-03 dan dengan akun bernama realistis)
 Alat             : Maestro 2.14.0
 Perangkat        : emulator Android 17 (API 37), 1080×2400
 Aplikasi         : `com.scriptsmiths.karyakarsa` v1.0 (kode tidak diubah)
@@ -13,7 +13,7 @@ Backend          : Apache (port 3001) + MariaDB lokal (port 3306)
 | Skenario dijalankan | 14 |
 | Skenario **lulus** | **14** |
 | Skenario gagal pada putaran akhir | 0 |
-| Total langkah Maestro berstatus COMPLETED | 835 (flow 11 dan 14 dari run 30 Des 2026) |
+| Total langkah Maestro berstatus COMPLETED | 835 (flow 05, 07, 10, 11, 13, 14 dari run 30 Des 2026) |
 | Crash aplikasi selama seluruh eksekusi | 0 (14 berkas logcat: 0 `FATAL EXCEPTION`, 0 ANR) |
 
 ## 2. Fitur sampel utama: Alur Kakoin (`flows/05_kakoin.yaml`)
@@ -47,16 +47,16 @@ konfirmasi, jalur batal, perubahan saldo, dan pencatatan riwayat. Alurnya dari a
 | `02_pencarian` | Cari judul/penulis, filter kategori dan genre | 50 | 0 | 151 dtk | LULUS |
 | `03_koleksi` | Simpan, bertahan setelah tutup, hapus | 46 | 0 | 142 dtk | LULUS |
 | `04_reader` | Reader novel dan komik, progres baca | 56 | 0 | 157 dtk | LULUS |
-| `05_kakoin` | Alur Kakoin (**fitur sampel**) | 70 | 0 | 249 dtk | LULUS |
+| `05_kakoin` | Alur Kakoin (**fitur sampel**) | 70 | 0 | 215 dtk | LULUS (ulang 30 Des, nama realistis) |
 | `06_premium_beruntun` | Enam bab premium beruntun | 77 | 0 | 221 dtk | LULUS |
-| `07_login` | Masuk, daftar, keluar, admin | 70 | 0 | 324 dtk | LULUS |
+| `07_login` | Masuk, daftar, keluar, admin | 70 | 0 | 574 dtk | LULUS (ulang 30 Des, nama realistis, setelah admin dipisah) |
 | `08_ulasan` | Tulis, ubah, hapus ulasan | 41 | 0 | 169 dtk | LULUS |
 | `09_komentar` | Kirim dan hapus komentar | 33 | 0 | 148 dtk | LULUS |
-| `10_karya_saya` | Unggah karya, tambah bab, hapus | 67 | 0 | 317 dtk | LULUS |
-| `11_ganti_sandi` | Ganti kata sandi | 86 | 0 | 255 dtk | LULUS (ulang 30 Des, tanpa retry ketukan) |
+| `10_karya_saya` | Unggah karya, tambah bab, hapus | 67 | 0 | 278 dtk | LULUS (ulang 30 Des, nama realistis) |
+| `11_ganti_sandi` | Ganti kata sandi | 86 | 0 | 485 dtk | LULUS (ulang 30 Des, tanpa retry ketukan, nama realistis) |
 | `12_lupa_sandi` | Lupa kata sandi | 74 | 0 | 288 dtk | LULUS |
-| `13_profil_tema` | Profil, mode gelap, reset data | 58 | 0 | 233 dtk | LULUS |
-| `14_admin` | Dasbor, kelola pengguna dan karya | 69 | 0 | 171 dtk | LULUS (ulang 30 Des, percobaan ke-3) |
+| `13_profil_tema` | Profil, mode gelap, reset data | 58 | 0 | 340 dtk | LULUS (ulang 30 Des, nama realistis) |
+| `14_admin` | Dasbor, kelola pengguna dan karya | 69 | 0 | 270 dtk | LULUS (ulang 30 Des, nama realistis, setelah admin dipisah) |
 | | **Total** | **835** | **0** | | **14 / 14** |
 
 Screenshot bukti dari skenario 05 dan 10–14 (40 berkas) ada di folder `Screenshot/`.
@@ -139,14 +139,14 @@ Percobaan yang **tidak dihitung** (`Log_Eksekusi/_percobaan_tidak_valid_setelah_
 | Flow 14, percobaan 1 | Proses Maestro berhenti mendadak (exit 1, tanpa pesan galat) saat mengetik sandi admin di langkah ke-7, sebelum bagian yang diperbaiki; gangguan eksekusi, bukan kegagalan fitur |
 | Flow 14, percobaan 2 | Gagal di "Kolom pencarian pengguna" karena dialog sekarang tetap terbuka (perilaku yang diperbaiki). Skrip disesuaikan pada percobaan 3 |
 
-## 10. Run setelah admin dipisah ke tabel `admins` (30 Desember 2026): belum terverifikasi lewat Maestro
+## 10. Run pertama setelah admin dipisah ke tabel `admins` (30 Desember 2026): tidak valid
 
 Setelah backend memisahkan admin dari pembaca, flow 07 (login) dan 14 (admin) dijalankan sekali. Keduanya **gagal di langkah awal** (mengetuk "Tombol Masuk" dan "Kolom kata sandi"),
 dan screenshot kegagalan menunjukkan layar aplikasi **lain** (KirimKita, Expo Go) di emulator: aplikasi lain dipakai pada emulator yang sama saat run berlangsung.
 Kedua run itu **tidak dihitung** sebagai lulus maupun gagal fitur (`hasil/20261230_TIDAK_VALID_emulator_dipakai_aplikasi_lain/`).
 
 Yang terverifikasi untuk perubahan ini pada saat itu adalah uji backend (`api_smoke_test.php`: 138 butir, 0 gagal) dan login langsung lewat API untuk admin dan pembaca baru.
-Flow 07 kemudian dijalankan ulang pada emulator yang bebas dan **lulus** (lihat bagian 11). Flow 14 belum diulang setelah admin dipisah.
+Flow 07 dan 14 kemudian dijalankan ulang pada emulator yang bebas dan **lulus** (lihat bagian 11).
 
 ## 11. Run dengan identitas seperti orang sungguhan (30 Desember 2026)
 
@@ -157,12 +157,15 @@ Ke-32 akun `uji…`/`uatadm…` lama dihapus dari database (setelah backup), jad
 
 | Flow | Hasil | Langkah | Durasi | Catatan |
 |---|---|---|---|---|
-| `05_kakoin` | LULUS | 70 | 237 dtk | akun `maya.sari418` |
-| `07_login` | **LULUS** | 70 | 575 dtk | termasuk login admin ("Mode Admin") setelah admin dipisah ke tabel `admins` |
-| `10_karya_saya` | LULUS | 67 | 279 dtk | akun `citra.dewi680`, karya "Senja di Kota Tua …" |
-| `11_ganti_sandi`, `13_profil_tema`, `14_admin` | **belum dijalankan** dalam bentuk barunya | — | — | batch dihentikan sistem karena memori hampir habis |
+| `05_kakoin` | LULUS | 70 | 215 dtk | akun `maya.sari418` |
+| `07_login` | LULUS | 70 | 574 dtk | termasuk login admin ("Mode Admin") setelah admin dipisah ke tabel `admins` |
+| `10_karya_saya` | LULUS | 67 | 278 dtk | akun `citra.dewi680`, karya "Senja di Kota Tua …" |
+| `11_ganti_sandi` | LULUS | 86 | 485 dtk | tanpa retry ketukan; TMN-03 tetap beres |
+| `13_profil_tema` | LULUS | 58 | 340 dtk | nama diubah menjadi "Siska Amelia Putri" |
+| `14_admin` | LULUS | 69 | 270 dtk | admin menambah akun bernama wajar (mis. `agus.salim573`); dasbor hanya menampilkan nama wajar dan 1 admin terpisah |
 
-Bukti: `Log_Eksekusi/_run_nama_realistis_30_des/`. Dua percobaan yang bentrok dengan aplikasi lain di emulator (07 dan 10, pertama kali) tidak dihitung.
+Bukti resmi: `Log_Eksekusi/<nama-flow>/` dan `Screenshot/` (diganti dengan hasil run ini). Run lama (nama `uji…`) diarsipkan di `Log_Eksekusi/_run_25_dan_30_des_nama_lama/`.
+Skenario 01–04, 06, 08, 09, dan 12 tidak dijalankan ulang; hasilnya tetap dari run 25 Des, dan skenario itu kini memakai nama realistis pada run berikutnya.
 
-**Yang masih terbuka:** flow 13 dan 14 sudah diubah ke nama realistis tetapi **belum pernah dijalankan** dalam bentuk itu; flow 11 memakai sub-flow yang sama. Bukti di `Screenshot/` dan laporan Excel untuk
-fitur Ganti Sandi, Profil & Tema, dan Admin masih berasal dari run sebelumnya (nama lama), yang tetap sah sebagai bukti fungsi. Ketiganya perlu diulang sebelum laporan Excel dibuat ulang dengan nama realistis.
+Percobaan yang **tidak dihitung**: dua run pertama flow 07 dan 10 (bentrok dengan aplikasi lain di emulator), satu batch yang dihentikan sistem karena memori habis (flow 11 baru 2 langkah),
+dan satu batch lain yang dihentikan karena alasan yang sama sebelum flow 11 selesai. Flow dijalankan ulang satu per satu sampai lulus semua.
